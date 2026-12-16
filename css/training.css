@@ -1,0 +1,1040 @@
+/* ==========================================================================
+   DigitalVerto Training Page — Custom Stylesheet
+   - All custom classes use the .dv-training- prefix to prevent conflicts.
+   - Brand Palette:
+       Iris Blue     : #00b1af
+       Aubergine     : #231f20
+       White         : #ffffff
+       Luminous Aqua : #3de0dd
+       Dark Canvas   : #0d1010
+   - Motion Easing   : cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+:root {
+  --dv-training-iris: #00b1af;
+  --dv-training-aubergine: #231f20;
+  --dv-training-white: #ffffff;
+  --dv-training-aqua: #3de0dd;
+  --dv-training-dark: #0d1010;
+  --dv-training-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   01. SCROLL PROGRESS BAR & GRADIENT TEXT
+   ========================================================================== */
+
+.dv-training-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9992;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--dv-scroll-p, 0));
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(61, 224, 221, 0.45);
+  will-change: transform;
+}
+
+.dv-training-gradient-text {
+  display: inline-block;
+  background-image: linear-gradient(110deg, #00b1af 0%, #3de0dd 45%, #00cbc8 75%, #00b1af 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: dvTrainingTextSheen 7s ease-in-out infinite;
+}
+
+@keyframes dvTrainingTextSheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ==========================================================================
+   02. SCROLL-TRIGGERED REVEALS & PARALLAX
+   ========================================================================== */
+
+[data-dv-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.78s var(--dv-training-ease),
+    transform 0.78s var(--dv-training-ease);
+  will-change: opacity, transform;
+}
+
+[data-dv-reveal="left"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+[data-dv-reveal="right"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+[data-dv-reveal="scale"] {
+  transform: translate3d(0, 20px, 0) scale(0.96);
+}
+
+@media (min-width: 768px) {
+  [data-dv-reveal="left"] {
+    transform: translate3d(-48px, 0, 0);
+  }
+
+  [data-dv-reveal="right"] {
+    transform: translate3d(48px, 0, 0);
+  }
+
+  [data-dv-delay="1"] {
+    transition-delay: 80ms;
+  }
+
+  [data-dv-delay="2"] {
+    transition-delay: 160ms;
+  }
+
+  [data-dv-delay="3"] {
+    transition-delay: 240ms;
+  }
+}
+
+[data-dv-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.dv-training-parallax-layer {
+  will-change: transform;
+  transition: transform 0.14s ease-out;
+}
+
+/* ==========================================================================
+   03. ARCHITECTURAL BACKGROUNDS & AMBIENT VECTORS
+   ========================================================================== */
+
+.dv-training-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 177, 175, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 177, 175, 0.08) 1px, transparent 1px),
+    linear-gradient(155deg, #ffffff 0%, #f1fbfb 52%, #ffffff 100%);
+  background-size: 54px 54px, 54px 54px, 100% 100%;
+}
+
+.dv-training-bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(61, 224, 221, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 224, 221, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dv-training-bg-dots {
+  background-image: radial-gradient(rgba(0, 177, 175, 0.22) 1.4px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+
+.dv-training-bg-tint-aqua {
+  background: linear-gradient(180deg, #f3fbfb 0%, #ffffff 60%, #f5fcfc 100%);
+}
+
+.dv-training-orb {
+  background: radial-gradient(
+    circle at center,
+    rgba(61, 224, 221, 0.24) 0%,
+    rgba(0, 177, 175, 0.1) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  animation: dvTrainingOrbDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.dv-training-orb-alt {
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 177, 175, 0.2) 0%,
+    rgba(61, 224, 221, 0.09) 46%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  animation: dvTrainingOrbDrift 22s ease-in-out infinite alternate-reverse;
+  will-change: transform, opacity;
+}
+
+@keyframes dvTrainingOrbDrift {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate3d(14px, -16px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 0.78;
+    transform: translate3d(-12px, 12px, 0) scale(0.97);
+  }
+}
+
+.dv-training-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dvTrainingSpin 36s linear infinite;
+}
+
+.dv-training-spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dvTrainingSpin 46s linear infinite reverse;
+}
+
+@keyframes dvTrainingSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   04. HERO STAGE (OUR TRAINING!)
+   ========================================================================== */
+
+.dv-training-hero-bg-img {
+  animation: dvTrainingHeroZoom 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes dvTrainingHeroZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.8%, -0.6%, 0);
+  }
+}
+
+.dv-training-hero-neutral-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(10, 10, 12, 0.72) 0%,
+      rgba(10, 10, 12, 0.48) 52%,
+      rgba(10, 10, 12, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 10, 12, 0.35) 0%,
+      rgba(10, 10, 12, 0.12) 55%,
+      rgba(10, 10, 12, 0.58) 100%
+    );
+}
+
+.dv-training-hero-text-shadow {
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.dv-training-btn-white {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #00b1af;
+  border: 2px solid #ffffff;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.3s var(--dv-training-ease),
+    background-color 0.3s var(--dv-training-ease),
+    color 0.3s var(--dv-training-ease),
+    box-shadow 0.3s var(--dv-training-ease);
+}
+
+.dv-training-btn-white:hover,
+.dv-training-btn-white:focus-visible {
+  background-color: #3de0dd;
+  border-color: #3de0dd;
+  color: #0d1010;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(61, 224, 221, 0.32);
+}
+
+.dv-training-btn-outline {
+  background-color: rgba(13, 16, 16, 0.32);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s var(--dv-training-ease),
+    background-color 0.3s var(--dv-training-ease),
+    border-color 0.3s var(--dv-training-ease),
+    color 0.3s var(--dv-training-ease);
+}
+
+.dv-training-btn-outline:hover,
+.dv-training-btn-outline:focus-visible {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #231f20;
+  transform: translateY(-2px);
+}
+
+.dv-training-scroll-halo {
+  animation: dvTrainingScrollHalo 2.4s ease-out infinite;
+}
+
+@keyframes dvTrainingScrollHalo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   05. STAT CARDS & 3D MEDIA FRAMES (Matches Work & Services Signature Polish)
+   ========================================================================== */
+
+.dv-training-stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #131819 0%, #0d1010 100%);
+  border: 1px solid rgba(61, 224, 221, 0.24);
+  box-shadow: 0 20px 44px rgba(13, 16, 16, 0.16);
+  transition:
+    opacity 0.78s var(--dv-training-ease),
+    transform 0.45s var(--dv-training-ease),
+    border-color 0.35s ease,
+    box-shadow 0.45s var(--dv-training-ease);
+}
+
+.dv-training-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.dv-training-stat-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(115deg,
+      rgba(61, 224, 221, 0) 0%,
+      rgba(61, 224, 221, 0.14) 50%,
+      rgba(61, 224, 221, 0) 100%);
+  transform: skewX(-20deg);
+  transition: left 0.8s var(--dv-training-ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dv-training-stat-card:hover::after,
+.dv-training-stat-card:focus-within::after {
+  left: 140%;
+}
+
+.dv-training-stat-card:hover,
+.dv-training-stat-card:focus-within {
+  transform: translateY(-7px) scale(1.025);
+  transition-delay: 0ms;
+  border-color: var(--dv-training-aqua);
+  box-shadow:
+    0 24px 52px -8px rgba(0, 177, 175, 0.48),
+    0 0 32px 2px rgba(61, 224, 221, 0.28),
+    0 12px 26px -6px rgba(0, 0, 0, 0.65);
+}
+
+.dv-training-stat-bar {
+  width: 38px;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  box-shadow: 0 2px 10px rgba(61, 224, 221, 0.35);
+  transition: width 0.42s var(--dv-training-ease), box-shadow 0.35s ease;
+}
+
+.dv-training-stat-card:hover .dv-training-stat-bar,
+.dv-training-stat-card:focus-within .dv-training-stat-bar {
+  width: 72px;
+  box-shadow: 0 4px 16px rgba(61, 224, 221, 0.6);
+}
+
+.dv-training-stat-orb {
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%,
+      rgba(61, 224, 221, 0.42) 0%,
+      rgba(0, 177, 175, 0.22) 62%,
+      rgba(0, 177, 175, 0.05) 100%);
+  box-shadow: 0 0 0 12px rgba(61, 224, 221, 0.08);
+  transform: scale(1);
+  transition:
+    transform 0.55s var(--dv-training-ease),
+    box-shadow 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dv-training-stat-card:hover .dv-training-stat-orb,
+.dv-training-stat-card:focus-within .dv-training-stat-orb {
+  transform: scale(1.75);
+  box-shadow: 0 0 0 22px rgba(61, 224, 221, 0.14);
+}
+
+.dv-training-count {
+  display: inline-block;
+  transition: transform 0.35s var(--dv-training-ease), filter 0.35s ease;
+}
+
+.dv-training-count.is-counted {
+  animation: dvTrainingCountPop 0.45s var(--dv-training-ease);
+}
+
+@keyframes dvTrainingCountPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.09);
+    filter: drop-shadow(0 0 12px rgba(61, 224, 221, 0.55));
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* 3D Perspective Media Frame Hover */
+.dv-training-media-frame {
+  transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 0.55s var(--dv-training-ease),
+    border-color 0.4s ease,
+    box-shadow 0.55s var(--dv-training-ease);
+}
+
+.dv-training-media-frame:hover,
+.dv-training-media-frame:focus-within {
+  transform: perspective(1200px) translate3d(-4px, -8px, 20px) rotateX(2.5deg) rotateY(-3deg);
+  border-color: rgba(61, 224, 221, 0.72);
+  box-shadow:
+    5px 7px 0 -1px rgba(0, 177, 175, 0.42),
+    10px 14px 0 -2px rgba(13, 16, 16, 0.85),
+    18px 28px 46px -10px rgba(0, 0, 0, 0.45),
+    0 0 34px rgba(61, 224, 221, 0.25);
+}
+
+/* ==========================================================================
+   06. WHY CHOOSE CARDS & VIDEO STAGE
+   ========================================================================== */
+
+.dv-training-pillar-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 0%, #f5fcfc 100%);
+  border: 1.5px solid rgba(0, 177, 175, 0.24);
+  color: #231f20;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+  transition:
+    opacity 0.78s var(--dv-training-ease),
+    transform 0.45s var(--dv-training-ease),
+    border-color 0.35s ease,
+    background 0.4s ease,
+    box-shadow 0.45s var(--dv-training-ease);
+}
+
+.dv-training-pillar-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  transform: scaleX(0.28);
+  transform-origin: left center;
+  transition: transform 0.5s var(--dv-training-ease);
+  z-index: 2;
+}
+
+.dv-training-pillar-card:hover .dv-training-pillar-bar,
+.dv-training-pillar-card:focus-within .dv-training-pillar-bar {
+  transform: scaleX(1);
+}
+
+.dv-training-pillar-orb {
+  position: absolute;
+  right: -36px;
+  bottom: -36px;
+  width: 136px;
+  height: 136px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%,
+      rgba(61, 224, 221, 0.42) 0%,
+      rgba(0, 177, 175, 0.22) 60%,
+      rgba(0, 177, 175, 0.06) 100%);
+  box-shadow: 0 0 0 14px rgba(0, 177, 175, 0.08);
+  transform: scale(1);
+  transition: transform 0.55s var(--dv-training-ease), box-shadow 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dv-training-pillar-card:hover .dv-training-pillar-orb,
+.dv-training-pillar-card:focus-within .dv-training-pillar-orb {
+  transform: scale(1.72);
+  box-shadow: 0 0 0 22px rgba(61, 224, 221, 0.16);
+}
+
+.dv-training-pillar-title {
+  transition: color 0.35s var(--dv-training-ease);
+}
+
+.dv-training-pillar-card:hover .dv-training-pillar-title,
+.dv-training-pillar-card:focus-within .dv-training-pillar-title {
+  color: #00b1af;
+}
+
+.dv-training-pillar-icon {
+  transition:
+    transform 0.45s var(--dv-training-ease),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.dv-training-pillar-card:hover .dv-training-pillar-icon,
+.dv-training-pillar-card:focus-within .dv-training-pillar-icon {
+  transform: scale(1.12) rotate(-6deg);
+  background-color: var(--dv-training-iris);
+  border-color: var(--dv-training-iris);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -6px rgba(0, 177, 175, 0.48);
+}
+
+.dv-training-pillar-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(115deg,
+      rgba(0, 177, 175, 0) 0%,
+      rgba(0, 177, 175, 0.12) 50%,
+      rgba(0, 177, 175, 0) 100%);
+  transform: skewX(-20deg);
+  transition: left 0.8s var(--dv-training-ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dv-training-pillar-card:hover,
+.dv-training-pillar-card:focus-within {
+  transform: translateY(-8px) scale(1.02);
+  transition-delay: 0ms;
+  background: linear-gradient(160deg, #ffffff 0%, #e8fbfb 100%);
+  border-color: var(--dv-training-aqua);
+  box-shadow:
+    0 26px 56px -10px rgba(0, 0, 0, 0.55),
+    0 12px 32px -4px rgba(61, 224, 221, 0.42);
+}
+
+.dv-training-pillar-card:hover::after,
+.dv-training-pillar-card:focus-within::after {
+  left: 140%;
+}
+
+.dv-training-video-dot {
+  animation: dvTrainingPulse 2s ease-in-out infinite;
+}
+
+@keyframes dvTrainingPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+/* ==========================================================================
+   07. CURRICULUM FILTER TABS & MODULE CARDS
+   ========================================================================== */
+
+.dv-training-filter-btn {
+  border: 1px solid rgba(35, 31, 32, 0.14);
+  background-color: #ffffff;
+  color: rgba(35, 31, 32, 0.78);
+  transition:
+    background-color 0.25s var(--dv-training-ease),
+    color 0.25s var(--dv-training-ease),
+    border-color 0.25s var(--dv-training-ease),
+    transform 0.25s var(--dv-training-ease),
+    box-shadow 0.25s var(--dv-training-ease);
+}
+
+.dv-training-filter-btn:hover {
+  border-color: #00b1af;
+  color: #00b1af;
+  transform: translateY(-1px);
+}
+
+.dv-training-filter-btn.is-active {
+  background: linear-gradient(135deg, #00b1af 0%, #008b89 100%);
+  border-color: #00b1af;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 177, 175, 0.28);
+}
+
+.dv-training-module-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid rgba(35, 31, 32, 0.1);
+  box-shadow: 0 12px 28px rgba(35, 31, 32, 0.05);
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s var(--dv-training-ease),
+    transform 0.65s var(--dv-training-ease),
+    border-color 0.32s var(--dv-training-ease),
+    box-shadow 0.32s var(--dv-training-ease);
+}
+
+.dv-training-module-card.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.dv-training-module-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #00b1af 0%, #3de0dd 100%);
+  transform: scaleY(0.22);
+  transform-origin: top center;
+  transition: transform 0.35s var(--dv-training-ease);
+  z-index: 2;
+}
+
+.dv-training-module-card::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 78px;
+  height: 78px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%,
+      rgba(61, 224, 221, 0.28) 0%,
+      rgba(0, 177, 175, 0.12) 60%,
+      transparent 100%);
+  transform: scale(0.8);
+  opacity: 0.45;
+  transition: transform 0.45s var(--dv-training-ease), opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dv-training-module-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(0, 177, 175, 0.58);
+  box-shadow:
+    0 22px 46px -8px rgba(0, 177, 175, 0.24),
+    0 0 22px 1px rgba(61, 224, 221, 0.18);
+}
+
+.dv-training-module-card:hover::before {
+  transform: scaleY(1);
+}
+
+.dv-training-module-card:hover::after {
+  transform: scale(1.65);
+  opacity: 1;
+}
+
+.dv-training-module-icon {
+  transition:
+    transform 0.42s var(--dv-training-ease),
+    background-color 0.32s ease,
+    border-color 0.32s ease,
+    color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.dv-training-module-card:hover .dv-training-module-icon {
+  transform: scale(1.1) rotate(-6deg);
+  background-color: var(--dv-training-iris);
+  border-color: var(--dv-training-iris);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -6px rgba(0, 177, 175, 0.45);
+}
+
+.dv-training-module-card:hover h3 {
+  color: #00b1af;
+}
+
+/* Alternating White / Black Checkerboard Pattern (White, Black, White / Black, White, Black...) */
+.dv-training-module-card:nth-child(even) {
+  background: linear-gradient(155deg, #131819 0%, #0d1010 100%);
+  border-color: rgba(61, 224, 221, 0.24);
+  box-shadow: 0 18px 36px rgba(13, 16, 16, 0.16);
+}
+
+.dv-training-module-card:nth-child(even) span {
+  color: #3de0dd;
+}
+
+.dv-training-module-card:nth-child(even) h3 {
+  color: #ffffff;
+}
+
+.dv-training-module-card:nth-child(even) p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.dv-training-module-card:nth-child(even) .dv-training-module-icon {
+  background-color: rgba(0, 177, 175, 0.16);
+  border-color: rgba(61, 224, 221, 0.36);
+  color: #3de0dd;
+}
+
+.dv-training-module-card:nth-child(even):hover {
+  border-color: #3de0dd;
+  box-shadow:
+    0 24px 50px -8px rgba(0, 177, 175, 0.42),
+    0 0 28px 2px rgba(61, 224, 221, 0.24);
+}
+
+.dv-training-module-card:nth-child(even):hover h3 {
+  color: #3de0dd;
+}
+
+.dv-training-module-card:nth-child(even):hover .dv-training-module-icon {
+  background-color: var(--dv-training-iris);
+  border-color: var(--dv-training-aqua);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(61, 224, 221, 0.48);
+}
+
+.dv-training-module-card.is-hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   08. DIGITAL GROWTH PATHWAY STEPPER (White Cards on Dark Canvas)
+   ========================================================================== */
+
+.dv-training-pathway-step {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 177, 175, 0.24);
+  background: linear-gradient(160deg, #ffffff 0%, #f5fcfc 100%);
+  color: #231f20;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.38s var(--dv-training-ease),
+    border-color 0.32s var(--dv-training-ease),
+    background 0.32s var(--dv-training-ease),
+    box-shadow 0.38s var(--dv-training-ease);
+}
+
+.dv-training-pathway-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  transform: scaleX(0.25);
+  transform-origin: left center;
+  transition: transform 0.42s var(--dv-training-ease);
+  z-index: 2;
+}
+
+.dv-training-pathway-step::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  bottom: -28px;
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%,
+      rgba(61, 224, 221, 0.34) 0%,
+      rgba(0, 177, 175, 0.16) 60%,
+      transparent 100%);
+  transform: scale(0.85);
+  opacity: 0.55;
+  transition: transform 0.45s var(--dv-training-ease), opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dv-training-pathway-step:hover,
+.dv-training-pathway-step.is-active {
+  transform: translateY(-6px) scale(1.015);
+  border-color: #3de0dd;
+  background: linear-gradient(160deg, #ffffff 0%, #e7fbfb 100%);
+  box-shadow:
+    0 24px 52px -8px rgba(0, 0, 0, 0.55),
+    0 10px 30px -4px rgba(61, 224, 221, 0.42);
+}
+
+.dv-training-pathway-step:hover::before,
+.dv-training-pathway-step.is-active::before {
+  transform: scaleX(1);
+}
+
+.dv-training-pathway-step:hover::after,
+.dv-training-pathway-step.is-active::after {
+  transform: scale(1.65);
+  opacity: 1;
+}
+
+.dv-training-pathway-badge {
+  transition:
+    background-color 0.32s var(--dv-training-ease),
+    color 0.32s var(--dv-training-ease),
+    border-color 0.32s var(--dv-training-ease),
+    box-shadow 0.32s var(--dv-training-ease);
+}
+
+.dv-training-pathway-step:hover .dv-training-pathway-badge,
+.dv-training-pathway-step.is-active .dv-training-pathway-badge {
+  background-color: #00b1af;
+  border-color: #00b1af;
+  color: #ffffff;
+  box-shadow: 0 8px 18px -4px rgba(0, 177, 175, 0.45);
+}
+
+.dv-training-pathway-detail {
+  background: linear-gradient(160deg, #ffffff 0%, #f5fcfc 100%);
+  border: 1.5px solid rgba(0, 177, 175, 0.3);
+  color: #231f20;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), 0 8px 26px -6px rgba(61, 224, 221, 0.25);
+}
+
+/* ==========================================================================
+   09. STUDENT TESTIMONIALS CAROUSEL & CTA
+   ========================================================================== */
+
+.dv-training-review-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 20px 44px -14px rgba(35, 31, 32, 0.14),
+    0 8px 20px -8px rgba(0, 177, 175, 0.12);
+  transition:
+    transform 0.42s var(--dv-training-ease),
+    background 0.35s var(--dv-training-ease),
+    background-color 0.35s var(--dv-training-ease),
+    border-color 0.35s var(--dv-training-ease),
+    box-shadow 0.42s var(--dv-training-ease);
+}
+
+.dv-training-review-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  transition: transform 0.42s var(--dv-training-ease);
+  z-index: 2;
+}
+
+.dv-training-review-card::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%,
+      rgba(61, 224, 221, 0.28) 0%,
+      rgba(0, 177, 175, 0.12) 60%,
+      transparent 100%);
+  transform: scale(0.8);
+  opacity: 0;
+  transition: transform 0.5s var(--dv-training-ease), opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dv-training-review-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dv-training-review-card h3,
+.dv-training-review-card p,
+.dv-training-review-card > div:last-child,
+.dv-training-review-card > div:last-child span,
+.dv-training-review-card > div:first-child > div:first-child span {
+  transition: color 0.32s ease, border-color 0.32s ease, transform 0.42s var(--dv-training-ease);
+}
+
+.dv-training-review-card:hover,
+.dv-training-review-card:focus-within {
+  transform: translateY(-10px) scale(1.035);
+  background-color: #0d1010;
+  background-image: linear-gradient(155deg, #141a1b 0%, #0d1010 100%);
+  border-color: #3de0dd;
+  box-shadow:
+    0 32px 68px -12px rgba(0, 0, 0, 0.55),
+    0 20px 44px -8px rgba(0, 177, 175, 0.44),
+    0 0 36px 2px rgba(61, 224, 221, 0.28);
+}
+
+.dv-training-review-card:hover::before,
+.dv-training-review-card:focus-within::before {
+  transform: scaleX(1);
+}
+
+.dv-training-review-card:hover::after,
+.dv-training-review-card:focus-within::after {
+  transform: scale(1.65);
+  opacity: 1;
+}
+
+.dv-training-review-card:hover > div:first-child > div:first-child span,
+.dv-training-review-card:focus-within > div:first-child > div:first-child span {
+  transform: scale(1.1);
+}
+
+.dv-training-review-card:hover h3,
+.dv-training-review-card:focus-within h3 {
+  color: #ffffff;
+}
+
+.dv-training-review-card:hover > div:first-child > div:first-child p,
+.dv-training-review-card:focus-within > div:first-child > div:first-child p {
+  color: #3de0dd;
+}
+
+.dv-training-review-card:hover > div:first-child > p,
+.dv-training-review-card:focus-within > div:first-child > p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dv-training-review-card:hover > div:last-child,
+.dv-training-review-card:focus-within > div:last-child {
+  border-color: rgba(61, 224, 221, 0.22);
+}
+
+.dv-training-review-card:hover > div:last-child span:first-child,
+.dv-training-review-card:focus-within > div:last-child span:first-child {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.dv-training-review-card:hover > div:last-child span:last-child,
+.dv-training-review-card:focus-within > div:last-child span:last-child {
+  color: #3de0dd;
+}
+
+.dv-training-review-card.is-entering {
+  animation: dvTrainingCardIn 0.45s var(--dv-training-ease) both;
+}
+
+@keyframes dvTrainingCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dv-training-cta-scrim {
+  background: linear-gradient(180deg, rgba(10, 12, 14, 0.38) 0%, rgba(10, 12, 14, 0.22) 50%, rgba(10, 12, 14, 0.48) 100%);
+}
+
+/* ==========================================================================
+   10. MODALS (BROCHURE & PILLAR DETAILS)
+   ========================================================================== */
+
+.dv-training-modal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--dv-training-ease);
+}
+
+.dv-training-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dv-training-modal-panel {
+  transform: translate3d(0, 18px, 0) scale(0.97);
+  transition: transform 0.32s var(--dv-training-ease);
+}
+
+.dv-training-modal.is-open .dv-training-modal-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ==========================================================================
+   11. REDUCED MOTION SUPPORT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-training-hero-bg-img,
+  .dv-training-orb,
+  .dv-training-orb-alt,
+  .dv-training-spin,
+  .dv-training-spin-reverse,
+  .dv-training-scroll-halo,
+  .dv-training-video-dot,
+  .dv-training-gradient-text {
+    animation: none !important;
+  }
+
+  [data-dv-reveal],
+  .dv-training-module-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

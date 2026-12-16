@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training — DigitalVerto | Digital Marketing Course in Vijayawada</title>
+  <meta name="description"
+    content="Boost your career with Digital Verto's job-oriented Digital Marketing Course in Vijayawada. 18 modules, Google, YouTube & Facebook certifications, live workshops, and 100% placement assistance." />
+
+  <link rel="icon" href="assets/images/digital-verto-logo.webp" type="image/webp" />
+  <link rel="preload" as="image" href="assets/images/training-hero-background.jpg" />
+
+  <!-- Google Fonts: Montserrat (Weights 400–900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & DigitalVerto Brand Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "dv-iris": "#00b1af",
+              "dv-aubergine": "#231f20",
+              "dv-aqua": "#3de0dd",
+              "dv-dark": "#0d1010",
+              "dv-white": "#ffffff"
+            },
+            fontFamily: {
+              sans: ["Montserrat", "sans-serif"]
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Shared & Training Page Stylesheets -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/training.css" />
+</head>
+
+<body class="m-0 min-h-screen flex flex-col bg-white text-dv-aubergine font-sans antialiased overflow-x-clip">
+  <!-- Top Reading / Scroll Progress Bar -->
+  <div class="dv-training-scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (START)
+       ========================================================================= -->
+  <header class="dv-navbar-root" id="dvNavbarRoot">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dv-navbar-bar" aria-label="Primary Navigation">
+
+      <!-- Left Cluster: Brand Logo -->
+      <div class="dv-navbar-left">
+        <a href="index.html" class="dv-navbar-logo-link" aria-label="DigitalVerto Home">
+          <span class="dv-navbar-logo-frame">
+            <img id="dvNavbarLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp"
+              alt="DigitalVerto Logo" width="1080" height="1080" draggable="false">
+          </span>
+        </a>
+      </div>
+
+      <!-- Right Cluster: Expanding Phone Pill + Animated MENU Pill + CRM Login Button -->
+      <div class="dv-navbar-right">
+
+        <!-- Get in Touch Button -->
+        <a href="contact.html" class="dv-navbar-phone-btn" aria-label="Get in touch" title="Get in touch">
+          <span class="dv-navbar-phone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </span>
+          <span class="dv-navbar-phone-label">Get in touch</span>
+        </a>
+
+        <!-- Animated Hamburger MENU Pill Button -->
+        <button type="button" id="dvNavbarToggle" class="dv-navbar-menu-btn" aria-expanded="false"
+          aria-controls="dvNavbarDrawer" aria-label="Open navigation menu">
+          <span class="dv-navbar-hamburger" aria-hidden="true">
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+          </span>
+          <span class="dv-navbar-menu-label">MENU</span>
+        </button>
+
+        <!-- CRM Login Button -->
+        <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" title="CRM Login">
+          <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>CRM Login</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Right-Anchored Slide-Over Navigation Overlay -->
+    <div class="dv-navbar-overlay" id="dvNavbarOverlay" role="dialog" aria-modal="true"
+      aria-labelledby="dvNavbarOverlayTitle" aria-hidden="true">
+      <div class="dv-navbar-backdrop" id="dvNavbarBackdrop" aria-hidden="true"></div>
+
+      <aside class="dv-navbar-drawer" id="dvNavbarDrawer">
+        <div>
+          <!-- Overlay Header: Logo + CLOSE Pill -->
+          <div class="dv-navbar-drawer-header">
+            <a href="index.html" class="dv-navbar-logo-link" data-dv-close-on-click="true"
+              aria-label="DigitalVerto Home">
+              <span class="dv-navbar-logo-frame">
+                <img id="dvNavbarDrawerLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp"
+                  alt="DigitalVerto Logo" width="1080" height="1080" draggable="false">
+              </span>
+            </a>
+
+            <button type="button" id="dvNavbarClose" class="dv-navbar-close-btn" aria-label="Close navigation menu">
+              <span class="dv-navbar-hamburger" aria-hidden="true">
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+              </span>
+              <span>CLOSE</span>
+            </button>
+          </div>
+
+          <!-- Overlay Main Body -->
+          <div class="dv-navbar-drawer-body">
+            <nav aria-label="Main Menu">
+              <h2 id="dvNavbarOverlayTitle" class="dv-navbar-sr-only">Main Navigation</h2>
+              <ul class="dv-navbar-nav-list">
+                <li class="dv-navbar-nav-item">
+                  <a href="index.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Home</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="about.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Company</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="work.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Work</a>
+                </li>
+                <li class="dv-navbar-nav-item dv-navbar-has-dropdown" id="dvNavbarServicesItem">
+                  <div class="dv-navbar-nav-row">
+                    <a href="services.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Services</a>
+                    <button type="button" id="dvNavbarServicesToggle" class="dv-navbar-dropdown-toggle"
+                      aria-expanded="false" aria-controls="dvNavbarServicesMenu" aria-label="Toggle Services dropdown">
+                      <svg class="dv-navbar-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="dv-navbar-submenu-wrap" id="dvNavbarServicesMenu" aria-hidden="true">
+                    <div class="dv-navbar-submenu-inner">
+                      <ul class="dv-navbar-submenu-list" aria-label="DigitalVerto Services">
+                        <li><a href="services.html#service-01" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Branding &amp; Design</a></li>
+                        <li><a href="services.html#service-02" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Web &amp; App Development</a></li>
+                        <li><a href="services.html#service-03" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Search Engine Optimisation (SEO)</a></li>
+                        <li><a href="services.html#service-04" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">PPC Services</a></li>
+                        <li><a href="services.html#service-05" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Social Media</a></li>
+                        <li><a href="services.html#service-06" class="dv-navbar-submenu-link" data-dv-sub-link="true">PR
+                            &amp; Influencer Marketing</a></li>
+                        <li><a href="services.html#service-07" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Content Marketing</a></li>
+                        <li><a href="services.html#service-08" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Event Marketing</a></li>
+                        <li><a href="services.html#service-09" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Digital Marketing For Politicians</a></li>
+                        <li><a href="services.html#service-10" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">WhatsApp Marketing</a></li>
+                        <li><a href="services.html#service-11" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Video Production</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="training.html" class="dv-navbar-nav-link is-active" aria-current="page"
+                    data-dv-nav-link="true">Training</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="#" class="dv-navbar-nav-link" data-dv-nav-link="true" data-dv-placeholder="blog-url">Blog</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="contact.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Contact</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Secondary Column -->
+            <div class="dv-navbar-drawer-aside">
+              <div class="dv-navbar-drawer-crm">
+                <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" data-dv-close-on-click="true"
+                  title="CRM Login">
+                  <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>CRM Login</span>
+                </a>
+              </div>
+
+              <ul class="dv-navbar-drawer-social" aria-label="DigitalVerto Social Media">
+                <li><a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Instagram</a></li>
+                <li><a href="#" class="dv-navbar-drawer-social-link" data-dv-placeholder="youtube-url"
+                    data-dv-close-on-click="true">YouTube</a></li>
+                <li><a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank"
+                    rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">X</a>
+                </li>
+              </ul>
+
+              <div class="dv-navbar-drawer-contact">
+                <a href="tel:+918644864473" class="dv-navbar-drawer-phone"
+                  aria-label="Call DigitalVerto at +91 8644-8644-73">
+                  +91 8644-8644-73
+                </a>
+                <a href="mailto:info@digitalverto.com" class="dv-navbar-drawer-email" title="Email DigitalVerto">
+                  info@digitalverto.com
+                </a>
+                <address class="dv-navbar-drawer-address">
+                  57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                  Andhra Pradesh 520010
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Bottom Utility Links -->
+        <div class="dv-navbar-drawer-footer" aria-label="Utility Links">
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="privacy-url"
+            data-dv-close-on-click="true">Privacy Policy</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="terms-url" data-dv-close-on-click="true">Terms
+            of Use</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="support-url"
+            data-dv-close-on-click="true">Support</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="careers-url"
+            data-dv-close-on-click="true">Careers</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (END)
+       ========================================================================= -->
+
+  <main id="dvTrainingMain">
+
+    <!-- =====================================================================
+         SECTION 01: HERO (OUR TRAINING!)
+         ===================================================================== -->
+    <section id="training-hero"
+      class="relative min-h-[100svh] flex flex-col justify-between bg-dv-dark text-white overflow-hidden"
+      aria-labelledby="training-hero-heading">
+
+      <!-- Full-Bleed Background Image -->
+      <img src="assets/images/training-hero-background.jpeg"
+        alt="Digital Verto mentors presenting digital marketing analytics and strategy"
+        class="dv-training-hero-bg-img absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+
+      <!-- Neutral Charcoal Readability Scrim (No Blue Tint) -->
+      <div class="absolute inset-0 dv-training-hero-neutral-scrim pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-8">
+        <div class="max-w-4xl space-y-6 sm:space-y-8">
+          <h1 id="training-hero-heading" data-dv-reveal="left" data-dv-delay="1"
+            class="dv-training-hero-text-shadow m-0 text-[clamp(2.8rem,7.2vw,5.75rem)] font-black uppercase tracking-tight leading-[0.98] text-white">
+            OUR <span class="text-dv-aqua">TRAINING!</span>
+          </h1>
+
+          <div data-dv-reveal="right" data-dv-delay="1"
+            class="max-w-2xl rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 px-5 py-4 sm:px-6 sm:py-5 shadow-2xl">
+            <p
+              class="m-0 border-l-4 border-dv-aqua pl-4 sm:pl-5 text-lg sm:text-2xl lg:text-[1.55rem] font-semibold leading-[1.45] text-white">
+              Boost Your Career with Digital Verto’s Job-Oriented Digital Marketing Course in Vijayawada –
+              <span class="text-dv-aqua font-extrabold">Earn 3+ LPA!</span>
+            </p>
+          </div>
+
+          <!-- Primary Hero CTAs matching reference -->
+          <div data-dv-reveal="left" data-dv-delay="2" class="flex flex-wrap items-center gap-4 pt-2">
+            <button type="button" data-dv-open-brochure
+              class="dv-training-btn-white inline-flex items-center justify-center gap-2.5 rounded-full px-7 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-[15px] font-extrabold tracking-wide cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-aqua">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download Brochure</span>
+            </button>
+
+            <a href="contact.html"
+              class="dv-training-btn-outline inline-flex items-center justify-center gap-2.5 rounded-full px-7 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-[15px] font-extrabold uppercase tracking-[0.1em] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-aqua">
+              <span>CONTACT US</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Cue -->
+      <div
+        class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-8 flex justify-center sm:justify-start">
+        <a href="#candidate"
+          class="dv-training-hero-text-shadow group inline-flex items-center gap-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white no-underline hover:text-dv-aqua">
+          <span class="relative inline-flex items-center justify-center w-11 h-11">
+            <span class="dv-training-scroll-halo absolute inset-0 rounded-full border-2 border-dv-aqua"
+              aria-hidden="true"></span>
+            <span
+              class="relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-dv-iris text-white border-2 border-dv-aqua transition-colors group-hover:bg-dv-dark group-hover:text-dv-aqua">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </span>
+          </span>
+          <span>Explore Program</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 02: ARE YOU THE RIGHT CANDIDATE? + METRICS + IMAGE
+         ===================================================================== -->
+    <section id="candidate" aria-labelledby="candidate-heading"
+      class="relative dv-training-bg-grid text-dv-aubergine py-20 sm:py-24 lg:py-28 overflow-hidden">
+
+      <!-- Ambient Orbs & Parallax SVG Vectors -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-training-orb absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full"></div>
+        <div class="dv-training-orb-alt absolute -bottom-24 -left-24 w-[360px] h-[360px] rounded-full"></div>
+
+        <svg data-dv-parallax="-18"
+          class="dv-training-parallax-layer hidden lg:block absolute top-12 right-6 w-[280px] h-[280px] opacity-60"
+          viewBox="0 0 280 280" fill="none">
+          <circle cx="140" cy="140" r="110" stroke="#00b1af" stroke-width="2.5" stroke-opacity="0.45"
+            stroke-dasharray="9 12" class="dv-training-spin" />
+          <circle cx="140" cy="140" r="72" stroke="#008b89" stroke-width="2" stroke-opacity="0.4"
+            stroke-dasharray="4 10" class="dv-training-spin-reverse" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-16 lg:space-y-20">
+
+        <!-- Split: Copy Left + Training Session Image Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-7 space-y-6" data-dv-reveal="left">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-dv-iris">
+                Eligibility &amp; Program Fit
+              </span>
+            </div>
+
+            <h2 id="candidate-heading"
+              class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05] text-dv-aubergine">
+              Are You the <span class="dv-training-gradient-text">Right Candidate?</span>
+            </h2>
+
+            <div class="border-l-4 border-dv-iris pl-5 sm:pl-6 space-y-4">
+              <p class="text-base sm:text-lg text-dv-aubergine/85 leading-[1.78] font-medium">
+                This program is tailored for aspiring entrepreneurs eager to establish and grow their own business and
+                brand. Open to college students, graduates, postgraduates, and diploma holders, the only prerequisite is
+                a passion for digital marketing. Through hands-on projects and interactive learning sessions,
+                participants
+                will develop practical, industry-relevant skills. With 100% placement assistance, this program equips
+                you to launch a successful career as a certified digital marketer, opening doors to opportunities with
+                leading companies.
+              </p>
+            </div>
+
+            <!-- Who Can Join Pills -->
+            <div class="pt-2">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-dv-aubergine/55 mb-3">
+                Open To Passionate Learners From All Streams
+              </p>
+              <div class="flex flex-wrap gap-2.5">
+                <span
+                  class="px-4 py-2 rounded-full bg-white border border-dv-iris/30 text-xs font-bold text-dv-aubergine shadow-sm">
+                  Aspiring Entrepreneurs
+                </span>
+                <span
+                  class="px-4 py-2 rounded-full bg-white border border-dv-iris/30 text-xs font-bold text-dv-aubergine shadow-sm">
+                  College Students
+                </span>
+                <span
+                  class="px-4 py-2 rounded-full bg-white border border-dv-iris/30 text-xs font-bold text-dv-aubergine shadow-sm">
+                  Graduates
+                </span>
+                <span
+                  class="px-4 py-2 rounded-full bg-white border border-dv-iris/30 text-xs font-bold text-dv-aubergine shadow-sm">
+                  Postgraduates
+                </span>
+                <span
+                  class="px-4 py-2 rounded-full bg-white border border-dv-iris/30 text-xs font-bold text-dv-aubergine shadow-sm">
+                  Diploma Holders
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Training Session Photograph Frame -->
+          <div class="lg:col-span-5" data-dv-reveal="right" data-dv-delay="1">
+            <div class="dv-training-media-frame relative rounded-3xl bg-white p-3 shadow-2xl border border-dv-iris/25">
+              <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-dv-dark">
+                <img src="assets/images/services-hero-background.webp"
+                  alt="Digital Verto interactive digital marketing training session with students and mentor"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  loading="lazy" />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-dv-dark/80 via-transparent to-transparent pointer-events-none"
+                  aria-hidden="true"></div>
+
+                <!-- Floating Highlight Badge on Image -->
+                <div
+                  class="absolute bottom-4 left-4 right-4 rounded-xl bg-dv-dark/85 backdrop-blur-md border border-dv-aqua/35 px-4 py-3 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="m-0 text-[10px] font-bold uppercase tracking-[0.16em] text-dv-aqua">
+                      Career Launchpad
+                    </p>
+                    <p class="m-0 text-sm font-extrabold text-white">
+                      100% Placement Assistance
+                    </p>
+                  </div>
+                  <span
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dv-iris text-white shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Metrics Strip: 100+ | 50+ | 150+ | 80+ -->
+        <div id="dvTrainingStats" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Stat 1 -->
+          <div class="dv-training-stat-card rounded-2xl p-6 sm:p-7 text-center sm:text-left" data-dv-reveal="scale"
+            data-dv-delay="1">
+            <span class="dv-training-stat-orb" aria-hidden="true"></span>
+            <span class="dv-training-stat-bar relative z-10 block mx-auto sm:mx-0 mb-4" aria-hidden="true"></span>
+            <p class="relative z-10 m-0 text-4xl sm:text-5xl font-black tracking-tight text-white tabular-nums">
+              <span class="dv-training-count dv-training-gradient-text" data-count-to="100" data-suffix="+">100+</span>
+            </p>
+            <p class="relative z-10 m-0 mt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white/80">
+              Students Trained
+            </p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="dv-training-stat-card rounded-2xl p-6 sm:p-7 text-center sm:text-left" data-dv-reveal="scale"
+            data-dv-delay="2">
+            <span class="dv-training-stat-orb" aria-hidden="true"></span>
+            <span class="dv-training-stat-bar relative z-10 block mx-auto sm:mx-0 mb-4" aria-hidden="true"></span>
+            <p class="relative z-10 m-0 text-4xl sm:text-5xl font-black tracking-tight text-white tabular-nums">
+              <span class="dv-training-count dv-training-gradient-text" data-count-to="50" data-suffix="+">50+</span>
+            </p>
+            <p class="relative z-10 m-0 mt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white/80">
+              Job Offers
+            </p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="dv-training-stat-card rounded-2xl p-6 sm:p-7 text-center sm:text-left" data-dv-reveal="scale"
+            data-dv-delay="3">
+            <span class="dv-training-stat-orb" aria-hidden="true"></span>
+            <span class="dv-training-stat-bar relative z-10 block mx-auto sm:mx-0 mb-4" aria-hidden="true"></span>
+            <p class="relative z-10 m-0 text-4xl sm:text-5xl font-black tracking-tight text-white tabular-nums">
+              <span class="dv-training-count dv-training-gradient-text" data-count-to="150" data-suffix="+">150+</span>
+            </p>
+            <p class="relative z-10 m-0 mt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white/80">
+              Hiring Partners
+            </p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="dv-training-stat-card rounded-2xl p-6 sm:p-7 text-center sm:text-left" data-dv-reveal="scale"
+            data-dv-delay="4">
+            <span class="dv-training-stat-orb" aria-hidden="true"></span>
+            <span class="dv-training-stat-bar relative z-10 block mx-auto sm:mx-0 mb-4" aria-hidden="true"></span>
+            <p class="relative z-10 m-0 text-4xl sm:text-5xl font-black tracking-tight text-white tabular-nums">
+              <span class="dv-training-count dv-training-gradient-text" data-count-to="80" data-suffix="+">80+</span>
+            </p>
+            <p class="relative z-10 m-0 mt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-white/80">
+              Live Workshops
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 03: WHY CHOOSE DIGITAL VERTO? + TRAINING VIDEO
+         ===================================================================== -->
+    <section id="why-choose" aria-labelledby="why-choose-heading"
+      class="relative bg-dv-dark text-white py-20 sm:py-24 lg:py-28 overflow-hidden dv-training-bg-dark-grid border-t border-dv-iris/25">
+
+      <div class="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-training-orb absolute top-10 -left-24 w-[420px] h-[420px] rounded-full opacity-50"></div>
+        <div class="dv-training-orb-alt bottom-10 -right-24 w-[420px] h-[420px] rounded-full opacity-45"></div>
+        <svg data-dv-parallax="-16"
+          class="dv-training-parallax-layer hidden lg:block absolute top-14 right-8 w-[260px] h-[260px] opacity-35"
+          viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="102" stroke="#3de0dd" stroke-width="2" stroke-opacity="0.45"
+            stroke-dasharray="8 12" class="dv-training-spin" />
+          <circle cx="130" cy="130" r="64" stroke="#00b1af" stroke-width="2" stroke-opacity="0.45"
+            stroke-dasharray="4 10" class="dv-training-spin-reverse" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-14 lg:space-y-16">
+
+        <!-- Section Header -->
+        <div class="max-w-3xl space-y-4" data-dv-reveal="left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-0.5 bg-dv-aqua" aria-hidden="true"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-dv-aqua">
+              The DigitalVerto Advantage
+            </span>
+          </div>
+          <h2 id="why-choose-heading"
+            class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05]">
+            WHY CHOOSE <span class="dv-training-gradient-text">DIGITAL VERTO?</span>
+          </h2>
+        </div>
+
+        <!-- 3 Pillar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+          <!-- Card 1: Expert-Led Training -->
+          <article class="dv-training-pillar-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6"
+            data-dv-reveal="left" data-dv-delay="1">
+            <span class="dv-training-pillar-bar" aria-hidden="true"></span>
+            <span class="dv-training-pillar-orb" aria-hidden="true"></span>
+            <div class="relative z-10 space-y-4">
+              <div
+                class="dv-training-pillar-icon w-14 h-14 rounded-2xl bg-dv-iris/10 border border-dv-iris/30 flex items-center justify-center text-dv-iris">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <h3 class="dv-training-pillar-title m-0 text-xl sm:text-2xl font-black tracking-tight text-dv-aubergine">
+                Expert-Led Training
+              </h3>
+              <p class="m-0 text-sm sm:text-[15px] leading-relaxed text-dv-aubergine/75 font-medium">
+                Learn from industry experts with up-to-date knowledge and practical insights to boost your skills.
+              </p>
+            </div>
+
+            <div class="relative z-10">
+              <button type="button" data-dv-pillar-key="expert"
+                class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-dv-iris bg-transparent border-0 p-0 cursor-pointer hover:text-dv-aubergine transition-colors group">
+                <span>Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Hands-On Learning -->
+          <article class="dv-training-pillar-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6"
+            data-dv-reveal="scale" data-dv-delay="2">
+            <span class="dv-training-pillar-bar" aria-hidden="true"></span>
+            <span class="dv-training-pillar-orb" aria-hidden="true"></span>
+            <div class="relative z-10 space-y-4">
+              <div
+                class="dv-training-pillar-icon w-14 h-14 rounded-2xl bg-dv-iris/10 border border-dv-iris/30 flex items-center justify-center text-dv-iris">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3 class="dv-training-pillar-title m-0 text-xl sm:text-2xl font-black tracking-tight text-dv-aubergine">
+                Hands-On Learning
+              </h3>
+              <p class="m-0 text-sm sm:text-[15px] leading-relaxed text-dv-aubergine/75 font-medium">
+                Experience active learning through real-time projects and tasks that prepare you for the job market.
+              </p>
+            </div>
+
+            <div class="relative z-10">
+              <button type="button" data-dv-pillar-key="handson"
+                class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-dv-iris bg-transparent border-0 p-0 cursor-pointer hover:text-dv-aubergine transition-colors group">
+                <span>Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Career Support -->
+          <article class="dv-training-pillar-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6"
+            data-dv-reveal="right" data-dv-delay="3">
+            <span class="dv-training-pillar-bar" aria-hidden="true"></span>
+            <span class="dv-training-pillar-orb" aria-hidden="true"></span>
+            <div class="relative z-10 space-y-4">
+              <div
+                class="dv-training-pillar-icon w-14 h-14 rounded-2xl bg-dv-iris/10 border border-dv-iris/30 flex items-center justify-center text-dv-iris">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <h3 class="dv-training-pillar-title m-0 text-xl sm:text-2xl font-black tracking-tight text-dv-aubergine">
+                Career Support
+              </h3>
+              <p class="m-0 text-sm sm:text-[15px] leading-relaxed text-dv-aubergine/75 font-medium">
+                Get personalized guidance, resume help, and interview tips to advance your career confidently.
+              </p>
+            </div>
+
+            <div class="relative z-10">
+              <button type="button" data-dv-pillar-key="career"
+                class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-dv-iris bg-transparent border-0 p-0 cursor-pointer hover:text-dv-aubergine transition-colors group">
+                <span>Learn More</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Training Video Showcase Frame -->
+        <div data-dv-reveal="scale"
+          class="dv-training-media-frame rounded-3xl bg-white/[0.04] border border-dv-aqua/25 p-3 sm:p-5 shadow-[0_28px_70px_rgba(0,0,0,0.55)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <!-- Video Viewport -->
+            <div class="lg:col-span-8">
+              <div class="relative overflow-hidden rounded-2xl aspect-[16/9] bg-black border border-white/10">
+                <video id="dvTrainingVideo" class="w-full h-full object-cover object-center" muted loop playsinline
+                  preload="none" poster="assets/images/services-about-company-team.webp">
+                  <source data-src="assets/videos/services-about-collaboration.mp4" type="video/mp4" />
+                </video>
+
+                <!-- Top HUD -->
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <span
+                    class="inline-flex items-center gap-2 rounded-full bg-black/60 backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-dv-aqua">
+                    <span class="w-2 h-2 rounded-full bg-dv-aqua dv-training-video-dot" aria-hidden="true"></span>
+                    Inside Our Agency Floor
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Side Highlights -->
+            <div class="lg:col-span-4 px-2 sm:px-4 pb-3 lg:pb-0 space-y-5">
+              <p class="m-0 text-[11px] font-bold uppercase tracking-[0.2em] text-dv-aqua">
+                Watch How You Learn
+              </p>
+              <h3 class="m-0 text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight text-white">
+                Agency-Style Training Experience
+              </h3>
+              <p class="m-0 text-sm sm:text-[15px] leading-relaxed text-white/75">
+                Step inside DigitalVerto’s Vijayawada studio where learners work alongside senior strategists, SEO
+                architects, and paid media buyers on active campaigns rather than outdated textbook theory.
+              </p>
+              <ul class="list-none m-0 p-0 space-y-2.5 text-sm font-semibold text-white/90">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-dv-aqua shrink-0" aria-hidden="true"></span>
+                  <span>Live Google Ads &amp; Meta Business Suite Labs</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-dv-aqua shrink-0" aria-hidden="true"></span>
+                  <span>Real Client Website SEO &amp; Analytics Audits</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-dv-aqua shrink-0" aria-hidden="true"></span>
+                  <span>Dedicated Placement &amp; Freelance Coaching</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 04: PROGRAM CURRICULUM (18 MODULES)
+         ===================================================================== -->
+    <section id="curriculum" aria-labelledby="curriculum-heading"
+      class="relative dv-training-bg-grid text-dv-aubergine py-20 sm:py-24 lg:py-28 border-t border-dv-aubergine/10 overflow-hidden">
+
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-training-bg-dots absolute inset-0 opacity-75"></div>
+        <div class="dv-training-orb absolute top-20 -right-24 w-[420px] h-[420px] rounded-full"></div>
+        <svg data-dv-parallax="18"
+          class="dv-training-parallax-layer hidden lg:block absolute bottom-12 -left-16 w-[300px] h-[300px] opacity-55"
+          viewBox="0 0 300 300" fill="none">
+          <rect x="70" y="70" width="120" height="120" rx="26" stroke="#00b1af" stroke-width="2.4" stroke-opacity="0.45"
+            transform="rotate(14 130 130)" />
+          <circle cx="210" cy="205" r="38" stroke="#008b89" stroke-width="2.2" stroke-opacity="0.42" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+
+        <!-- Header -->
+        <div class="w-full space-y-4" data-dv-reveal="left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-dv-iris">
+              18 Comprehensive Modules
+            </span>
+          </div>
+          <h2 id="curriculum-heading"
+            class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05] text-dv-aubergine">
+            Program <span class="dv-training-gradient-text">Curriculum</span>
+          </h2>
+          <p class="m-0 w-full text-base sm:text-lg text-dv-aubergine/80 leading-relaxed font-medium">
+            Get industry-recognized certifications from Google, YouTube, and Facebook with Digital Verto’s
+            expert-curated digital marketing program. Stay ahead in 2027!
+          </p>
+        </div>
+
+        <!-- 18 Modules Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- 01 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="foundations">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Digital marketing
+                overview</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Understand digital ecosystems, customer funnels, channel economics, and modern brand positioning.
+              </p>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4"
+            data-category="social-content">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Blogging</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Launch WordPress blogs, structure pillar articles, optimize readability, and build organic authority.
+              </p>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="search-ads">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <path d="M11 8v6M8 11h6" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">SEO</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Master keyword research, on-page, technical SEO, local GMB ranking, and white-hat link building.
+              </p>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="search-ads">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">PPC/Google
+                Advertising</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Build high-ROAS Search, Shopping, and YouTube campaigns with smart bidding and keyword match control.
+              </p>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="search-ads">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Google Analytics
+              </h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Track GA4 events, UTM attribution, conversion funnels, and custom performance reporting dashboards.
+              </p>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4"
+            data-category="social-content">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Social Media
+                Optimization</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Optimize Instagram, LinkedIn, Facebook, and YouTube profiles for organic reach and audience retention.
+              </p>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4"
+            data-category="social-content">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11l18-5v12L3 14v-3z" />
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Social Media
+                Marketing</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Run Meta Ads Manager campaigns, custom/lookalike audiences, pixel tracking, and creative A/B tests.
+              </p>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4"
+            data-category="social-content">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">E-mail Marketing
+              </h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Design automated drip sequences, list segmentation, high-open-rate copywriting, and deliverability best
+                practices.
+              </p>
+            </div>
+          </article>
+
+          <!-- 09 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="search-ads">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+                <polygon points="10 8 15 10 10 12 10 8" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Online Display
+                advertising</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Master banner creatives, programmatic placements, audience retargeting, and brand awareness metrics.
+              </p>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="foundations">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">E-commerce
+                Marketing</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Scale D2C storefronts, product feed optimization, cart recovery funnels, and marketplace growth.
+              </p>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="foundations">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Lead Generation
+              </h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Build high-converting landing pages, lead magnets, WhatsApp/CRM workflows, and cost-per-lead
+                optimization.
+              </p>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4"
+            data-category="social-content">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Mobile Marketing
+              </h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Execute App Store Optimization (ASO), SMS/WhatsApp campaigns, and mobile-first user acquisition.
+              </p>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4"
+            data-category="social-content">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Content Marketing
+              </h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Craft editorial calendars, persuasive copy, short-form reel scripts, and multi-channel distribution
+                systems.
+              </p>
+            </div>
+          </article>
+
+          <!-- 14 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="career">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Affiliated
+                Marketing</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Select profitable affiliate networks, track conversion links, and scale recurring referral commissions.
+              </p>
+            </div>
+          </article>
+
+          <!-- 15 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="foundations">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Marketing
+                Strategies</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Synthesize full-funnel media plans, competitor intelligence, budget allocation, and client pitch decks.
+              </p>
+            </div>
+          </article>
+
+          <!-- 16 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="career">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Adsense
+                Monetization</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Meet Google AdSense &amp; YouTube Partner thresholds, optimize ad placements, and grow RPM sustainably.
+              </p>
+            </div>
+          </article>
+
+          <!-- 17 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="career">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Freelancing
+                Acquisition</h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Win domestic &amp; international retainers, structure pricing proposals, and build a standout portfolio.
+              </p>
+            </div>
+          </article>
+
+          <!-- 18 -->
+          <article class="dv-training-module-card rounded-2xl p-6 flex items-start gap-4" data-category="career">
+            <div
+              class="dv-training-module-icon relative z-10 w-12 h-12 rounded-2xl bg-dv-iris/10 border border-dv-iris/25 flex items-center justify-center text-dv-iris shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+            </div>
+            <div class="relative z-10 min-w-0">
+              <h3 class="m-0 text-base sm:text-lg font-extrabold text-dv-aubergine transition-colors">Interview training
+              </h3>
+              <p class="m-0 mt-1.5 text-xs sm:text-[13px] leading-relaxed text-dv-aubergine/70">
+                Prepare for technical digital marketing rounds, case assignments, HR interviews, and salary negotiation.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 05: DIGITAL GROWTH PATHWAY (5 STAGES)
+         ===================================================================== -->
+    <section id="pathway" aria-labelledby="pathway-heading"
+      class="relative bg-dv-dark text-white py-20 sm:py-24 lg:py-28 overflow-hidden dv-training-bg-dark-grid border-t border-dv-iris/25">
+
+      <div class="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-training-orb-alt top-12 -left-24 w-[400px] h-[400px] rounded-full opacity-45"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6" data-dv-reveal="left">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-0.5 bg-dv-aqua" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-dv-aqua">
+                5-Stage Placement Roadmap
+              </span>
+            </div>
+            <h2 id="pathway-heading"
+              class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05]">
+              Digital Growth <span class="dv-training-gradient-text">Pathway</span>
+            </h2>
+          </div>
+          <p class="m-0 max-w-md text-sm sm:text-base text-white/75 font-medium">
+            A structured five-step progression designed to transform learners into job-ready digital marketers and
+            confident entrepreneurs. Click any stage to inspect its focus.
+          </p>
+        </div>
+
+        <!-- 5 Interactive Pathway Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5" data-dv-reveal="scale">
+
+          <!-- Step 1 -->
+          <button type="button"
+            class="dv-training-pathway-step is-active text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between gap-5"
+            aria-pressed="true" data-step-title="01. Student Evaluation"
+            data-step-desc="Every learner starts with a diagnostic evaluation of digital familiarity, communication strengths, and career aspirations so our mentors can tailor guidance from day one."
+            data-step-outcome="Outcome: Personalized Learning Baseline & Skill Gap Map">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span
+                class="dv-training-pathway-badge inline-flex items-center justify-center w-10 h-10 rounded-full border border-dv-iris/35 bg-dv-iris/10 text-xs font-black text-dv-iris">
+                01
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-dv-aubergine/45">Stage 1</span>
+            </div>
+            <div class="relative z-10">
+              <h3 class="m-0 text-lg font-extrabold text-dv-aubergine">Student Evaluation</h3>
+              <p class="m-0 mt-1.5 text-xs leading-relaxed text-dv-aubergine/70">
+                Baseline assessment of interests, strengths &amp; learning goals.
+              </p>
+            </div>
+          </button>
+
+          <!-- Step 2 -->
+          <button type="button"
+            class="dv-training-pathway-step text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between gap-5"
+            aria-pressed="false" data-step-title="02. Career Mapping"
+            data-step-desc="We match your aptitude to high-growth tracks—Performance Marketing, SEO & Content Strategy, Social Media Management, Freelancing, or Business Growth."
+            data-step-outcome="Outcome: Custom Role Track & Portfolio Roadmap">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span
+                class="dv-training-pathway-badge inline-flex items-center justify-center w-10 h-10 rounded-full border border-dv-iris/35 bg-dv-iris/10 text-xs font-black text-dv-iris">
+                02
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-dv-aubergine/45">Stage 2</span>
+            </div>
+            <div class="relative z-10">
+              <h3 class="m-0 text-lg font-extrabold text-dv-aubergine">Career Mapping</h3>
+              <p class="m-0 mt-1.5 text-xs leading-relaxed text-dv-aubergine/70">
+                Align your strengths with agency roles or brand entrepreneurship.
+              </p>
+            </div>
+          </button>
+
+          <!-- Step 3 -->
+          <button type="button"
+            class="dv-training-pathway-step text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between gap-5"
+            aria-pressed="false" data-step-title="03. Aptitude Training"
+            data-step-desc="Build sharp analytical reasoning, marketing math (CTR, CPC, CPA, ROAS), campaign budgeting accuracy, and confident client communication."
+            data-step-outcome="Outcome: Analytical Campaign Fluency & Test Readiness">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span
+                class="dv-training-pathway-badge inline-flex items-center justify-center w-10 h-10 rounded-full border border-dv-iris/35 bg-dv-iris/10 text-xs font-black text-dv-iris">
+                03
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-dv-aubergine/45">Stage 3</span>
+            </div>
+            <div class="relative z-10">
+              <h3 class="m-0 text-lg font-extrabold text-dv-aubergine">Aptitude Training</h3>
+              <p class="m-0 mt-1.5 text-xs leading-relaxed text-dv-aubergine/70">
+                Master campaign metrics, logical problem-solving &amp; communication.
+              </p>
+            </div>
+          </button>
+
+          <!-- Step 4 -->
+          <button type="button"
+            class="dv-training-pathway-step text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between gap-5"
+            aria-pressed="false" data-step-title="04. Mock Interviews"
+            data-step-desc="Simulate real agency and corporate hiring rounds with DigitalVerto team leads—including live SEO/PPC scenario questions, resume review, and detailed feedback."
+            data-step-outcome="Outcome: Interview-Ready Confidence & Polished Resume">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span
+                class="dv-training-pathway-badge inline-flex items-center justify-center w-10 h-10 rounded-full border border-dv-iris/35 bg-dv-iris/10 text-xs font-black text-dv-iris">
+                04
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-dv-aubergine/45">Stage 4</span>
+            </div>
+            <div class="relative z-10">
+              <h3 class="m-0 text-lg font-extrabold text-dv-aubergine">Mock Interviews</h3>
+              <p class="m-0 mt-1.5 text-xs leading-relaxed text-dv-aubergine/70">
+                Real technical &amp; HR interview simulations with mentor feedback.
+              </p>
+            </div>
+          </button>
+
+          <!-- Step 5 -->
+          <button type="button"
+            class="dv-training-pathway-step text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between gap-5"
+            aria-pressed="false" data-step-title="05. Market Exposure"
+            data-step-desc="Step directly into live industry projects, agency floor workflows, and interviews with our 150+ hiring partners to launch your 3+ LPA digital marketing career."
+            data-step-outcome="Outcome: Live Campaign Portfolio & Hiring Partner Drives">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span
+                class="dv-training-pathway-badge inline-flex items-center justify-center w-10 h-10 rounded-full border border-dv-iris/35 bg-dv-iris/10 text-xs font-black text-dv-iris">
+                05
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-dv-aubergine/45">Stage 5</span>
+            </div>
+            <div class="relative z-10">
+              <h3 class="m-0 text-lg font-extrabold text-dv-aubergine">Market Exposure</h3>
+              <p class="m-0 mt-1.5 text-xs leading-relaxed text-dv-aubergine/70">
+                Live brand execution &amp; placement drives with 150+ hiring partners.
+              </p>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Active Stage Detail Panel -->
+        <div
+          class="dv-training-pathway-detail rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <h3 id="dvPathwayDetailTitle" class="m-0 text-xl sm:text-2xl font-black text-dv-iris">
+              01. Student Evaluation
+            </h3>
+            <p id="dvPathwayDetailCopy" class="m-0 text-sm sm:text-base leading-relaxed text-dv-aubergine/80">
+              Every learner starts with a diagnostic evaluation of digital familiarity, communication strengths, and
+              career aspirations so our mentors can tailor guidance from day one.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <span id="dvPathwayDetailOutcome"
+              class="inline-block rounded-xl bg-dv-iris/10 border border-dv-iris/30 px-4 py-3 text-xs font-extrabold uppercase tracking-[0.08em] text-dv-iris">
+              Outcome: Personalized Learning Baseline &amp; Skill Gap Map
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 06: WHAT OUR STUDENT SAYS ABOUT US...
+         ===================================================================== -->
+    <section id="student-reviews" aria-labelledby="student-reviews-heading"
+      class="relative dv-training-bg-tint-aqua text-dv-aubergine py-20 sm:py-24 lg:py-28 border-t border-dv-aubergine/10 overflow-hidden">
+
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-training-bg-dots absolute inset-0 opacity-75"></div>
+        <div class="dv-training-orb -right-24 top-12 w-[380px] h-[380px] rounded-full"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <!-- Header & Carousel Controls -->
+        <div
+          class="relative pb-8 md:pb-10 border-b border-dv-aubergine/10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <span class="pointer-events-none absolute left-0 -bottom-px h-[3px] w-28 rounded-full bg-dv-iris"
+            aria-hidden="true"></span>
+
+          <div data-dv-reveal="left" class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-dv-iris">
+                Student Stories &amp; Outcomes
+              </span>
+            </div>
+            <h2 id="student-reviews-heading"
+              class="m-0 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.02] text-dv-aubergine">
+              What Our Student <span class="dv-training-gradient-text">says about us...</span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- Dynamic Student Review Cards -->
+        <div id="dvTrainingReviewsGrid" class="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          aria-live="polite"></div>
+
+        <!-- Pagination Dots -->
+        <div class="mt-8 md:mt-10 flex items-center justify-center">
+          <div id="dvTrainingReviewsDots" class="flex items-center justify-center gap-2" role="tablist"
+            aria-label="Student review pages"></div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 07: CLOSING ADMISSIONS CTA
+         ===================================================================== -->
+    <section id="training-cta" aria-labelledby="training-cta-heading"
+      class="relative bg-dv-dark text-white py-20 sm:py-24 lg:py-28 overflow-hidden border-t border-dv-iris/25">
+
+      <!-- Full-Bleed CTA Background Image (Replace src with your custom background image) -->
+      <img src="assets/images/traing-cta-background.jpeg" alt="Digital Verto Training Admissions Background"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        loading="lazy" />
+      <div class="absolute inset-0 dv-training-cta-scrim pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8">
+        <div data-dv-reveal="scale"
+          class="rounded-3xl bg-dv-dark/75 backdrop-blur-md border border-white/15 px-6 py-10 sm:px-12 sm:py-14 text-center shadow-[0_28px_70px_rgba(0,0,0,0.65)] space-y-6">
+          <p
+            class="m-0 inline-flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-dv-aqua">
+            <span class="block w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            Next Batch Admissions Open
+            <span class="block w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+          </p>
+
+          <h2 id="training-cta-heading"
+            class="m-0 text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.05] text-white">
+            READY TO LAUNCH YOUR <span class="text-dv-aqua">DIGITAL CAREER?</span>
+          </h2>
+
+          <p class="m-0 mx-auto max-w-2xl text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-white/85">
+            Join Digital Verto’s job-oriented Digital Marketing Course in Vijayawada. Book a free career counseling
+            session or download our complete 18-module syllabus brochure today.
+          </p>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-4">
+            <button type="button" data-dv-open-brochure
+              class="dv-training-btn-white inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-sm font-extrabold cursor-pointer">
+              <span>Download Brochure</span>
+            </button>
+            <a href="contact.html"
+              class="dv-training-btn-outline inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-sm font-extrabold uppercase tracking-[0.1em] no-underline">
+              <span>Book Free Demo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODAL 1: DOWNLOAD BROCHURE MODAL
+       ========================================================================= -->
+  <div id="dvBrochureModal" class="dv-training-modal fixed inset-0 z-[9995] flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="dvBrochureModalTitle" aria-hidden="true">
+    <div id="dvBrochureModalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+    <div
+      class="dv-training-modal-panel relative z-10 w-full max-w-lg rounded-3xl bg-[#111516] border border-dv-aqua/35 p-6 sm:p-8 text-white shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-dv-aqua">DigitalVerto Academy</p>
+          <h2 id="dvBrochureModalTitle" class="m-0 mt-1 text-2xl font-black uppercase tracking-tight text-white">
+            Course Brochure 2027
+          </h2>
+        </div>
+        <button type="button" id="dvBrochureModalClose" aria-label="Close brochure modal"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-white/5 text-white hover:bg-dv-iris hover:border-dv-aqua cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="m-0 text-sm text-white/75 leading-relaxed">
+        Get the complete 18-module syllabus, Google/YouTube/Facebook certification details, and Digital Growth Pathway
+        schedule.
+      </p>
+
+      <form id="dvBrochureForm" class="space-y-3" novalidate>
+        <div>
+          <label for="dvBrochureName" class="block text-xs font-bold uppercase tracking-[0.12em] text-white/70 mb-1.5">
+            Full Name
+          </label>
+          <input type="text" id="dvBrochureName" placeholder="Enter your name"
+            class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-dv-aqua" />
+        </div>
+        <div>
+          <label for="dvBrochurePhone" class="block text-xs font-bold uppercase tracking-[0.12em] text-white/70 mb-1.5">
+            Phone / WhatsApp Number
+          </label>
+          <input type="tel" id="dvBrochurePhone" placeholder="+91 98765 43210"
+            class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-dv-aqua" />
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button type="submit"
+            class="flex-1 rounded-full bg-dv-iris hover:bg-dv-aqua text-white hover:text-dv-dark font-extrabold text-xs uppercase tracking-[0.12em] px-6 py-3.5 border-0 cursor-pointer transition-colors">
+            Download &amp; Request Call
+          </button>
+          <button type="button" id="dvBrochureInstantBtn"
+            class="rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-[0.1em] px-5 py-3.5 border border-white/20 cursor-pointer transition-colors">
+            Instant Syllabus
+          </button>
+        </div>
+        <p id="dvBrochureFormStatus" class="m-0 text-xs font-semibold" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: WHY CHOOSE PILLAR DETAILS MODAL
+       ========================================================================= -->
+  <div id="dvPillarModal" class="dv-training-modal fixed inset-0 z-[9995] flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="dvPillarModalTitle" aria-hidden="true">
+    <div id="dvPillarModalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+    <div
+      class="dv-training-modal-panel relative z-10 w-full max-w-lg rounded-3xl bg-[#111516] border border-dv-aqua/35 p-6 sm:p-8 text-white shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="m-0 text-[10px] font-bold uppercase tracking-[0.2em] text-dv-aqua">Why Choose Digital Verto</p>
+          <h2 id="dvPillarModalTitle" class="m-0 mt-1 text-2xl font-black uppercase tracking-tight text-white">
+            Expert-Led Training
+          </h2>
+        </div>
+        <button type="button" id="dvPillarModalClose" aria-label="Close detail modal"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-white/5 text-white hover:bg-dv-iris hover:border-dv-aqua cursor-pointer transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="dvPillarModalBody" class="m-0 text-sm sm:text-[15px] text-white/80 leading-relaxed"></p>
+      <ul id="dvPillarModalPoints" class="list-none m-0 p-0 space-y-2.5"></ul>
+
+      <div class="pt-2">
+        <a href="contact.html"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-dv-iris hover:bg-dv-aqua text-white hover:text-dv-dark px-6 py-3 text-xs font-extrabold uppercase tracking-[0.12em] no-underline transition-colors">
+          <span>Talk to Our Admissions Team</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 3: FOOTER (START)
+       ========================================================================= -->
+  <footer class="dv-footer-root" id="dvFooterRoot">
+    <!-- Cursor-Revealed Architectural Art & Soft Ambient Glow -->
+    <div class="dv-footer-spotlight-art" aria-hidden="true"></div>
+    <div class="dv-footer-spotlight-glow" aria-hidden="true"></div>
+
+    <div class="dv-footer-container">
+
+      <!-- Band 1: Four-Column Information Row -->
+      <div class="dv-footer-grid">
+
+        <!-- Column 1: Logo, Description & Contact Details -->
+        <div class="dv-footer-col dv-footer-col-brand" data-dv-reveal>
+          <a href="index.html" class="dv-footer-logo-link" aria-label="DigitalVerto Home">
+            <span class="dv-footer-logo-frame">
+              <img id="dvFooterLogoImg" class="dv-footer-logo-img" src="assets/images/digital-verto-logo.webp"
+                alt="DigitalVerto Logo" width="1080" height="1080" loading="lazy" draggable="false">
+            </span>
+          </a>
+
+          <p class="dv-footer-description">
+            Digital Verto Consulting Private Limited is one of the Best Digital Marketing companies in Vijayawada. Our
+            digital marketing services involve the use of latest technology breakthrough design for your disruptive
+            digital transformation.
+          </p>
+
+          <ul class="dv-footer-contact-list" aria-label="DigitalVerto Contact Details">
+            <li>
+              <a href="mailto:info@digitalverto.com" class="dv-footer-contact-link">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>info@digitalverto.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918644864473" class="dv-footer-contact-link dv-footer-contact-phone"
+                aria-label="Call DigitalVerto at +91 8644-8644-73">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+                <span>+91 8644-8644-73</span>
+              </a>
+            </li>
+            <li class="dv-footer-address-item">
+              <svg class="dv-footer-contact-icon dv-footer-address-icon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <address class="dv-footer-address">
+                57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                Andhra Pradesh 520010
+              </address>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <nav class="dv-footer-col" aria-label="Footer Quick Links" data-dv-reveal>
+          <h2 class="dv-footer-heading">Quick Links</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="index.html" class="dv-footer-link">Home</a></li>
+            <li><a href="about.html" class="dv-footer-link">About Us</a></li>
+            <li><a href="services.html" class="dv-footer-link">Services</a></li>
+            <li><a href="training.html" class="dv-footer-link is-active" aria-current="page">Training</a></li>
+            <li><a href="work.html" class="dv-footer-link">Our Work</a></li>
+            <li><a href="#" class="dv-footer-link" data-dv-placeholder="blog-url">Blog</a></li>
+            <li><a href="contact.html" class="dv-footer-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 3: Services -->
+        <nav class="dv-footer-col" aria-label="DigitalVerto Services" data-dv-reveal>
+          <h2 class="dv-footer-heading">Services</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="services.html#service-01" class="dv-footer-link">Branding &amp; Design</a></li>
+            <li><a href="services.html#service-02" class="dv-footer-link">Web &amp; App Development</a></li>
+            <li><a href="services.html#service-03" class="dv-footer-link">Search Engine Optimisation (SEO)</a></li>
+            <li><a href="services.html#service-04" class="dv-footer-link">PPC Services</a></li>
+            <li><a href="services.html#service-05" class="dv-footer-link">Social Media</a></li>
+            <li><a href="services.html#service-06" class="dv-footer-link">PR &amp; Influencer Marketing</a></li>
+            <li><a href="services.html" class="dv-footer-link dv-footer-more-link" aria-label="View more services">More
+                <span class="dv-footer-more-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 4: Newsletter -->
+        <div class="dv-footer-col dv-footer-col-newsletter" data-dv-reveal>
+          <h2 class="dv-footer-heading">Join our newsletter</h2>
+          <p class="dv-footer-newsletter-copy">
+            Receive digital insights, creative updates, and campaign strategies from DigitalVerto.
+          </p>
+          <form class="dv-footer-newsletter-form" id="dvFooterNewsletterForm" action="" method="post" novalidate>
+            <div class="dv-footer-input-wrap">
+              <label for="dvFooterNewsletterEmail" class="dv-footer-sr-only">Email address</label>
+              <input type="email" id="dvFooterNewsletterEmail" name="email" class="dv-footer-input"
+                placeholder="Email address" autocomplete="email" required>
+              <button type="submit" class="dv-footer-submit-btn" aria-label="Subscribe to DigitalVerto newsletter">
+                <svg class="dv-footer-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+            <p class="dv-footer-newsletter-status" id="dvFooterNewsletterStatus" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Band 2: Oversized DIGITALVERTO Wordmark + Large GET IN TOUCH Pill Button -->
+      <div class="dv-footer-showcase">
+        <div class="dv-footer-wordmark-wrap" data-dv-reveal>
+          <span class="dv-footer-wordmark" aria-label="DIGITALVERTO">
+            <span class="dv-footer-sr-only">DIGITALVERTO</span>
+            <span class="dv-footer-wordmark-digital" aria-hidden="true">DIGITAL</span><span
+              class="dv-footer-wordmark-verto" aria-hidden="true">VERT<span class="dv-footer-wordmark-o"><svg
+                  viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 88.99 37.33 A 41 41 0 1 1 62.67 11.01" stroke="currentColor" stroke-width="11.5"
+                    stroke-linecap="round" />
+                  <circle cx="79" cy="21" r="6.2" fill="#ffffff" />
+                </svg></span></span>
+          </span>
+        </div>
+
+        <a href="contact.html" class="dv-footer-contact-btn" aria-label="Get in touch with DigitalVerto" data-dv-reveal>
+          <span>GET IN TOUCH</span>
+          <svg class="dv-footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Band 3: Bottom Divider, Copyright/Legal & Social Icons -->
+      <div class="dv-footer-bottom" data-dv-reveal>
+        <div class="dv-footer-legal">
+          <p class="dv-footer-copyright">&copy; <span id="dvFooterYear">2026</span> DigitalVerto. All rights reserved.
+          </p>
+          <div class="dv-footer-legal-links">
+            <a href="#" class="dv-footer-legal-link" data-dv-placeholder="privacy-url">Privacy Policy</a>
+            <a href="#" class="dv-footer-legal-link" data-dv-placeholder="terms-url">Terms of Use</a>
+          </div>
+        </div>
+
+        <div class="dv-footer-social-wrap">
+          <span class="dv-footer-social-label">Follow us</span>
+          <ul class="dv-footer-social-list" aria-label="DigitalVerto Social Media">
+            <li>
+              <a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank"
+                rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="dv-footer-social-link" data-dv-placeholder="youtube-url"
+                aria-label="DigitalVerto YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- =========================================================================
+       SECTION 3: FOOTER (END)
+       ========================================================================= -->
+
+  <script src="js/navbar.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/training.js" defer></script>
+</body>
+
+</html>
