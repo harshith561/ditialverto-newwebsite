@@ -1,0 +1,211 @@
+<!-- =========================================================================
+       SECTION 1: NAVBAR (START)
+       ========================================================================= -->
+  <header class="dv-navbar-root" id="dvNavbarRoot">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dv-navbar-bar" aria-label="Primary Navigation">
+
+      <!-- Left Cluster: Brand Logo -->
+      <div class="dv-navbar-left">
+        <!-- Home Logo Link -->
+        <a href="index.html" class="dv-navbar-logo-link" aria-label="DigitalVerto Home">
+          <span class="dv-navbar-logo-frame">
+            <!-- Replace src with your live logo asset path -->
+            <img id="dvNavbarLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp" alt="DigitalVerto Logo"
+              width="1080" height="1080" draggable="false">
+          </span>
+        </a>
+      </div>
+
+      <!-- Right Cluster: Expanding Phone Pill + Animated MENU Pill + CRM Login Button -->
+      <div class="dv-navbar-right">
+
+        <!-- Get in Touch Button -->
+        <a href="contact.html" class="dv-navbar-phone-btn" aria-label="Get in touch" title="Get in touch">
+          <span class="dv-navbar-phone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </span>
+          <span class="dv-navbar-phone-label">Get in touch</span>
+        </a>
+
+        <!-- Animated Hamburger MENU Pill Button -->
+        <button type="button" id="dvNavbarToggle" class="dv-navbar-menu-btn" aria-expanded="false"
+          aria-controls="dvNavbarDrawer" aria-label="Open navigation menu">
+          <span class="dv-navbar-hamburger" aria-hidden="true">
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+          </span>
+          <span class="dv-navbar-menu-label">MENU</span>
+        </button>
+
+        <!-- CRM Login Button (Placed after MENU button on Desktop & Tablet >= 768px; inside drawer on Mobile <= 767px) -->
+        <!-- Replace href="#" with your live DigitalVerto CRM portal URL -->
+        <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" title="CRM Login">
+          <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>CRM Login</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         Right-Anchored Slide-Over Navigation Overlay (Matches Reference Video)
+         ======================================================================= -->
+    <div class="dv-navbar-overlay" id="dvNavbarOverlay" role="dialog" aria-modal="true"
+      aria-labelledby="dvNavbarOverlayTitle" aria-hidden="true">
+      <!-- Clickable Backdrop Scrim -->
+      <div class="dv-navbar-backdrop" id="dvNavbarBackdrop" aria-hidden="true"></div>
+
+      <!-- Slide-Over Drawer Panel -->
+      <aside class="dv-navbar-drawer" id="dvNavbarDrawer">
+        <div>
+          <!-- Overlay Header: Logo + CLOSE Pill -->
+          <div class="dv-navbar-drawer-header">
+            <a href="index.html" class="dv-navbar-logo-link" data-dv-close-on-click="true"
+              aria-label="DigitalVerto Home">
+              <span class="dv-navbar-logo-frame">
+                <!-- Image source synced automatically from #dvNavbarLogoImg when empty (or set path directly) -->
+                <img id="dvNavbarDrawerLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp"
+                  alt="DigitalVerto Logo" width="1080" height="1080" draggable="false">
+              </span>
+            </a>
+
+            <button type="button" id="dvNavbarClose" class="dv-navbar-close-btn" aria-label="Close navigation menu">
+              <span class="dv-navbar-hamburger" aria-hidden="true">
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+              </span>
+              <span>CLOSE</span>
+            </button>
+          </div>
+
+          <!-- Overlay Main Body: Primary Links (Left) + Social & Contact (Right) -->
+          <div class="dv-navbar-drawer-body">
+            <nav aria-label="Main Menu">
+              <h2 id="dvNavbarOverlayTitle" class="dv-navbar-sr-only">Main Navigation</h2>
+              <!-- Primary Navigation Links -->
+              <ul class="dv-navbar-nav-list">
+                <li class="dv-navbar-nav-item">
+                  <a href="index.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Home</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="about.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Company</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="work.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Work</a>
+                </li>
+                <li class="dv-navbar-nav-item dv-navbar-has-dropdown" id="dvNavbarServicesItem">
+                  <div class="dv-navbar-nav-row">
+                    <!-- Separate Services landing page link -->
+                    <a href="services.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Services</a>
+                    <!-- Dedicated dropdown toggle for Services submenu -->
+                    <button type="button" id="dvNavbarServicesToggle" class="dv-navbar-dropdown-toggle"
+                      aria-expanded="false" aria-controls="dvNavbarServicesMenu" aria-label="Toggle Services dropdown">
+                      <svg class="dv-navbar-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Expandable Services Submenu (Add or remove any N number of <li> items here) -->
+                  <div class="dv-navbar-submenu-wrap" id="dvNavbarServicesMenu" aria-hidden="true">
+                    <div class="dv-navbar-submenu-inner">
+                      <ul class="dv-navbar-submenu-list" aria-label="DigitalVerto Services">
+                        <li><a href="services.html#service-01" class="dv-navbar-submenu-link" data-dv-sub-link="true">Branding &amp; Design</a>
+                        </li>
+                        <li><a href="services.html#service-02" class="dv-navbar-submenu-link" data-dv-sub-link="true">Web &amp; App
+                            Development</a></li>
+                        <li><a href="services.html#service-03" class="dv-navbar-submenu-link" data-dv-sub-link="true">Search Engine
+                            Optimisation (SEO)</a></li>
+                        <li><a href="services.html#service-04" class="dv-navbar-submenu-link" data-dv-sub-link="true">PPC Services</a></li>
+                        <li><a href="services.html#service-05" class="dv-navbar-submenu-link" data-dv-sub-link="true">Social Media</a></li>
+                        <li><a href="services.html#service-06" class="dv-navbar-submenu-link" data-dv-sub-link="true">PR &amp; Influencer
+                            Marketing</a></li>
+                        <li><a href="services.html#service-07" class="dv-navbar-submenu-link" data-dv-sub-link="true">Content Marketing</a>
+                        </li>
+                        <li><a href="services.html#service-08" class="dv-navbar-submenu-link" data-dv-sub-link="true">Event Marketing</a></li>
+                        <li><a href="services.html#service-09" class="dv-navbar-submenu-link" data-dv-sub-link="true">Digital Marketing For
+                            Politicians</a></li>
+                        <li><a href="services.html#service-10" class="dv-navbar-submenu-link" data-dv-sub-link="true">WhatsApp Marketing</a>
+                        </li>
+                        <li><a href="services.html#service-11" class="dv-navbar-submenu-link" data-dv-sub-link="true">Video Production</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="#" class="dv-navbar-nav-link" data-dv-nav-link="true" data-dv-placeholder="blog-url">Blog</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="contact.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Contact</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Secondary Column: Mobile CRM Button + Social Links + Contact Info -->
+            <div class="dv-navbar-drawer-aside">
+              <!-- Visible in mobile drawer (<= 767px) so top mobile bar stays clean like reference -->
+              <div class="dv-navbar-drawer-crm">
+                <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" data-dv-close-on-click="true"
+                  title="CRM Login">
+                  <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>CRM Login</span>
+                </a>
+              </div>
+
+              <ul class="dv-navbar-drawer-social" aria-label="DigitalVerto Social Media">
+                <li><a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Instagram</a></li>
+                <li><a href="#" class="dv-navbar-drawer-social-link" data-dv-placeholder="youtube-url" data-dv-close-on-click="true">YouTube</a></li>
+                <li><a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">X</a>
+                </li>
+              </ul>
+
+              <div class="dv-navbar-drawer-contact">
+                <a href="tel:+918644864473" class="dv-navbar-drawer-phone"
+                  aria-label="Call DigitalVerto at +91 8644-8644-73">
+                  +91 8644-8644-73
+                </a>
+                <a href="mailto:info@digitalverto.com" class="dv-navbar-drawer-email"
+                  title="Email DigitalVerto">
+                  info@digitalverto.com
+                </a>
+                <address class="dv-navbar-drawer-address">
+                  57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                  Andhra Pradesh 520010
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Bottom Utility Links -->
+        <div class="dv-navbar-drawer-footer" aria-label="Utility Links">
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="privacy-url" data-dv-close-on-click="true">Privacy Policy</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="terms-url" data-dv-close-on-click="true">Terms of Use</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="support-url" data-dv-close-on-click="true">Support</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="careers-url" data-dv-close-on-click="true">Careers</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (END)
+       ========================================================================= -->

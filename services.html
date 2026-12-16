@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — DigitalVerto | Full-Stack Creative, Marketing &amp; Web Agency</title>
+  <meta name="description"
+    content="Explore DigitalVerto's eleven specialized services: branding and design, web and app development, SEO, PPC, social media, PR, content marketing, event marketing, political campaigns, WhatsApp marketing, and video production." />
+
+  <link rel="icon" href="assets/images/digital-verto-logo.webp" type="image/webp" />
+
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="assets/images/services-hero-background.webp" />
+
+  <!-- Google Fonts: Montserrat (Weights 400–900, Non-Blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet" />
+  </noscript>
+
+  <!-- Pre-Compiled Tailwind CSS (Replaces Render-Blocking Play CDN) -->
+  <link rel="stylesheet" href="css/tailwind.css" />
+
+  <!-- External Custom Stylesheet (Only custom CSS file) -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/services.css" />
+</head>
+
+<body class="m-0 min-h-screen flex flex-col bg-dv-white text-dv-aubergine font-sans antialiased overflow-x-clip">
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (START)
+       ========================================================================= -->
+  <header class="dv-navbar-root" id="dvNavbarRoot">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dv-navbar-bar" aria-label="Primary Navigation">
+
+      <!-- Left Cluster: Brand Logo -->
+      <div class="dv-navbar-left">
+        <!-- Home Logo Link -->
+        <a href="index.html" class="dv-navbar-logo-link" aria-label="DigitalVerto Home">
+          <span class="dv-navbar-logo-frame">
+            <!-- Replace src with your live logo asset path -->
+            <img id="dvNavbarLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp" alt="DigitalVerto Logo"
+              width="1080" height="1080" draggable="false">
+          </span>
+        </a>
+      </div>
+
+      <!-- Right Cluster: Expanding Phone Pill + Animated MENU Pill + CRM Login Button -->
+      <div class="dv-navbar-right">
+
+        <!-- Get in Touch Button -->
+        <a href="contact.html" class="dv-navbar-phone-btn" aria-label="Get in touch" title="Get in touch">
+          <span class="dv-navbar-phone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </span>
+          <span class="dv-navbar-phone-label">Get in touch</span>
+        </a>
+
+        <!-- Animated Hamburger MENU Pill Button -->
+        <button type="button" id="dvNavbarToggle" class="dv-navbar-menu-btn" aria-expanded="false"
+          aria-controls="dvNavbarDrawer" aria-label="Open navigation menu">
+          <span class="dv-navbar-hamburger" aria-hidden="true">
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+          </span>
+          <span class="dv-navbar-menu-label">MENU</span>
+        </button>
+
+        <!-- CRM Login Button (Placed after MENU button on Desktop & Tablet >= 768px; inside drawer on Mobile <= 767px) -->
+        <!-- Replace href="#" with your live DigitalVerto CRM portal URL -->
+        <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" title="CRM Login">
+          <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>CRM Login</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         Right-Anchored Slide-Over Navigation Overlay (Matches Reference Video)
+         ======================================================================= -->
+    <div class="dv-navbar-overlay" id="dvNavbarOverlay" role="dialog" aria-modal="true"
+      aria-labelledby="dvNavbarOverlayTitle" aria-hidden="true">
+      <!-- Clickable Backdrop Scrim -->
+      <div class="dv-navbar-backdrop" id="dvNavbarBackdrop" aria-hidden="true"></div>
+
+      <!-- Slide-Over Drawer Panel -->
+      <aside class="dv-navbar-drawer" id="dvNavbarDrawer">
+        <div>
+          <!-- Overlay Header: Logo + CLOSE Pill -->
+          <div class="dv-navbar-drawer-header">
+            <a href="index.html" class="dv-navbar-logo-link" data-dv-close-on-click="true"
+              aria-label="DigitalVerto Home">
+              <span class="dv-navbar-logo-frame">
+                <!-- Image source synced automatically from #dvNavbarLogoImg when empty (or set path directly) -->
+                <img id="dvNavbarDrawerLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp"
+                  alt="DigitalVerto Logo" width="1080" height="1080" draggable="false">
+              </span>
+            </a>
+
+            <button type="button" id="dvNavbarClose" class="dv-navbar-close-btn" aria-label="Close navigation menu">
+              <span class="dv-navbar-hamburger" aria-hidden="true">
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+              </span>
+              <span>CLOSE</span>
+            </button>
+          </div>
+
+          <!-- Overlay Main Body: Primary Links (Left) + Social & Contact (Right) -->
+          <div class="dv-navbar-drawer-body">
+            <nav aria-label="Main Menu">
+              <h2 id="dvNavbarOverlayTitle" class="dv-navbar-sr-only">Main Navigation</h2>
+              <!-- Primary Navigation Links -->
+              <ul class="dv-navbar-nav-list">
+                <li class="dv-navbar-nav-item">
+                  <a href="index.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Home</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="about.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Company</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="work.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Work</a>
+                </li>
+                <li class="dv-navbar-nav-item dv-navbar-has-dropdown" id="dvNavbarServicesItem">
+                  <div class="dv-navbar-nav-row">
+                    <!-- Separate Services landing page link -->
+                    <a href="services.html" class="dv-navbar-nav-link is-active" aria-current="page" data-dv-nav-link="true">Services</a>
+                    <!-- Dedicated dropdown toggle for Services submenu -->
+                    <button type="button" id="dvNavbarServicesToggle" class="dv-navbar-dropdown-toggle"
+                      aria-expanded="false" aria-controls="dvNavbarServicesMenu" aria-label="Toggle Services dropdown">
+                      <svg class="dv-navbar-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Expandable Services Submenu (Add or remove any N number of <li> items here) -->
+                  <div class="dv-navbar-submenu-wrap" id="dvNavbarServicesMenu" aria-hidden="true">
+                    <div class="dv-navbar-submenu-inner">
+                      <ul class="dv-navbar-submenu-list" aria-label="DigitalVerto Services">
+                        <li><a href="services.html#service-01" class="dv-navbar-submenu-link" data-dv-sub-link="true">Branding &amp; Design</a>
+                        </li>
+                        <li><a href="services.html#service-02" class="dv-navbar-submenu-link" data-dv-sub-link="true">Web &amp; App
+                            Development</a></li>
+                        <li><a href="services.html#service-03" class="dv-navbar-submenu-link" data-dv-sub-link="true">Search Engine
+                            Optimisation (SEO)</a></li>
+                        <li><a href="services.html#service-04" class="dv-navbar-submenu-link" data-dv-sub-link="true">PPC Services</a></li>
+                        <li><a href="services.html#service-05" class="dv-navbar-submenu-link" data-dv-sub-link="true">Social Media</a></li>
+                        <li><a href="services.html#service-06" class="dv-navbar-submenu-link" data-dv-sub-link="true">PR &amp; Influencer
+                            Marketing</a></li>
+                        <li><a href="services.html#service-07" class="dv-navbar-submenu-link" data-dv-sub-link="true">Content Marketing</a>
+                        </li>
+                        <li><a href="services.html#service-08" class="dv-navbar-submenu-link" data-dv-sub-link="true">Event Marketing</a></li>
+                        <li><a href="services.html#service-09" class="dv-navbar-submenu-link" data-dv-sub-link="true">Digital Marketing For
+                            Politicians</a></li>
+                        <li><a href="services.html#service-10" class="dv-navbar-submenu-link" data-dv-sub-link="true">WhatsApp Marketing</a>
+                        </li>
+                        <li><a href="services.html#service-11" class="dv-navbar-submenu-link" data-dv-sub-link="true">Video Production</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="#" class="dv-navbar-nav-link" data-dv-nav-link="true" data-dv-placeholder="blog-url">Blog</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="contact.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Contact</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Secondary Column: Mobile CRM Button + Social Links + Contact Info -->
+            <div class="dv-navbar-drawer-aside">
+              <!-- Visible in mobile drawer (<= 767px) so top mobile bar stays clean like reference -->
+              <div class="dv-navbar-drawer-crm">
+                <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" data-dv-close-on-click="true"
+                  title="CRM Login">
+                  <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>CRM Login</span>
+                </a>
+              </div>
+
+              <ul class="dv-navbar-drawer-social" aria-label="DigitalVerto Social Media">
+                <li><a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Instagram</a></li>
+                <li><a href="#" class="dv-navbar-drawer-social-link" data-dv-placeholder="youtube-url" data-dv-close-on-click="true">YouTube</a></li>
+                <li><a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">X</a>
+                </li>
+              </ul>
+
+              <div class="dv-navbar-drawer-contact">
+                <a href="tel:+918644864473" class="dv-navbar-drawer-phone"
+                  aria-label="Call DigitalVerto at +91 8644-8644-73">
+                  +91 8644-8644-73
+                </a>
+                <a href="mailto:info@digitalverto.com" class="dv-navbar-drawer-email"
+                  title="Email DigitalVerto">
+                  info@digitalverto.com
+                </a>
+                <address class="dv-navbar-drawer-address">
+                  57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                  Andhra Pradesh 520010
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Bottom Utility Links -->
+        <div class="dv-navbar-drawer-footer" aria-label="Utility Links">
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="privacy-url" data-dv-close-on-click="true">Privacy Policy</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="terms-url" data-dv-close-on-click="true">Terms of Use</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="support-url" data-dv-close-on-click="true">Support</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="careers-url" data-dv-close-on-click="true">Careers</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (END)
+       ========================================================================= -->
+
+  <!-- Top Reading / Scroll Progress Hairline -->
+  <div class="dv-services-scroll-progress" aria-hidden="true"></div>
+
+  <main id="dvServicesMain">
+
+    <!-- =====================================================================
+         SECTION 01: HERO (100vh Full-Screen Background, Our Services, Copy & Scroll)
+         ===================================================================== -->
+    <section id="services-hero"
+      class="dv-services-hero relative min-h-[100svh] flex flex-col justify-between bg-[#0d1010] text-dv-white overflow-hidden"
+      aria-labelledby="services-hero-heading">
+
+      <!-- Full-Bleed Background Image -->
+      <img src="assets/images/services-hero-background.webp" alt="Digital Verto creative and digital services studio workspace"
+        width="1533" height="1026" decoding="async"
+        class="dv-services-hero-bg-img absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none" />
+
+      <!-- Dark Editorial Scrim Overlay -->
+
+
+      <!-- Full-Width Hero Heading & Content -->
+      <div class="relative z-10 flex-1 flex items-center w-full px-6 sm:px-10 lg:px-16 xl:px-24 pt-24 pb-6">
+        <div class="w-full space-y-6 sm:space-y-8">
+          <h1 id="services-hero-heading" aria-label="Our Services" data-dv-reveal="left"
+            class="dv-services-hero-text-shadow m-0 flex flex-col items-start gap-y-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-6 sm:gap-y-0 text-4xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] font-black uppercase tracking-tight leading-[1.05]">
+            <span class="text-dv-white">OUR</span>
+            <span class="dv-services-type-wrap" aria-hidden="true">
+              <span id="dvServicesTypedWord" class="dv-services-type-text">SERVICES</span>
+              <span id="dvServicesTypeCursor" class="dv-services-cursor"></span>
+            </span>
+          </h1>
+
+          <div data-dv-reveal="right" data-dv-delay="1"
+            class="w-full rounded-2xl bg-[#0d1010]/65 backdrop-blur-md border border-white/15 p-6 sm:p-8 lg:px-10 lg:py-8 shadow-2xl">
+            <p
+              class="m-0 border-l-4 border-dv-iris pl-5 sm:pl-6 text-base sm:text-lg lg:text-[1.28rem] xl:text-[1.38rem] text-dv-white/95 leading-[1.7] font-medium">
+              At <strong class="font-extrabold text-[#3de0dd]">Digital Verto</strong>, we help startups and established
+              businesses grow through smart, connected digital solutions. From brand identity and web engineering to
+              strategic marketing and creative production, our team turns your brand&rsquo;s true strengths into lasting
+              audience connection and measurable results.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Down Trigger at Bottom of 100vh Screen -->
+      <div data-dv-reveal="left" data-dv-delay="2"
+        class="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-24 pb-8 sm:pb-10 flex justify-center sm:justify-start">
+        <a href="#services-gallery" class="group inline-flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-[0.18em]
+          text-dv-white/90 no-underline transition-colors hover:text-dv-white focus-visible:outline-none
+          focus-visible:ring-2 focus-visible:ring-[#3de0dd] rounded-full">
+          <span class="relative inline-flex items-center justify-center w-12 h-12">
+            <span
+              class="dv-services-scroll-halo pointer-events-none absolute inset-0 rounded-full border-2 border-[#3de0dd]"
+              aria-hidden="true"></span>
+            <span class="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-full bg-dv-iris
+              text-dv-white border-2 border-[#3de0dd] shadow-lg shadow-dv-iris/30 transition-colors
+              group-hover:bg-[#0d1010] group-hover:border-[#3de0dd] group-hover:text-[#3de0dd]">
+              <svg class="dv-services-scroll-arrow w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </span>
+          </span>
+          <span>Scroll Down</span>
+        </a>
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 02: ALL 11 SERVICES ZIGZAG GALLERY
+         ===================================================================== -->
+    <section id="services-gallery"
+      class="dv-services-gallery dv-services-section-defer relative border-t border-dv-aubergine/10 dv-services-bg-grid text-dv-aubergine py-16 md:py-24 overflow-hidden"
+      aria-labelledby="services-gallery-heading">
+
+      <!-- Animated Background Vectors -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-services-bg-orb absolute top-16 -left-24 w-[380px] h-[380px] rounded-full"></div>
+        <div class="dv-services-bg-orb-alt absolute top-[44%] -right-28 w-[420px] h-[420px] rounded-full"></div>
+        <div class="dv-services-bg-orb absolute bottom-20 -left-20 w-[360px] h-[360px] rounded-full"></div>
+
+        <svg data-dv-parallax="16"
+          class="dv-services-parallax-layer hidden lg:block absolute top-[22%] left-0 w-[260px] h-[320px] opacity-75"
+          viewBox="0 0 260 320" fill="none">
+          <path class="dv-services-bg-line" d="M20 26 C 110 90, 32 195, 160 292" stroke="#00b1af" stroke-width="2.2"
+            stroke-opacity="0.45" />
+          <circle cx="160" cy="292" r="5" fill="#00b1af" class="dv-services-bg-dot-pulse" />
+        </svg>
+
+        <svg data-dv-parallax="-14"
+          class="dv-services-parallax-layer hidden lg:block absolute top-[62%] right-0 w-[300px] h-[300px] opacity-75"
+          viewBox="0 0 300 300" fill="none">
+          <circle cx="170" cy="150" r="110" stroke="#00b1af" stroke-width="2.4" stroke-opacity="0.38"
+            stroke-dasharray="9 12" class="dv-services-bg-spin-reverse" />
+          <rect x="70" y="96" width="64" height="64" rx="16" stroke="#008b89" stroke-width="2" stroke-opacity="0.42"
+            class="dv-services-bg-float-slow" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+
+        <!-- Section Header + Summary + Category Filters -->
+        <header class="pb-8 md:pb-12 border-b border-dv-aubergine/10 space-y-6" data-dv-reveal>
+          <div class="space-y-4">
+            <p class="m-0 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-dv-iris">
+              <span class="block w-9 h-1 rounded-full bg-dv-iris" aria-hidden="true"></span>
+              Digital Verto &bull; Vijayawada
+            </p>
+            <h2 id="services-gallery-heading"
+              class="m-0 text-3xl sm:text-5xl lg:text-6xl font-black uppercase leading-[0.98] tracking-tight text-dv-aubergine">
+              BEST <span class="text-dv-iris">SERVICES</span>
+            </h2>
+            <p class="m-0 max-w-4xl text-sm sm:text-base md:text-lg font-medium leading-relaxed text-dv-aubergine/80">
+              In today&rsquo;s fast-moving digital world, lasting growth comes from genuinely connecting with customers
+              and solving their real needs. As the leading digital marketing agency in Vijayawada,
+              <strong class="font-extrabold text-dv-iris">Digital Verto</strong> executes high-impact strategies so your
+              brand stands out, earns trust, and grows profitably.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1" role="group" aria-label="Filter services by category">
+            <button type="button" data-service-filter="all" aria-pressed="true"
+              class="dv-services-filter-btn is-active px-4 py-2 rounded-full border border-dv-aubergine/15 bg-dv-white text-dv-aubergine text-xs font-bold uppercase tracking-[0.08em] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+              All Services (11)
+            </button>
+            <button type="button" data-service-filter="creative" aria-pressed="false" class="dv-services-filter-btn px-4 py-2 rounded-full border border-dv-aubergine/15 bg-dv-white
+              text-dv-aubergine text-xs font-bold uppercase tracking-[0.08em] cursor-pointer focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-dv-iris">
+              Brand &amp; Video
+            </button>
+            <button type="button" data-service-filter="growth" aria-pressed="false" class="dv-services-filter-btn px-4 py-2 rounded-full border border-dv-aubergine/15 bg-dv-white
+              text-dv-aubergine text-xs font-bold uppercase tracking-[0.08em] cursor-pointer focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-dv-iris">
+              SEO &amp; Paid Ads
+            </button>
+            <button type="button" data-service-filter="social" aria-pressed="false" class="dv-services-filter-btn px-4 py-2 rounded-full border border-dv-aubergine/15 bg-dv-white
+              text-dv-aubergine text-xs font-bold uppercase tracking-[0.08em] cursor-pointer focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-dv-iris">
+              Social, PR &amp; Content
+            </button>
+            <button type="button" data-service-filter="tech" aria-pressed="false" class="dv-services-filter-btn px-4 py-2 rounded-full border border-dv-aubergine/15 bg-dv-white
+              text-dv-aubergine text-xs font-bold uppercase tracking-[0.08em] cursor-pointer focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-dv-iris">
+              Web &amp; WhatsApp
+            </button>
+            <button type="button" data-service-filter="campaigns" aria-pressed="false" class="dv-services-filter-btn px-4 py-2 rounded-full border border-dv-aubergine/15 bg-dv-white
+              text-dv-aubergine text-xs font-bold uppercase tracking-[0.08em] cursor-pointer focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-dv-iris">
+              Events &amp; Political
+            </button>
+          </div>
+        </header>
+
+        <!-- Staggered Zigzag Image Gallery (Hover reveals description, click opens service page) -->
+        <!-- Replace each img src with your final service photo and update href to the live service page URL -->
+        <div id="servicesGalleryList"
+          class="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch lg:items-start">
+
+          <!-- 01: Branding & Design -->
+          <a id="service-01" href="#service-branding-design-placeholder" data-service-category="creative"
+            aria-label="Branding and Design — click to view service page" data-dv-reveal="left"
+            class="dv-services-gallery-item group lg:col-span-7 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[16/10] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-branding-design.webp"
+              alt="Branding guidelines, typography systems, and packaging design" width="1200" height="800"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-dv-white">
+                  Branding &amp; Design
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90 max-w-[52ch]">
+                      Distinctive visual identities, custom typography systems, packaging architecture, and brand
+                      guidelines crafted for lasting market recall.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02: Web & App Development -->
+          <a id="service-02" href="#service-web-app-development-placeholder" data-service-category="tech"
+            aria-label="Web and App Development — click to view service page" data-dv-reveal="right"
+            class="dv-services-gallery-item group lg:col-span-5 lg:mt-14 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[4/3] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-web-app-development.webp"
+              alt="Custom web platform and mobile app UI engineering" width="1000" height="664" decoding="async"
+              class="dv-services-image absolute inset-0 block w-full h-full object-cover" loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-white">
+                  Web Development
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90">
+                      High-speed responsive websites, custom web portals, and mobile apps engineered for conversion and
+                      clean UX.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03: Search Engine Optimisation (SEO) -->
+          <a id="service-03" href="#service-seo-placeholder" data-service-category="growth"
+            aria-label="Search Engine Optimisation SEO — click to view service page" data-dv-reveal="left"
+            class="dv-services-gallery-item group lg:col-span-5 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[4/3] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-seo.webp"
+              alt="Search Engine Optimisation ranking growth and technical audit visual" width="1000" height="563"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-white">
+                  Search Engine Optimisation (SEO)
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90">
+                      Technical audits, semantic keyword mapping, and local SEO systems built to capture high-intent
+                      organic search demand.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04: PPC Services -->
+          <a id="service-04" href="#service-ppc-placeholder" data-service-category="growth"
+            aria-label="PPC Services — click to view service page" data-dv-reveal="right"
+            class="dv-services-gallery-item group lg:col-span-7 lg:mt-14 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[16/10] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-ppc.webp"
+              alt="Pay-Per-Click advertising ROAS calibration and targeting" width="1200" height="800" decoding="async"
+              class="dv-services-image absolute inset-0 block w-full h-full object-cover" loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-dv-white">
+                  PPC Services
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90 max-w-[52ch]">
+                      Precision Google Ads, Performance Max, and Meta acquisition campaigns engineered with A/B testing
+                      and live ROAS tracking.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 05: Social Media -->
+          <a id="service-05" href="#service-social-media-placeholder" data-service-category="social"
+            aria-label="Social Media — click to view service page" data-dv-reveal="left"
+            class="dv-services-gallery-item group lg:col-span-7 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[16/10] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-social-media.webp"
+              alt="Social media creative management and short-form video reels" width="1200" height="675"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-dv-white">
+                  Social Media
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90 max-w-[52ch]">
+                      Culture-native storytelling, trend-first vertical reels, and active community management across
+                      Instagram, LinkedIn, YouTube, and X.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 06: PR & Influencer Marketing -->
+          <a id="service-06" href="#service-pr-influencer-placeholder" data-service-category="social"
+            aria-label="PR and Influencer Marketing — click to view service page" data-dv-reveal="right"
+            class="dv-services-gallery-item group lg:col-span-5 lg:mt-14 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[4/3] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-pr-influencer.webp"
+              alt="PR outreach and regional creator influencer network" width="1000" height="563" decoding="async"
+              class="dv-services-image absolute inset-0 block w-full h-full object-cover" loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-white">
+                  PR &amp; Influencer Marketing
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90">
+                      Vetted creator partnerships, regional seeding, and digital PR placements that build authentic
+                      brand credibility.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 07: Content Marketing -->
+          <a id="service-07" href="#service-content-marketing-placeholder" data-service-category="social"
+            aria-label="Content Marketing — click to view service page" data-dv-reveal="left"
+            class="dv-services-gallery-item group lg:col-span-5 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[4/3] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-content-marketing.webp"
+              alt="Editorial content marketing, blogs, and thought leadership assets" width="1000" height="667"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-white">
+                  Content Marketing
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90">
+                      Conversion copywriting, pillar blog ecosystems, case studies, and storytelling assets that educate
+                      and nurture buyers.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 08: Event Marketing -->
+          <a id="service-08" href="#service-event-marketing-placeholder" data-service-category="campaigns"
+            aria-label="Event Marketing — click to view service page" data-dv-reveal="right"
+            class="dv-services-gallery-item group lg:col-span-7 lg:mt-14 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[16/10] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-event-marketing.webp"
+              alt="Live event stage promotion and experiential audience blitz" width="1200" height="800"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-dv-white">
+                  Event Marketing
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90 max-w-[52ch]">
+                      High-urgency ticket funnels, concert creative blitzes, and live on-ground reels engineered to pack
+                      shows and launches.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 09: Digital Marketing For Politicians -->
+          <a id="service-09" href="#service-political-marketing-placeholder" data-service-category="campaigns"
+            aria-label="Digital Marketing For Politicians — click to view service page" data-dv-reveal="left"
+            class="dv-services-gallery-item group lg:col-span-7 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[16/10] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-political-marketing.webp"
+              alt="Political campaign digital war room and constituency sentiment tracking" width="1200" height="675"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-dv-white">
+                  Digital Marketing For Politicians
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90 max-w-[52ch]">
+                      Constituency sentiment mapping, rapid-response narrative desks, and regional voter outreach for
+                      public leaders.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 10: WhatsApp Marketing -->
+          <a id="service-10" href="#service-whatsapp-marketing-placeholder" data-service-category="tech"
+            aria-label="WhatsApp Marketing — click to view service page" data-dv-reveal="right"
+            class="dv-services-gallery-item group lg:col-span-5 lg:mt-14 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[4/3] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-whatsapp-marketing.webp"
+              alt="Automated WhatsApp Business API messaging and customer nurture flows" width="1000" height="563"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-white">
+                  WhatsApp Marketing
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90">
+                      Official WhatsApp Business API broadcasts, qualification chatbots, and automated CRM follow-up
+                      sequences.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- 11: Video Production -->
+          <a id="service-11" href="#service-video-production-placeholder" data-service-category="creative"
+            aria-label="Video Production — click to view service page" data-dv-reveal="scale"
+            class="dv-services-gallery-item group md:col-span-2 lg:col-span-8 lg:col-start-3 rounded-2xl border border-dv-aubergine/15 shadow-[0_18px_42px_rgba(35,31,32,0.12)] min-h-[300px] sm:min-h-[340px] lg:aspect-[16/9] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+            <img src="assets/images/services-video-production.webp"
+              alt="4K commercial video production, soundstage shoots, and color grading" width="1280" height="720"
+              decoding="async" class="dv-services-image absolute inset-0 block w-full h-full object-cover"
+              loading="lazy" />
+            <span class="dv-services-gallery-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <div class="relative z-[2] flex-1 flex flex-col justify-between gap-6 p-5 sm:p-7">
+              <div class="flex items-center justify-end">
+                <span
+                  class="dv-services-gallery-arrow inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/25 bg-[#0d1010]/70 text-dv-white"
+                  aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                <h3 class="m-0 text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight text-dv-white">
+                  Video Production
+                </h3>
+                <span class="dv-services-gallery-line" aria-hidden="true"></span>
+                <div class="dv-services-gallery-desc">
+                  <div class="dv-services-gallery-desc-inner space-y-3 pt-1">
+                    <p class="m-0 text-xs sm:text-sm font-medium leading-relaxed text-dv-white/90 max-w-[56ch]">
+                      End-to-end commercial ad films, brand stories, product explainers, motion graphics, and
+                      broadcast-grade color grading.
+                    </p>
+                    <span
+                      class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3de0dd]">
+                      View Service Page &rarr;
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 03: DIGITAL MARKETING — EDITORIAL THREE-COLUMN SECTION
+         ===================================================================== -->
+    <section id="services-marketing"
+      class="dv-services-section-defer relative bg-[#0d1010] text-dv-white py-20 sm:py-24 lg:py-28 overflow-hidden"
+      aria-labelledby="services-marketing-heading">
+
+      <!-- Dark Animated Background Layer -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-services-bg-dark-grid absolute inset-0"></div>
+        <div class="dv-services-bg-orb absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full opacity-80"></div>
+        <div class="dv-services-bg-orb-alt absolute -bottom-24 -left-24 w-[380px] h-[380px] rounded-full opacity-75">
+        </div>
+        <div class="dv-services-bg-shape-dark hidden lg:block absolute top-14 left-[6%] w-24 h-28 rounded-2xl"></div>
+
+        <svg data-dv-parallax="-16"
+          class="dv-services-parallax-layer hidden md:block absolute top-6 right-[6%] w-[360px] h-[180px] opacity-65"
+          viewBox="0 0 360 180" fill="none">
+          <path class="dv-services-bg-line" d="M20 144 C 115 36, 225 144, 336 28" stroke="#3de0dd" stroke-width="2.2"
+            stroke-opacity="0.55" />
+          <circle cx="336" cy="28" r="5" fill="#3de0dd" class="dv-services-bg-dot-pulse" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+
+        <header class="max-w-3xl mb-12 md:mb-16 space-y-4" data-dv-reveal="left">
+          <div class="flex items-center gap-3">
+            <span class="block w-10 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            <p class="m-0 text-xs font-bold uppercase tracking-[0.22em] text-[#3de0dd]">
+              Integrated Marketing Engine
+            </p>
+          </div>
+          <h2 id="services-marketing-heading"
+            class="m-0 text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.04]">
+            CONNECTED CHANNELS THAT <span class="dv-services-gradient-text">MULTIPLY ROI</span>
+          </h2>
+          <p class="m-0 text-base sm:text-lg font-medium leading-relaxed text-dv-white/75">
+            Instead of fragmented vendors, our marketing teams connect search intent, paid acquisition, social content,
+            and conversion funnels into one measurable revenue pipeline.
+          </p>
+        </header>
+
+        <!-- Editorial Three-Column Layout (1-col mobile, 2+1 centered tablet, 3-col desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-3 gap-6 lg:gap-8">
+
+          <!-- Column 1: Search & Paid Media (SEO + SEM/PPC) -->
+          <article
+            class="dv-services-marketing-card md:col-span-2 lg:col-span-1 rounded-2xl bg-dv-white text-dv-aubergine border border-dv-iris/25 p-6 shadow-[0_24px_54px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6"
+            data-dv-reveal="left" data-dv-delay="1">
+            <div class="space-y-5">
+              <div class="grid grid-cols-2 gap-3">
+                <figure
+                  class="m-0 overflow-hidden rounded-xl bg-[#0d1010] border border-dv-aubergine/10 aspect-[16/10]">
+                  <img src="assets/images/services-marketing-seo.webp" alt="Technical and local SEO ranking architecture"
+                    width="768" height="536" decoding="async"
+                    class="dv-services-marketing-img block w-full h-full object-cover" loading="lazy" />
+                </figure>
+                <figure
+                  class="m-0 overflow-hidden rounded-xl bg-[#0d1010] border border-dv-aubergine/10 aspect-[16/10]">
+                  <img src="assets/images/services-marketing-sem-ppc.webp" alt="SEM and PPC paid acquisition performance"
+                    width="720" height="492" decoding="async"
+                    class="dv-services-marketing-img block w-full h-full object-cover" loading="lazy" />
+                </figure>
+              </div>
+
+              <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-aubergine">
+                SEO &amp; SEM / PPC
+              </h3>
+              <p class="m-0 text-sm font-medium leading-relaxed text-dv-aubergine/75">
+                Capture high-intent search demand organically while accelerating immediate visibility through data-tuned
+                Google Ads and paid search bidding.
+              </p>
+              <p class="m-0 text-sm font-medium leading-relaxed text-dv-aubergine/70">
+                From technical site audits and local search rankings to smart bid calibration and negative-keyword
+                hygiene, every click is engineered for measurable ROAS.
+              </p>
+            </div>
+
+            <ul
+              class="list-none m-0 p-0 pt-4 border-t border-dv-aubergine/10 space-y-2 text-xs font-semibold text-dv-aubergine/85">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-dv-iris" aria-hidden="true"></span>
+                <span>Keyword intent &amp; competitor gap mapping</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-dv-iris" aria-hidden="true"></span>
+                <span>Performance Max &amp; landing-page quality score</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Column 2: Social Media & Content Marketing -->
+          <article
+            class="dv-services-marketing-card md:col-span-2 lg:col-span-1 rounded-2xl bg-dv-white text-dv-aubergine border border-dv-iris/25 p-6 shadow-[0_24px_54px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6"
+            data-dv-reveal="scale" data-dv-delay="2">
+            <div class="space-y-5">
+              <div class="grid grid-cols-2 gap-3">
+                <figure
+                  class="m-0 overflow-hidden rounded-xl bg-[#0d1010] border border-dv-aubergine/10 aspect-[16/10]">
+                  <img src="assets/images/services-marketing-social-media.webp" alt="Social media engagement and video reels"
+                    width="600" height="400" decoding="async"
+                    class="dv-services-marketing-img block w-full h-full object-cover" loading="lazy" />
+                </figure>
+                <figure
+                  class="m-0 overflow-hidden rounded-xl bg-[#0d1010] border border-dv-aubergine/10 aspect-[16/10]">
+                  <img src="assets/images/services-marketing-content.webp" alt="Content marketing and editorial authority"
+                    width="720" height="480" decoding="async"
+                    class="dv-services-marketing-img block w-full h-full object-cover" loading="lazy" />
+                </figure>
+              </div>
+
+              <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-aubergine">
+                Social &amp; Content
+              </h3>
+              <p class="m-0 text-sm font-medium leading-relaxed text-dv-aubergine/75">
+                Build brand affinity and organic reach with thumb-stopping video reels, narrative campaigns, and
+                authoritative editorial content tailored per platform.
+              </p>
+              <p class="m-0 text-sm font-medium leading-relaxed text-dv-aubergine/70">
+                We combine consistent visual calendars, high-retention hooks, and conversion storytelling to turn
+                everyday scrollers into loyal brand advocates.
+              </p>
+            </div>
+
+            <ul
+              class="list-none m-0 p-0 pt-4 border-t border-dv-aubergine/10 space-y-2 text-xs font-semibold text-dv-aubergine/85">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-dv-iris" aria-hidden="true"></span>
+                <span>Platform-specific reels, carousels &amp; copy</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-dv-iris" aria-hidden="true"></span>
+                <span>Editorial pillars that convert readers to leads</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Column 3: Lead Generation & Funnel Architecture -->
+          <article
+            class="dv-services-marketing-card md:col-span-2 md:col-start-2 lg:col-span-1 lg:col-start-auto rounded-2xl bg-dv-white text-dv-aubergine border border-dv-iris/25 p-6 shadow-[0_24px_54px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6"
+            data-dv-reveal="right" data-dv-delay="3">
+            <div class="space-y-5">
+              <figure class="m-0 overflow-hidden rounded-xl bg-[#0d1010] border border-dv-aubergine/10 aspect-[16/10]">
+                <img src="assets/images/services-marketing-lead-generation.webp"
+                  alt="Lead generation funnel and CRM conversion architecture" width="720" height="576" decoding="async"
+                  class="dv-services-marketing-img block w-full h-full object-cover" loading="lazy" />
+              </figure>
+
+              <h3 class="m-0 text-xl sm:text-2xl font-black uppercase tracking-tight text-dv-aubergine">
+                Lead Generation
+              </h3>
+              <p class="m-0 text-sm font-medium leading-relaxed text-dv-aubergine/75">
+                Turn attention into qualified revenue conversations with high-converting landing pages, WhatsApp
+                automation, and full-funnel CRM tracking.
+              </p>
+            </div>
+
+            <ul
+              class="list-none m-0 p-0 pt-4 border-t border-dv-aubergine/10 space-y-2 text-xs font-semibold text-dv-aubergine/85">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-dv-iris" aria-hidden="true"></span>
+                <span>High-intent lead forms &amp; qualification flows</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-dv-iris" aria-hidden="true"></span>
+                <span>Real-time CRM &amp; WhatsApp nurture sequences</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 04: WHAT WE STAND FOR (CHALLENGE / STRATEGY / RESULT)
+         ===================================================================== -->
+    <section id="services-principles"
+      class="dv-services-section-defer relative bg-dv-white text-dv-aubergine py-20 sm:py-24 lg:py-28 overflow-hidden"
+      aria-labelledby="services-principles-heading">
+
+      <!-- Animated Background Layer -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-services-bg-dots absolute inset-0"></div>
+        <div class="dv-services-bg-orb absolute -top-24 left-[8%] w-[360px] h-[360px] rounded-full"></div>
+        <div class="dv-services-bg-orb-alt absolute -bottom-24 right-[6%] w-[380px] h-[380px] rounded-full"></div>
+
+        <svg data-dv-parallax="14"
+          class="dv-services-parallax-layer hidden md:block absolute top-12 -right-14 w-[280px] h-[280px] opacity-75"
+          viewBox="0 0 280 280" fill="none">
+          <circle cx="140" cy="140" r="106" stroke="#00b1af" stroke-width="2.2" stroke-opacity="0.38"
+            stroke-dasharray="7 10" class="dv-services-bg-spin" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+
+        <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-14" data-dv-reveal>
+          <div class="max-w-2xl space-y-3">
+            <p class="m-0 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-dv-iris">
+              <span class="block w-9 h-1 rounded-full bg-dv-iris" aria-hidden="true"></span>
+              Our Approach
+            </p>
+            <h2 id="services-principles-heading"
+              class="m-0 text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.02] text-dv-aubergine">
+              WHAT WE <span class="text-dv-iris">STAND FOR?</span>
+            </h2>
+          </div>
+          <p class="m-0 max-w-lg text-sm sm:text-base font-medium leading-relaxed text-dv-aubergine/80">
+            We&rsquo;re constantly refining our Services. Adding new features. Working to help your business grow.
+          </p>
+        </header>
+
+        <!-- Three Core Cards: Challenge, Strategy, Result (1-col mobile, 2+1 centered tablet, 3-col desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-3 gap-6 lg:gap-8">
+
+          <!-- 01: CHALLENGE -->
+          <article
+            class="dv-services-principle-card md:col-span-2 lg:col-span-1 rounded-2xl bg-dv-white border border-dv-aubergine/10 p-7 sm:p-8 shadow-[0_16px_38px_rgba(35,31,32,0.07)] flex flex-col justify-between gap-6"
+            data-dv-reveal="left" data-dv-delay="1">
+            <span class="dv-services-principle-bar" aria-hidden="true"></span>
+            <span class="dv-services-principle-corner" aria-hidden="true"></span>
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span
+                  class="dv-services-principle-icon w-12 h-12 rounded-xl bg-dv-iris/10 border border-dv-iris/25 text-dv-iris flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <img src="assets/icons/principle-strategy.svg" alt="" width="56" height="56" decoding="async"
+                  class="dv-services-principle-art w-14 h-14 object-contain pointer-events-none select-none"
+                  loading="lazy" aria-hidden="true" />
+              </div>
+              <p class="m-0 text-xs font-extrabold uppercase tracking-[0.14em] text-dv-iris">01</p>
+              <h3
+                class="dv-services-principle-title m-0 text-2xl font-black uppercase tracking-tight text-dv-aubergine">
+                CHALLENGE
+              </h3>
+              <p class="m-0 text-sm sm:text-base font-medium leading-relaxed text-dv-aubergine/80">
+                We begin by analysing the challenges around your brand niche.
+              </p>
+            </div>
+            <p
+              class="relative z-10 m-0 pt-4 border-t border-dv-aubergine/10 text-[11px] font-bold uppercase tracking-[0.14em] text-dv-aubergine/55">
+              Niche Analysis
+            </p>
+          </article>
+
+          <!-- 02: STRATEGY -->
+          <article
+            class="dv-services-principle-card md:col-span-2 lg:col-span-1 rounded-2xl bg-dv-white border border-dv-aubergine/10 p-7 sm:p-8 shadow-[0_16px_38px_rgba(35,31,32,0.07)] flex flex-col justify-between gap-6"
+            data-dv-reveal="scale" data-dv-delay="2">
+            <span class="dv-services-principle-bar" aria-hidden="true"></span>
+            <span class="dv-services-principle-corner" aria-hidden="true"></span>
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span
+                  class="dv-services-principle-icon w-12 h-12 rounded-xl bg-dv-iris/10 border border-dv-iris/25 text-dv-iris flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+                    <path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"></path>
+                  </svg>
+                </span>
+                <img src="assets/icons/principle-craft.svg" alt="" width="56" height="56" decoding="async"
+                  class="dv-services-principle-art w-14 h-14 object-contain pointer-events-none select-none"
+                  loading="lazy" aria-hidden="true" />
+              </div>
+              <p class="m-0 text-xs font-extrabold uppercase tracking-[0.14em] text-dv-iris">02</p>
+              <h3
+                class="dv-services-principle-title m-0 text-2xl font-black uppercase tracking-tight text-dv-aubergine">
+                STRATEGY
+              </h3>
+              <p class="m-0 text-sm sm:text-base font-medium leading-relaxed text-dv-aubergine/80">
+                The team at <strong class="font-bold text-dv-iris">Digital Verto</strong> will outline all possible
+                strategies to overcome the challenges&mdash;those that ensure that there is a reduction in brand
+                rejection and an increase in brand awareness.
+              </p>
+            </div>
+            <p
+              class="relative z-10 m-0 pt-4 border-t border-dv-aubergine/10 text-[11px] font-bold uppercase tracking-[0.14em] text-dv-aubergine/55">
+              Brand Awareness &amp; Trust
+            </p>
+          </article>
+
+          <!-- 03: RESULT -->
+          <article
+            class="dv-services-principle-card md:col-span-2 md:col-start-2 lg:col-span-1 lg:col-start-auto rounded-2xl bg-dv-white border border-dv-aubergine/10 p-7 sm:p-8 shadow-[0_16px_38px_rgba(35,31,32,0.07)] flex flex-col justify-between gap-6"
+            data-dv-reveal="right" data-dv-delay="3">
+            <span class="dv-services-principle-bar" aria-hidden="true"></span>
+            <span class="dv-services-principle-corner" aria-hidden="true"></span>
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span
+                  class="dv-services-principle-icon w-12 h-12 rounded-xl bg-dv-iris/10 border border-dv-iris/25 text-dv-iris flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </span>
+                <img src="assets/icons/principle-transparency.svg" alt="" width="56" height="56" decoding="async"
+                  class="dv-services-principle-art w-14 h-14 object-contain pointer-events-none select-none"
+                  loading="lazy" aria-hidden="true" />
+              </div>
+              <p class="m-0 text-xs font-extrabold uppercase tracking-[0.14em] text-dv-iris">03</p>
+              <h3
+                class="dv-services-principle-title m-0 text-2xl font-black uppercase tracking-tight text-dv-aubergine">
+                RESULT
+              </h3>
+              <p class="m-0 text-sm sm:text-base font-medium leading-relaxed text-dv-aubergine/80">
+                We&rsquo;ll deliver more than you imagine.
+              </p>
+            </div>
+            <p
+              class="relative z-10 m-0 pt-4 border-t border-dv-aubergine/10 text-[11px] font-bold uppercase tracking-[0.14em] text-dv-aubergine/55">
+              Exceeding Expectations
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 05: ABOUT OUR SERVICES TEAM & COLLABORATION
+         ===================================================================== -->
+    <section id="services-about"
+      class="dv-services-section-defer relative bg-[#0d1010] text-dv-white py-20 sm:py-24 lg:py-28 overflow-hidden"
+      aria-labelledby="services-about-heading">
+
+      <!-- Animated Background Vectors -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none" aria-hidden="true">
+        <div class="dv-services-bg-dark-grid absolute inset-0"></div>
+        <div class="dv-services-bg-orb absolute top-10 -left-24 w-[400px] h-[400px] rounded-full opacity-75"></div>
+
+        <svg data-dv-parallax="-18"
+          class="dv-services-parallax-layer hidden md:block absolute -bottom-20 -right-16 w-[400px] h-[400px] opacity-55"
+          viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="160" stroke="#00b1af" stroke-width="2.5" stroke-opacity="0.5"
+            stroke-dasharray="9 12" class="dv-services-bg-spin" />
+          <circle cx="200" cy="200" r="112" stroke="#3de0dd" stroke-width="2" stroke-opacity="0.45"
+            stroke-dasharray="4 10" class="dv-services-bg-spin-reverse" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+          <!-- Left Column: Studio Story, Metrics & CTA -->
+          <div class="lg:col-span-6 space-y-6" data-dv-reveal="left">
+            <div class="flex items-center gap-3">
+              <span class="block w-10 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+              <p class="m-0 text-xs font-bold uppercase tracking-[0.22em] text-[#3de0dd]">
+                The Studio Behind The Work
+              </p>
+            </div>
+
+            <h2 id="services-about-heading"
+              class="m-0 text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.03]">
+              SPECIALISTS WORKING AS <span class="dv-services-gradient-text">ONE TEAM</span>
+            </h2>
+
+            <p class="m-0 text-base sm:text-lg font-medium leading-relaxed text-dv-white/80">
+              Based in Vijayawada and serving brands across India and worldwide, DigitalVerto brings brand
+              strategists, visual designers, performance marketers, filmmakers, and software engineers into daily
+              collaboration.
+            </p>
+
+            <p class="m-0 text-sm sm:text-base font-medium leading-relaxed text-dv-white/70">
+              Whether launching a startup identity, scaling an e-commerce ad funnel, or running a real-time campaign war
+              room, every specialist works from the same shared blueprint.
+            </p>
+
+            <!-- Proof Metrics (White Cards with Corner Circle & Scroll Count-Up: 2+1 centered on mobile, 3-col on sm+) -->
+            <ul class="list-none m-0 p-0 pt-2 grid grid-cols-4 sm:grid-cols-3 gap-3 sm:gap-4">
+              <li
+                class="dv-services-stat-card col-span-2 sm:col-span-1 rounded-2xl bg-dv-white text-dv-aubergine border border-dv-iris/25 p-4 sm:p-5 shadow-[0_20px_48px_rgba(0,0,0,0.45)]">
+                <span class="dv-services-stat-corner" aria-hidden="true"></span>
+                <span class="dv-services-stat-bar relative z-10 block mb-3" aria-hidden="true"></span>
+                <span class="sr-only">11</span>
+                <span
+                  class="dv-services-count relative z-10 block text-2xl sm:text-3xl font-black text-dv-aubergine tabular-nums"
+                  data-count-to="11" aria-hidden="true">11</span>
+                <span
+                  class="relative z-10 block mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-dv-aubergine/65">
+                  Core Services
+                </span>
+              </li>
+              <li
+                class="dv-services-stat-card col-span-2 sm:col-span-1 rounded-2xl bg-dv-white text-dv-aubergine border border-dv-iris/25 p-4 sm:p-5 shadow-[0_20px_48px_rgba(0,0,0,0.45)]">
+                <span class="dv-services-stat-corner" aria-hidden="true"></span>
+                <span class="dv-services-stat-bar relative z-10 block mb-3" aria-hidden="true"></span>
+                <span class="sr-only">150+</span>
+                <span
+                  class="dv-services-count relative z-10 block text-2xl sm:text-3xl font-black text-dv-iris tabular-nums"
+                  data-count-to="150" data-suffix="+" aria-hidden="true">150+</span>
+                <span
+                  class="relative z-10 block mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-dv-aubergine/65">
+                  Campaigns Shipped
+                </span>
+              </li>
+              <li
+                class="dv-services-stat-card col-span-2 col-start-2 sm:col-span-1 sm:col-start-auto rounded-2xl bg-dv-white text-dv-aubergine border border-dv-iris/25 p-4 sm:p-5 shadow-[0_20px_48px_rgba(0,0,0,0.45)]">
+                <span class="dv-services-stat-corner" aria-hidden="true"></span>
+                <span class="dv-services-stat-bar relative z-10 block mb-3" aria-hidden="true"></span>
+                <span class="sr-only">99.4%</span>
+                <span
+                  class="dv-services-count relative z-10 block text-2xl sm:text-3xl font-black text-dv-aubergine tabular-nums"
+                  data-count-to="99.4" data-decimals="1" data-suffix="%" aria-hidden="true">99.4%</span>
+                <span
+                  class="relative z-10 block mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-dv-aubergine/65">
+                  Client Retention
+                </span>
+              </li>
+            </ul>
+
+            <div class="pt-2">
+              <a href="#services-gallery" class="dv-services-btn-sheen group inline-flex items-center justify-center gap-3 rounded-full bg-dv-iris
+                border-[1.5px] border-dv-iris text-dv-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em]
+                px-7 py-4 no-underline shadow-lg shadow-dv-iris/30 transition-all duration-300 hover:bg-[#0d1010]
+                hover:border-[#3de0dd] hover:text-dv-white hover:-translate-y-0.5 focus-visible:outline-none
+                focus-visible:ring-2 focus-visible:ring-[#3de0dd]">
+                <span>Explore Our Services</span>
+
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Team & Collaboration Media -->
+          <div class="lg:col-span-6 relative" data-dv-reveal="right" data-dv-delay="1">
+            <div class="relative">
+              <div class="hidden sm:block absolute -inset-3 rounded-3xl border border-dv-iris/30 pointer-events-none"
+                aria-hidden="true"></div>
+
+              <!-- Primary Studio Collaboration Video Frame (Back) -->
+              <figure id="dvAboutVideoCard"
+                class="dv-services-about-frame group m-0 relative overflow-hidden rounded-2xl border border-white/15 bg-[#151a1b] shadow-2xl aspect-[16/11]">
+                <video id="dvAboutCollabVideo" class="dv-services-about-img block w-full h-full object-cover" muted loop
+                  preload="none" poster="assets/images/services-about-collaboration-poster.webp"
+                  aria-label="DigitalVerto studio collaboration video">
+                  <source data-src="assets/videos/services-about-collaboration.mp4" type="video/mp4" />
+                </video>
+                <span
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1010]/70 via-transparent to-transparent"
+                  aria-hidden="true"></span>
+                <button type="button" id="dvAboutVideoToggle" aria-label="Pause collaboration video"
+                  aria-pressed="false"
+                  class="dv-services-video-toggle z-10 opacity-0 scale-90 pointer-events-none absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#0d1010]/75 backdrop-blur-md border border-[#3de0dd]/70 text-dv-white shadow-lg flex items-center justify-center cursor-pointer hover:bg-dv-iris hover:border-dv-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de0dd]">
+                  <svg id="dvAboutPauseIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                    <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+                  </svg>
+                  <svg id="dvAboutPlayIcon" class="w-5 h-5 hidden translate-x-0.5" viewBox="0 0 24 24"
+                    fill="currentColor" aria-hidden="true">
+                    <polygon points="7,5 19,12 7,19"></polygon>
+                  </svg>
+                </button>
+                <figcaption
+                  class="z-10 pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <span class="hidden sm:inline-block text-xs font-semibold text-dv-white/85">
+                    Strategy &bull; Design &bull; Code
+                  </span>
+                </figcaption>
+              </figure>
+
+              <!-- Secondary Team Image Inset Frame (Front) -->
+              <figure
+                class="dv-services-about-frame relative z-10 mt-4 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-4 sm:w-64 m-0 overflow-hidden rounded-2xl border border-[#3de0dd]/40 bg-[#0d1010] shadow-2xl aspect-[16/10]">
+                <img src="assets/images/services-about-company-team.webp"
+                  alt="DigitalVerto digital marketing and creative team collaborating in the studio" width="800"
+                  height="624" decoding="async"
+                  class="dv-services-about-img block w-full h-full object-cover object-center" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         SECTION 06: CONNECT & DISCUSS SERVICES (BACKGROUND VIDEO CTA)
+         ===================================================================== -->
+    <section id="services-connect"
+      class="dv-services-section-defer relative bg-[#0d1010] text-dv-white border-t border-dv-iris/25 min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] flex items-center py-20 sm:py-24 lg:py-28 overflow-hidden"
+      aria-labelledby="services-connect-heading">
+
+      <!-- Full-Bleed Background Video (Lazy-loaded near viewport) -->
+      <video id="dvConnectBgVideo"
+        class="dv-services-connect-video pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center"
+        muted loop preload="none" poster="assets/images/services-connect-poster.webp" aria-hidden="true">
+        <source data-src="assets/videos/services-connect-background.mp4" type="video/mp4" />
+      </video>
+
+
+      <!-- Centered Foreground Copy & Connect Button -->
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 md:px-8 w-full">
+        <div data-dv-reveal="scale"
+          class="rounded-3xl bg-[#0d1010]/70 backdrop-blur-md border border-white/15 px-6 py-10 sm:px-12 sm:py-14 text-center shadow-[0_28px_70px_rgba(0,0,0,0.65)] space-y-6">
+          <p
+            class="m-0 inline-flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-[#3de0dd]">
+            <span class="block w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            Let&rsquo;s Connect
+            <span class="block w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+          </p>
+
+          <h2 id="services-connect-heading"
+            class="dv-services-hero-text-shadow m-0 text-3xl sm:text-5xl lg:text-[3.25rem] font-black uppercase tracking-tight leading-[1.05] text-dv-white">
+            LET&rsquo;S DISCUSS YOUR <span class="text-[#3de0dd]">SERVICES</span>
+          </h2>
+
+          <p class="m-0 mx-auto max-w-2xl text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-dv-white/90">
+            Have a brand launch, website build, or growth campaign in mind? Connect with
+            <strong class="font-bold text-[#3de0dd]">Digital Verto</strong> to discuss the right services and strategy
+            tailored for your business.
+          </p>
+
+          <div class="pt-3 flex justify-center">
+            <!-- Update href to your live Contact page, booking form, or WhatsApp link -->
+            <span class="dv-services-cta-wrap">
+              <span class="dv-services-cta-halo" aria-hidden="true"></span>
+              <a href="contact.html"
+                class="dv-services-cta-highlight group relative z-10 inline-flex items-center justify-center gap-3 rounded-full text-[#0d1010] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] px-8 py-4 no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de0dd]">
+                <span class="relative z-10">Connect &amp; Discuss Services</span>
+                <svg
+                  class="relative z-10 w-4 h-4 shrink-0 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#3de0dd]"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SECTION 3: FOOTER (START)
+       ========================================================================= -->
+  <footer class="dv-footer-root" id="dvFooterRoot">
+    <!-- Cursor-Revealed Architectural Art & Soft Ambient Glow -->
+    <div class="dv-footer-spotlight-art" aria-hidden="true"></div>
+    <div class="dv-footer-spotlight-glow" aria-hidden="true"></div>
+
+    <div class="dv-footer-container">
+
+      <!-- Band 1: Four-Column Information Row -->
+      <div class="dv-footer-grid">
+
+        <!-- Column 1: Logo, Description & Contact Details -->
+        <div class="dv-footer-col dv-footer-col-brand" data-dv-reveal>
+          <a href="index.html" class="dv-footer-logo-link" aria-label="DigitalVerto Home">
+            <span class="dv-footer-logo-frame">
+              <!-- Replace src with your live logo asset path -->
+              <img id="dvFooterLogoImg" class="dv-footer-logo-img" src="assets/images/digital-verto-logo.webp" alt="DigitalVerto Logo"
+                width="1080" height="1080" loading="lazy" draggable="false">
+            </span>
+          </a>
+
+          <p class="dv-footer-description">
+            Digital Verto Consulting Private Limited is one of the Best Digital Marketing companies in Vijayawada. Our
+            digital marketing services involve the use of latest technology breakthrough design for your disruptive
+            digital transformation.
+          </p>
+
+          <ul class="dv-footer-contact-list" aria-label="DigitalVerto Contact Details">
+            <li>
+              <a href="mailto:info@digitalverto.com" class="dv-footer-contact-link">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>info@digitalverto.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918644864473" class="dv-footer-contact-link dv-footer-contact-phone"
+                aria-label="Call DigitalVerto at +91 8644-8644-73">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+                <span>+91 8644-8644-73</span>
+              </a>
+            </li>
+            <li class="dv-footer-address-item">
+              <svg class="dv-footer-contact-icon dv-footer-address-icon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <address class="dv-footer-address">
+                57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                Andhra Pradesh 520010
+              </address>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <nav class="dv-footer-col" aria-label="Footer Quick Links" data-dv-reveal>
+          <h2 class="dv-footer-heading">Quick Links</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="index.html" class="dv-footer-link">Home</a></li>
+            <li><a href="about.html" class="dv-footer-link">About Us</a></li>
+            <li><a href="services.html" class="dv-footer-link is-active" aria-current="page">Services</a></li>
+            <li><a href="work.html" class="dv-footer-link">Our Work</a></li>
+            <li><a href="#" class="dv-footer-link" data-dv-placeholder="blog-url">Blog</a></li>
+            <li><a href="contact.html" class="dv-footer-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 3: Services -->
+        <nav class="dv-footer-col" aria-label="DigitalVerto Services" data-dv-reveal>
+          <h2 class="dv-footer-heading">Services</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="services.html#service-01" class="dv-footer-link">Branding &amp; Design</a></li>
+            <li><a href="services.html#service-02" class="dv-footer-link">Web &amp; App Development</a></li>
+            <li><a href="services.html#service-03" class="dv-footer-link">Search Engine Optimisation (SEO)</a></li>
+            <li><a href="services.html#service-04" class="dv-footer-link">PPC Services</a></li>
+            <li><a href="services.html#service-05" class="dv-footer-link">Social Media</a></li>
+            <li><a href="services.html#service-06" class="dv-footer-link">PR &amp; Influencer Marketing</a></li>
+            <li><a href="services.html" class="dv-footer-link dv-footer-more-link" aria-label="View more services">More <span
+                  class="dv-footer-more-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 4: Newsletter -->
+        <div class="dv-footer-col dv-footer-col-newsletter" data-dv-reveal>
+          <h2 class="dv-footer-heading">Join our newsletter</h2>
+          <p class="dv-footer-newsletter-copy">
+            Receive digital insights, creative updates, and campaign strategies from DigitalVerto.
+          </p>
+          <form class="dv-footer-newsletter-form" id="dvFooterNewsletterForm" action="" method="post" novalidate>
+            <div class="dv-footer-input-wrap">
+              <label for="dvFooterNewsletterEmail" class="dv-footer-sr-only">Email address</label>
+              <input type="email" id="dvFooterNewsletterEmail" name="email" class="dv-footer-input"
+                placeholder="Email address" autocomplete="email" required>
+              <button type="submit" class="dv-footer-submit-btn" aria-label="Subscribe to DigitalVerto newsletter">
+                <svg class="dv-footer-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+            <p class="dv-footer-newsletter-status" id="dvFooterNewsletterStatus" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Band 2: Oversized DIGITALVERTO Wordmark + Large GET IN TOUCH Pill Button -->
+      <div class="dv-footer-showcase">
+        <div class="dv-footer-wordmark-wrap" data-dv-reveal>
+          <span class="dv-footer-wordmark" aria-label="DIGITALVERTO">
+            <span class="dv-footer-sr-only">DIGITALVERTO</span>
+            <span class="dv-footer-wordmark-digital" aria-hidden="true">DIGITAL</span><span
+              class="dv-footer-wordmark-verto" aria-hidden="true">VERT<span class="dv-footer-wordmark-o"><svg
+                  viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 88.99 37.33 A 41 41 0 1 1 62.67 11.01" stroke="currentColor" stroke-width="11.5"
+                    stroke-linecap="round" />
+                  <circle cx="79" cy="21" r="6.2" fill="#ffffff" />
+                </svg></span></span>
+          </span>
+        </div>
+
+        <!-- Contact page CTA -->
+        <a href="contact.html" class="dv-footer-contact-btn" aria-label="Get in touch with DigitalVerto" data-dv-reveal>
+          <span>GET IN TOUCH</span>
+          <svg class="dv-footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Band 3: Bottom Divider, Copyright/Legal & Social Icons -->
+      <div class="dv-footer-bottom" data-dv-reveal>
+        <div class="dv-footer-legal">
+          <p class="dv-footer-copyright">&copy; <span id="dvFooterYear">2026</span> DigitalVerto. All rights reserved.
+          </p>
+          <div class="dv-footer-legal-links">
+            <a href="#" class="dv-footer-legal-link" data-dv-placeholder="privacy-url">Privacy Policy</a>
+            <a href="#" class="dv-footer-legal-link" data-dv-placeholder="terms-url">Terms of Use</a>
+          </div>
+        </div>
+
+        <div class="dv-footer-social-wrap">
+          <span class="dv-footer-social-label">Follow us</span>
+          <ul class="dv-footer-social-list" aria-label="DigitalVerto Social Media">
+            <li>
+              <a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="dv-footer-social-link" data-dv-placeholder="youtube-url" aria-label="DigitalVerto YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- =========================================================================
+       SECTION 3: FOOTER (END)
+       ========================================================================= -->
+
+  <script src="js/navbar.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/services.js" defer></script>
+</body>
+
+</html>

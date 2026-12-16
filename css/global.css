@@ -1,0 +1,53 @@
+/* ==========================================================================
+   DigitalVerto — Global Stylesheet
+   - Shared brand tokens, typography defaults, selection, and smooth scroll
+   - Brand Colours:
+       Iris Blue     : #00b1af
+       Aubergine     : #231f20
+       White         : #ffffff
+       Luminous Aqua : #3de0dd
+   ========================================================================== */
+
+:root {
+  --dv-iris: #00b1af;
+  --dv-aubergine: #231f20;
+  --dv-white: #ffffff;
+  --dv-aqua: #3de0dd;
+  --dv-dark: #0d1010;
+  --dv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background-color: #ffffff;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #231f20;
+  background-color: #ffffff;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+::selection {
+  background-color: rgba(0, 177, 175, 0.22);
+  color: #231f20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

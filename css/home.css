@@ -1,0 +1,1473 @@
+/* ==========================================================================
+   SECTION 2 CSS: HOMEPAGE (START)
+   - External Custom CSS (Prefix: dv-home-)
+   - Layout, grid, spacing, colours, typography, borders, shadows, and
+     responsive utilities are handled via Tailwind CSS in index.html.
+   - This section contains animations, edge masks, scroll-driven
+     expansion rules, and reduced-motion overrides.
+   ========================================================================== */
+
+/* Top reading/scroll progress hairline */
+.dv-home-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9992;
+  background: linear-gradient(90deg, #00b1af 0%, #3de0dd 100%);
+  transform: scaleX(var(--dv-scroll-p, 0));
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Site-Wide Scroll-Reveal System (Responsive across mobile, tablet, desktop)
+   ========================================================================== */
+
+[data-dv-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-dv-reveal="scale"] {
+  transform: translate3d(0, 24px, 0) scale(0.95);
+}
+
+[data-dv-reveal="left"] {
+  transform: translate3d(-22px, 0, 0);
+}
+
+[data-dv-reveal="right"] {
+  transform: translate3d(22px, 0, 0);
+}
+
+@media (min-width: 768px) {
+  [data-dv-reveal="left"] {
+    transform: translate3d(-56px, 0, 0);
+  }
+
+  [data-dv-reveal="right"] {
+    transform: translate3d(56px, 0, 0);
+  }
+
+  [data-dv-delay="1"] {
+    transition-delay: 0.08s;
+  }
+
+  [data-dv-delay="2"] {
+    transition-delay: 0.16s;
+  }
+
+  [data-dv-delay="3"] {
+    transition-delay: 0.24s;
+  }
+
+  [data-dv-delay="4"] {
+    transition-delay: 0.32s;
+  }
+}
+
+[data-dv-reveal].is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Continuous scroll-linked image zoom (composes multiplicatively with hover transform) */
+[data-dv-scroll-zoom] {
+  --dv-img-p: 0;
+  scale: calc(1 + var(--dv-img-p) * 0.14);
+  will-change: transform, scale;
+}
+
+.dv-home-hero-section {
+  --dv-hero-p: 0;
+  --dv-expand-p: 0;
+  --dv-bar-p: 0;
+}
+
+#dvHomeStatement {
+  --dv-statement-p: 0;
+}
+
+/* Short bottom fade: the mountain runs to the bottom edge of the 100svh hero */
+.dv-home-mountain-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 96%, transparent 100%);
+}
+
+/* Silky smooth zoom-in / zoom-out breathing on the hero mountain */
+.dv-home-mountain-img {
+  transform-origin: center top;
+  backface-visibility: hidden;
+  animation: dvHomeMountainPulse 4.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes dvHomeMountainPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.045);
+  }
+}
+
+/* Monumental vertical display proportions + JS auto-fit horizontal scale */
+.dv-home-wordmark {
+  transform: scaleX(var(--dv-word-scale, 1)) scaleY(1.36);
+}
+
+/* Iris Blue gradient fill on VERTO */
+.dv-home-verto-gradient {
+  display: inline-block;
+  padding: 0.06em 0.1em 0.08em;
+  margin: -0.06em -0.1em -0.08em;
+  background-image: linear-gradient(110deg, #009c9a 0%, #00b1af 35%, #00cbc8 52%, #00b1af 70%, #008b89 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: dvHomeTextSheen 7s ease-in-out infinite;
+}
+
+@keyframes dvHomeTextSheen {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Clean button sweep effect on hover */
+.dv-home-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.dv-home-btn-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.30) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dv-home-btn-sheen:hover::before,
+.dv-home-btn-sheen:focus-visible::before {
+  left: 145%;
+}
+
+/* Hero Scroll Down Circular Highlight Cue */
+.dv-home-scroll-inner {
+  animation: dvHomeScrollDropIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  will-change: transform, opacity;
+}
+
+@keyframes dvHomeScrollDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, clamp(-380px, -45vh, -180px), 0) scale(0.72);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.dv-home-scroll-halo {
+  animation: dvHomeScrollHalo 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.dv-home-scroll-cue {
+  animation: dvHomeScrollGlow 2.2s ease-in-out infinite;
+  will-change: box-shadow, transform;
+}
+
+.dv-home-scroll-cue::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(61, 224, 221, 0.45) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: dvHomeScrollSweep 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.dv-home-scroll-cue:hover::before,
+.dv-home-scroll-cue:focus-visible::before {
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+}
+
+@keyframes dvHomeScrollHalo {
+  0% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes dvHomeScrollGlow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 10px 28px rgba(35, 31, 32, 0.35),
+      0 0 18px rgba(61, 224, 221, 0.35);
+  }
+
+  50% {
+    box-shadow:
+      0 14px 36px rgba(0, 177, 175, 0.48),
+      0 0 28px rgba(61, 224, 221, 0.65);
+  }
+}
+
+@keyframes dvHomeScrollSweep {
+
+  0%,
+  45% {
+    left: -130%;
+  }
+
+  85%,
+  100% {
+    left: 155%;
+  }
+}
+
+.dv-home-scroll-arrow {
+  animation: dvHomeScrollArrow 1.7s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes dvHomeScrollArrow {
+
+  0%,
+  100% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Choreography (Desktop & Tablet >= 768px)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .dv-home-wordmark-wrap {
+    transform: translate3d(0, calc(var(--dv-hero-p) * -20px), 0);
+    will-change: transform;
+  }
+
+  .dv-home-mountain-layer {
+    transform: translate3d(0, calc(var(--dv-hero-p) * 20px), 0) scale(calc(1 + var(--dv-hero-p) * 0.03));
+    will-change: transform;
+  }
+
+  .dv-home-copy-block {
+    transform: translate3d(0, calc(var(--dv-hero-p) * -10px), 0);
+    will-change: transform;
+  }
+
+  .dv-home-scroll-cue-wrap {
+    opacity: clamp(0, calc(1 - var(--dv-hero-p) * 3.2), 1);
+    transform: translate3d(0, calc(var(--dv-hero-p) * 14px), 0);
+    will-change: transform, opacity;
+  }
+
+  .dv-home-collage-row {
+    height: clamp(230px, 23vw, 340px);
+  }
+
+  .dv-home-collage-card {
+    flex: 1 1 0%;
+    height: clamp(230px, 23vw, 340px);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    will-change: flex-grow, height;
+  }
+
+  /* Center Card 3 starts equal width & height, then smoothly grows wider & taller upward */
+  .dv-home-collage-card--3 {
+    flex-grow: calc(1 + var(--dv-expand-p) * 0.78);
+    height: calc(clamp(230px, 23vw, 340px) + var(--dv-expand-p) * clamp(110px, 11.5vw, 175px));
+  }
+
+  /* Close face crop at start -> zooms out smoothly as Card 3 expands */
+  .dv-home-collage-img--center {
+    object-position: center 26%;
+    transform-origin: center 34%;
+    transform: scale(calc(1.42 - var(--dv-expand-p) * 0.42));
+    will-change: transform;
+  }
+
+  .dv-home-collage-card--3:hover .dv-home-collage-img--center {
+    transform: scale(calc(1.45 - var(--dv-expand-p) * 0.41));
+  }
+
+  .dv-home-bottom-bar-wrap {
+    opacity: calc(0.45 + var(--dv-bar-p) * 0.55);
+    transform: translate3d(0, calc((1 - var(--dv-bar-p)) * 18px), 0);
+    will-change: transform, opacity;
+  }
+
+  .dv-home-statement-heading {
+    opacity: calc(0.3 + var(--dv-statement-p) * 0.7);
+    transform: translate3d(0, calc((1 - var(--dv-statement-p)) * 32px), 0);
+    will-change: transform, opacity;
+  }
+}
+
+/* ==========================================================================
+   Mobile (<= 767px): same composition as tablet, lighter motion
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+  /* Close to the tablet proportion so both views feel like one design */
+  .dv-home-wordmark {
+    transform: scaleX(var(--dv-word-scale, 1)) scaleY(1.28);
+  }
+
+  .dv-home-wordmark-wrap {
+    transform: translate3d(0, calc(var(--dv-hero-p) * -14px), 0);
+  }
+
+  .dv-home-mountain-layer {
+    transform: translate3d(0, calc(var(--dv-hero-p) * 14px), 0) scale(calc(1 + var(--dv-hero-p) * 0.03));
+  }
+
+  .dv-home-copy-block {
+    transform: translate3d(0, calc(var(--dv-hero-p) * -8px), 0);
+  }
+
+  /* Cards are never fully hidden, so there is no blank gap before they reveal */
+  .dv-home-collage-card {
+    opacity: 0.35;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dv-home-collage-card.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   SECTION 3: SELECTED WORK (white canvas, same language as the Verto Principle
+   section: teal offset outline frame, soft shadows, teal accents)
+   Images are black & white by default and turn to full colour on hover.
+   ========================================================================== */
+
+/* ---- Card reveal: opposing left/right entrance per pair ---- */
+.dv-home-work-card {
+  opacity: 0;
+  transform: translate3d(-22px, 16px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-work-card:nth-child(even) {
+  transform: translate3d(22px, 16px, 0);
+}
+
+@media (min-width: 768px) {
+  .dv-home-work-card {
+    transform: translate3d(-52px, 18px, 0);
+  }
+
+  .dv-home-work-card:nth-child(even) {
+    transform: translate3d(52px, 18px, 0);
+  }
+}
+
+.dv-home-work-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* The second card of each pair arrives a beat later, so the pair reads as a rhythm */
+@media (min-width: 1024px) {
+  .dv-home-work-card:nth-child(even) {
+    transition-delay: 0.12s;
+  }
+}
+
+/* ---- Frame: lifts straight up with a deeper teal-tinted shadow on hover ---- */
+.dv-home-work-frame {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.5s ease;
+  will-change: transform;
+}
+
+.dv-home-work-card:hover .dv-home-work-frame,
+.dv-home-work-card a:focus-visible .dv-home-work-frame {
+  transform: translate3d(0, -10px, 0);
+  border-color: rgba(0, 177, 175, 0.75);
+  box-shadow: 0 34px 70px rgba(35, 31, 32, 0.24), 0 20px 50px rgba(0, 177, 175, 0.22);
+}
+
+/* Teal wash that rises from the bottom edge on hover */
+.dv-home-work-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 177, 175, 0.3) 0%, rgba(0, 177, 175, 0) 50%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.dv-home-work-card:hover .dv-home-work-frame::after,
+.dv-home-work-card a:focus-visible .dv-home-work-frame::after {
+  opacity: 1;
+}
+
+/* ---- Image: black & white by default, full colour on hover ---- */
+.dv-home-work-img {
+  filter: grayscale(1) contrast(1.06);
+  transform: scale(1);
+  transition: filter 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+.dv-home-work-card:hover .dv-home-work-img,
+.dv-home-work-card a:focus-visible .dv-home-work-img {
+  filter: grayscale(0) contrast(1);
+  transform: scale(1.06);
+}
+
+/* ---- Tag pill: white with dark text, turns solid teal on hover ---- */
+.dv-home-work-tag {
+  z-index: 2;
+  box-shadow: 0 6px 16px rgba(35, 31, 32, 0.14);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.dv-home-work-card:hover .dv-home-work-tag,
+.dv-home-work-card a:focus-visible .dv-home-work-tag {
+  background-color: #00b1af;
+  color: #ffffff;
+}
+
+/* ---- Glass "View case study" pill (same frosted style as the hero copy card), slides up on hover ---- */
+.dv-home-work-view {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(35, 31, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 8px rgba(35, 31, 32, 0.35);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dv-home-work-card:hover .dv-home-work-view,
+.dv-home-work-card a:focus-visible .dv-home-work-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---- Circular arrow: spins into the bottom-right corner on hover ---- */
+.dv-home-work-arrow {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: #00b1af;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 177, 175, 0.4);
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dv-home-work-card:hover .dv-home-work-arrow,
+.dv-home-work-card a:focus-visible .dv-home-work-arrow {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* ---- Teal line under the title: short bar that draws across on hover ---- */
+.dv-home-work-line {
+  display: block;
+  height: 3px;
+  width: 36px;
+  margin-top: 14px;
+  border-radius: 9999px;
+  background-color: #00b1af;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-work-card:hover .dv-home-work-line,
+.dv-home-work-card a:focus-visible .dv-home-work-line {
+  width: 100%;
+}
+
+/* ---- Keyboard focus ring ---- */
+.dv-home-work-card a:focus-visible .dv-home-work-frame {
+  outline: 2px solid #00b1af;
+  outline-offset: 4px;
+}
+
+/* ---- Touch screens have no hover: each card turns to colour once it has scrolled into view ---- */
+@media (hover: none) {
+  .dv-home-work-card.is-visible .dv-home-work-img {
+    filter: grayscale(0) contrast(1);
+    transition-delay: 0.4s;
+  }
+
+  .dv-home-work-arrow,
+  .dv-home-work-view {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dv-home-work-line {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   SECTION 4: SERVICES (white canvas, alternating 01-08 horizontal cards)
+   Grayscale image by default -> full colour + teal glow & arrow rotate on hover.
+   ========================================================================== */
+
+/* Cards stay grounded while inner image & text glide from opposite sides */
+.dv-home-service-card {
+  position: relative;
+}
+
+.dv-home-service-link {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.dv-home-service-card:hover .dv-home-service-link,
+.dv-home-service-link:focus-visible {
+  transform: translate3d(0, -4px, 0);
+  border-color: rgba(0, 177, 175, 0.75);
+  box-shadow: 0 28px 60px rgba(35, 31, 32, 0.14), 0 18px 44px rgba(0, 177, 175, 0.18);
+}
+
+.dv-home-service-link:focus-visible {
+  outline: 2px solid #00b1af;
+  outline-offset: 4px;
+}
+
+/* Index number & title shift to iris teal on hover */
+.dv-home-service-num {
+  color: rgba(35, 31, 32, 0.38);
+  transition: color 0.35s ease;
+}
+
+.dv-home-service-title {
+  color: #231f20;
+  transition: color 0.35s ease;
+}
+
+.dv-home-service-card:hover .dv-home-service-num,
+.dv-home-service-link:focus-visible .dv-home-service-num,
+.dv-home-service-card:hover .dv-home-service-title,
+.dv-home-service-link:focus-visible .dv-home-service-title {
+  color: #00b1af;
+}
+
+/* Circular arrow button: diagonal ↗ at rest -> solid teal horizontal → on hover */
+.dv-home-service-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(35, 31, 32, 0.14);
+  background-color: rgba(35, 31, 32, 0.04);
+  color: #231f20;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dv-home-service-arrow svg {
+  transform: rotate(-45deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-service-card:hover .dv-home-service-arrow,
+.dv-home-service-link:focus-visible .dv-home-service-arrow {
+  background-color: #00b1af;
+  border-color: #00b1af;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 177, 175, 0.34);
+}
+
+.dv-home-service-card:hover .dv-home-service-arrow svg,
+.dv-home-service-link:focus-visible .dv-home-service-arrow svg {
+  transform: rotate(0deg);
+}
+
+/* Media frame: B&W by default -> full colour + subtle zoom & teal bottom wash on hover */
+.dv-home-service-media {
+  transition: border-color 0.4s ease, box-shadow 0.45s ease;
+}
+
+.dv-home-service-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 177, 175, 0.28) 0%, rgba(0, 177, 175, 0) 55%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dv-home-service-img {
+  filter: grayscale(1) contrast(1.06);
+  transform: scale(1);
+  transition: filter 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+.dv-home-service-card:hover .dv-home-service-media,
+.dv-home-service-link:focus-visible .dv-home-service-media {
+  border-color: rgba(0, 177, 175, 0.55);
+  box-shadow: 0 16px 36px rgba(0, 177, 175, 0.16);
+}
+
+.dv-home-service-card:hover .dv-home-service-media::after,
+.dv-home-service-link:focus-visible .dv-home-service-media::after {
+  opacity: 1;
+}
+
+.dv-home-service-card:hover .dv-home-service-img,
+.dv-home-service-link:focus-visible .dv-home-service-img {
+  filter: grayscale(0) contrast(1);
+  transform: scale(1.06);
+}
+
+/* Teal accent bar under the service title: draws wider on hover */
+.dv-home-service-line {
+  display: block;
+  height: 3px;
+  width: 36px;
+  margin-top: 12px;
+  border-radius: 9999px;
+  background-color: #00b1af;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-service-card:hover .dv-home-service-line,
+.dv-home-service-link:focus-visible .dv-home-service-line {
+  width: 112px;
+}
+
+/* Frosted glass pill on bottom-right of image frame, slides up on hover */
+.dv-home-service-view {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 18px rgba(35, 31, 32, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(35, 31, 32, 0.4);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.dv-home-service-card:hover .dv-home-service-view,
+.dv-home-service-link:focus-visible .dv-home-service-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Bottom capability pills */
+.dv-home-service-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(35, 31, 32, 0.12);
+  background-color: rgba(35, 31, 32, 0.03);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(35, 31, 32, 0.72);
+  transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.dv-home-service-card:hover .dv-home-service-pill,
+.dv-home-service-link:focus-visible .dv-home-service-pill {
+  border-color: rgba(0, 177, 175, 0.35);
+  background-color: rgba(0, 177, 175, 0.06);
+  color: #231f20;
+}
+
+@media (hover: none) {
+  .dv-home-service-card.is-visible .dv-home-service-img {
+    filter: grayscale(0) contrast(1);
+    transition-delay: 0.35s;
+  }
+
+  .dv-home-service-card.is-visible .dv-home-service-num,
+  .dv-home-service-card.is-visible .dv-home-service-title {
+    color: #00b1af;
+  }
+
+  .dv-home-service-card.is-visible .dv-home-service-arrow {
+    background-color: #00b1af;
+    border-color: #00b1af;
+    color: #ffffff;
+  }
+
+  .dv-home-service-card.is-visible .dv-home-service-arrow svg {
+    transform: rotate(0deg);
+  }
+
+  .dv-home-service-view {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dv-home-service-line {
+    width: 72px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 5: SHOWREEL / TRANSFORMATION BANNER (aqua-teal canvas + dark bezel)
+   ========================================================================== */
+
+.dv-home-showreel-section {
+  background: linear-gradient(135deg, #4be7e4 0%, #36dcd9 55%, #24cfcc 100%);
+}
+
+/* Subtle architectural grid overlay on the aqua-teal canvas */
+.dv-home-showreel-grid {
+  background-image:
+    linear-gradient(to right, rgba(35, 31, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 31, 32, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 20%, transparent 100%);
+}
+
+/* Soft drifting ambient highlight */
+.dv-home-showreel-orb {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 68%);
+  animation: dvHomeOrbFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes dvHomeOrbFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(-40px, 28px, 0) scale(1.12);
+  }
+}
+
+/* Header columns use opposing data-dv-reveal="left/right" */
+
+/* Cinema bezel scroll-in reveal + hover glow */
+.dv-home-showreel-frame {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    box-shadow 0.45s ease;
+}
+
+.dv-home-showreel-frame.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.dv-home-showreel-frame:hover {
+  box-shadow: 0 38px 86px rgba(35, 31, 32, 0.44), 0 0 0 1px rgba(61, 224, 221, 0.45);
+}
+
+/* Continuous slow cinema Ken-Burns motion inside the frame */
+.dv-home-showreel-img {
+  animation: dvHomeCinemaDrift 18s ease-in-out infinite alternate;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+  will-change: transform;
+}
+
+@keyframes dvHomeCinemaDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.dv-home-showreel-frame:hover .dv-home-showreel-img {
+  animation-play-state: paused;
+  filter: contrast(1.05) saturate(1.08);
+}
+
+/* Glass light sweep across the cinema viewport on hover */
+.dv-home-showreel-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-showreel-frame:hover .dv-home-showreel-sheen::before {
+  left: 145%;
+}
+
+/* Pulsing live studio indicator dot */
+.dv-home-showreel-dot {
+  box-shadow: 0 0 0 0 rgba(61, 224, 221, 0.7);
+  animation: dvHomeLivePulse 2s ease-out infinite;
+}
+
+@keyframes dvHomeLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 224, 221, 0.65);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(61, 224, 221, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 224, 221, 0);
+  }
+}
+
+/* Animated 4-bar studio motion equalizer */
+.dv-home-eq span {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #3de0dd;
+  transform-origin: bottom;
+  animation: dvHomeEqBar 1.1s ease-in-out infinite alternate;
+}
+
+.dv-home-eq span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dv-home-eq span:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.dv-home-eq span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes dvHomeEqBar {
+  0% {
+    transform: scaleY(0.32);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   SECTION 7: GOOGLE REVIEWS CAROUSEL (white canvas, Google Review card style)
+   ========================================================================== */
+
+.dv-home-review-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.dv-home-review-card:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(0, 177, 175, 0.65);
+  box-shadow: 0 24px 52px rgba(35, 31, 32, 0.11), 0 14px 34px rgba(0, 177, 175, 0.14);
+}
+
+.dv-home-review-card.is-entering {
+  animation: dvHomeReviewFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dvHomeReviewFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dv-home-review-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  border: 0;
+  padding: 0;
+  background-color: rgba(35, 31, 32, 0.18);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.dv-home-review-dot.is-active {
+  width: 26px;
+  background-color: #00b1af;
+}
+
+/* ==========================================================================
+   SECTION 6: OUR CLIENTS (white canvas, borderless full-color logo tiles)
+   ========================================================================== */
+
+.dv-home-client-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 0;
+  box-shadow: none;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-client-tile.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.dv-home-client-tile:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+/* Client logo image: full colour, cover fill, subtle zoom on hover */
+.dv-home-client-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-client-tile:hover .dv-home-client-logo {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   SECTION 8: FAQ ACCORDION (white canvas, clean hairline dividers)
+   ========================================================================== */
+
+.dv-home-faq-item {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-faq-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.dv-home-faq-question {
+  transition: color 0.3s ease;
+}
+
+.dv-home-faq-trigger:hover .dv-home-faq-question,
+.dv-home-faq-trigger:focus-visible .dv-home-faq-question,
+.dv-home-faq-item.is-open .dv-home-faq-question {
+  color: #00b1af;
+}
+
+.dv-home-faq-trigger:focus-visible {
+  outline: 2px solid #00b1af;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.dv-home-faq-plus svg {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-faq-item.is-open .dv-home-faq-plus svg {
+  transform: rotate(45deg);
+}
+
+/* Smooth CSS grid-row accordion collapse/expand */
+.dv-home-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-faq-item.is-open .dv-home-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.dv-home-faq-panel-inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dv-home-faq-item.is-open .dv-home-faq-panel-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.06s;
+}
+
+/* ==========================================================================
+   SECTION 9: READY TO CONNECT CTA BANNER (background image + glass card)
+   ========================================================================== */
+
+.dv-home-connect-banner {
+  transition: box-shadow 0.45s ease;
+}
+
+.dv-home-connect-bg {
+  transform: scale(1.01);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.dv-home-connect-banner:hover .dv-home-connect-bg {
+  transform: scale(1.06);
+}
+
+.dv-home-connect-scrim {
+  background: linear-gradient(125deg, rgba(16, 18, 20, 0.90) 0%, rgba(35, 31, 32, 0.78) 55%, rgba(0, 177, 175, 0.45) 100%);
+}
+
+/* ==========================================================================
+   Page-Wide & Section-Specific Animated Background System
+   - Inspired by About Us editorial vector motion & Work geometric depth
+   - Uses transform/opacity/stroke-dashoffset for smooth GPU compositing
+   ========================================================================== */
+
+/* ---- Subtle Light Surface Textures (radially/vertically masked for seamless flow) ---- */
+.dv-home-bg-dots-soft {
+  background-image: radial-gradient(rgba(0, 177, 175, 0.28) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.96) 12%, rgba(0, 0, 0, 0.96) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.96) 12%, rgba(0, 0, 0, 0.96) 88%, transparent 100%);
+}
+
+.dv-home-bg-dots-hero {
+  background-image: radial-gradient(rgba(0, 177, 175, 0.28) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 94% 76% at 50% 24%, rgba(0, 0, 0, 0.95) 18%, transparent 86%);
+  mask-image: radial-gradient(ellipse 94% 76% at 50% 24%, rgba(0, 0, 0, 0.95) 18%, transparent 86%);
+}
+
+.dv-home-bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(0, 177, 175, 0.095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 177, 175, 0.095) 1px, transparent 1px),
+    linear-gradient(150deg, #ffffff 0%, #eefafa 55%, #ffffff 100%);
+  background-size: 54px 54px, 54px 54px, 100% 100%;
+}
+
+.dv-home-bg-grid-masked {
+  background-image:
+    linear-gradient(to right, rgba(0, 177, 175, 0.105) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 177, 175, 0.105) 1px, transparent 1px),
+    linear-gradient(160deg, rgba(255, 255, 255, 0) 0%, rgba(234, 248, 248, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+  background-size: 54px 54px, 54px 54px, 100% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.98) 10%, rgba(0, 0, 0, 0.98) 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.98) 10%, rgba(0, 0, 0, 0.98) 90%, transparent 100%);
+}
+
+.dv-home-bg-tint-aqua {
+  background: linear-gradient(160deg, #ffffff 0%, #ebf9f9 50%, #ffffff 100%);
+}
+
+/* Dark-surface subtle drifting architectural grid (CTA & Connect banner) */
+.dv-home-bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(61, 224, 221, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 224, 221, 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 62% 50%, #000000 18%, transparent 86%);
+  mask-image: radial-gradient(ellipse 88% 78% at 62% 50%, #000000 18%, transparent 86%);
+  animation: dvHomeGridDrift 22s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes dvHomeGridDrift {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+/* ---- Soft Drifting Radial Glow Orbs ---- */
+.dv-home-bg-orb {
+  background: radial-gradient(circle at center,
+      rgba(61, 224, 221, 0.28) 0%,
+      rgba(0, 177, 175, 0.14) 46%,
+      rgba(255, 255, 255, 0) 75%);
+  animation: dvHomeBgOrbDrift 16s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.dv-home-bg-orb-alt {
+  background: radial-gradient(circle at center,
+      rgba(0, 177, 175, 0.24) 0%,
+      rgba(61, 224, 221, 0.11) 48%,
+      rgba(255, 255, 255, 0) 76%);
+  animation: dvHomeBgOrbDrift 20s ease-in-out infinite alternate-reverse;
+  will-change: transform, opacity;
+}
+
+@keyframes dvHomeBgOrbDrift {
+  0% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate3d(16px, -18px, 0) scale(1.06);
+  }
+
+  100% {
+    opacity: 0.82;
+    transform: translate3d(-14px, 14px, 0) scale(0.98);
+  }
+}
+
+/* ---- Floating Geometric Frames (Work & Portfolio visual accents) ---- */
+.dv-home-bg-frame {
+  border: 2px solid rgba(0, 177, 175, 0.40);
+  background: linear-gradient(145deg, rgba(61, 224, 221, 0.15) 0%, rgba(0, 177, 175, 0.04) 100%);
+  box-shadow: 0 12px 30px -12px rgba(0, 177, 175, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  animation: dvHomeFrameFloat 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.dv-home-bg-frame-alt {
+  border: 1.75px solid rgba(35, 31, 32, 0.16);
+  background: linear-gradient(155deg, rgba(0, 177, 175, 0.11) 0%, rgba(61, 224, 221, 0.03) 100%);
+  animation: dvHomeFloatSlow 21s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+}
+
+@keyframes dvHomeFrameFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translate3d(-10px, -16px, 0) rotate(2deg);
+  }
+
+  100% {
+    transform: translate3d(8px, 10px, 0) rotate(-2deg);
+  }
+}
+
+/* ---- Scroll Parallax Wrapper & Continuous Vector Animations ---- */
+.dv-home-parallax-layer {
+  will-change: transform;
+  transition: transform 0.14s ease-out;
+}
+
+.dv-home-bg-spin {
+  animation: dvHomeSpinSlow 30s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.dv-home-bg-spin-reverse {
+  animation: dvHomeSpinReverse 38s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes dvHomeSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dvHomeSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.dv-home-bg-float {
+  animation: dvHomeFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dv-home-bg-float-slow {
+  animation: dvHomeFloatSlow 9s ease-in-out 1s infinite;
+  will-change: transform;
+}
+
+@keyframes dvHomeFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -11px, 0);
+  }
+}
+
+@keyframes dvHomeFloatSlow {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(8px, -14px, 0) rotate(3deg);
+  }
+}
+
+.dv-home-bg-pulse {
+  animation: dvHomePulseSoft 3.4s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+@keyframes dvHomePulseSoft {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+.dv-home-bg-stroke {
+  stroke-dasharray: 8 11;
+  animation: dvHomeStrokeFlow 24s linear infinite;
+}
+
+.dv-home-bg-stroke-reverse {
+  stroke-dasharray: 6 10;
+  animation: dvHomeStrokeFlow 28s linear infinite reverse;
+}
+
+@keyframes dvHomeStrokeFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -190;
+  }
+}
+
+/* ==========================================================================
+   Reduced-Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dv-home-verto-gradient {
+    animation: none !important;
+  }
+
+  .dv-home-wordmark-wrap,
+  .dv-home-mountain-layer,
+  .dv-home-mountain-img,
+  .dv-home-copy-block,
+  .dv-home-scroll-cue-wrap,
+  .dv-home-scroll-inner,
+  .dv-home-scroll-halo,
+  .dv-home-scroll-cue,
+  .dv-home-scroll-cue::before,
+  .dv-home-scroll-arrow,
+  .dv-home-collage-card,
+  .dv-home-collage-img--center,
+  .dv-home-bottom-bar-wrap,
+  .dv-home-statement-heading,
+  .dv-home-btn-sheen::before,
+  .dv-home-work-card,
+  .dv-home-work-frame,
+  .dv-home-work-img,
+  .dv-home-work-view,
+  .dv-home-work-tag,
+  .dv-home-work-arrow,
+  .dv-home-work-line,
+  .dv-home-service-card,
+  .dv-home-service-link,
+  .dv-home-service-media,
+  .dv-home-service-img,
+  .dv-home-service-arrow,
+  .dv-home-service-arrow svg,
+  .dv-home-service-num,
+  .dv-home-service-title,
+  .dv-home-service-pill,
+  .dv-home-service-line,
+  .dv-home-service-view,
+  .dv-home-showreel-head,
+  .dv-home-showreel-frame,
+  .dv-home-showreel-img,
+  .dv-home-showreel-orb,
+  .dv-home-showreel-dot,
+  .dv-home-showreel-sheen::before,
+  .dv-home-eq span,
+  .dv-home-review-card,
+  .dv-home-review-card.is-entering,
+  .dv-home-review-dot,
+  .dv-home-review-nav,
+  .dv-home-clients-head,
+  .dv-home-client-tile,
+  .dv-home-client-logo,
+  .dv-home-faq-head,
+  .dv-home-faq-item,
+  .dv-home-faq-question,
+  .dv-home-faq-plus svg,
+  .dv-home-faq-panel,
+  .dv-home-faq-panel-inner,
+  .dv-home-connect-banner,
+  .dv-home-connect-bg,
+  .dv-home-scroll-progress,
+  [data-dv-reveal],
+  [data-dv-scroll-zoom] {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    scale: 1 !important;
+    opacity: 1 !important;
+  }
+
+  .dv-home-bg-dark-grid,
+  .dv-home-bg-orb,
+  .dv-home-bg-orb-alt,
+  .dv-home-bg-frame,
+  .dv-home-bg-frame-alt,
+  .dv-home-parallax-layer,
+  .dv-home-bg-spin,
+  .dv-home-bg-spin-reverse,
+  .dv-home-bg-float,
+  .dv-home-bg-float-slow,
+  .dv-home-bg-pulse,
+  .dv-home-bg-stroke,
+  .dv-home-bg-stroke-reverse {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   SECTION 2 CSS: HOMEPAGE (END)
+   ========================================================================== */

@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work — DigitalVerto Vijayawada | Ideas Made Visible. Impact Made Real.</title>
+  <meta name="description"
+    content="Explore the creative work of DigitalVerto, a full-service branding, digital marketing, political campaign, event marketing, and web design agency in Vijayawada, Andhra Pradesh." />
+  <meta name="keywords"
+    content="DigitalVerto, Digital Verto Consulting, Vijayawada digital marketing agency, branding and design Vijayawada, political campaign marketing Andhra Pradesh, event marketing Vijayawada, web design agency" />
+  <meta name="author" content="DigitalVerto — Digital Verto Consulting Pvt. Ltd., Vijayawada" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DigitalVerto" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Our Work — DigitalVerto Vijayawada | Ideas Made Visible. Impact Made Real." />
+  <meta property="og:description"
+    content="From bold brand identities and high-growth digital campaigns to political outreach, live events, and custom web experiences in Vijayawada and beyond." />
+  <meta property="og:image" content="assets/images/work-hero-reel-poster.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Our Work — DigitalVerto Vijayawada" />
+  <meta name="twitter:description"
+    content="Ideas Made Visible. Impact Made Real. Explore DigitalVerto's creative portfolio across branding, digital marketing, political campaigns, events, and web design." />
+  <meta name="twitter:image" content="assets/images/work-hero-reel-poster.webp" />
+
+
+
+  <link rel="icon" href="assets/images/digital-verto-logo.webp" type="image/webp" />
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & DigitalVerto Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    const dvTailwind = /** @type {Record<string, unknown> | undefined} */ (
+      window["tailwind"]
+    );
+    if (dvTailwind) {
+      dvTailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "dv-iris": "#00b1af",
+              "dv-aubergine": "#231f20",
+              "dv-white": "#ffffff",
+              "dv-canvas": "#ffffff"
+            },
+            fontFamily: {
+              sans: ["Montserrat", "sans-serif"]
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Custom Work Page Styles -->
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/work.css" />
+</head>
+
+<body class="m-0 min-h-screen flex flex-col bg-dv-white text-dv-aubergine font-sans antialiased overflow-x-clip">
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (START)
+       ========================================================================= -->
+  <header class="dv-navbar-root" id="dvNavbarRoot">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dv-navbar-bar" aria-label="Primary Navigation">
+
+      <!-- Left Cluster: Brand Logo -->
+      <div class="dv-navbar-left">
+        <!-- Home Logo Link -->
+        <a href="index.html" class="dv-navbar-logo-link" aria-label="DigitalVerto Home">
+          <span class="dv-navbar-logo-frame">
+            <!-- Replace src with your live logo asset path -->
+            <img id="dvNavbarLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp" alt="DigitalVerto Logo"
+              width="1080" height="1080" draggable="false">
+          </span>
+        </a>
+      </div>
+
+      <!-- Right Cluster: Expanding Phone Pill + Animated MENU Pill + CRM Login Button -->
+      <div class="dv-navbar-right">
+
+        <!-- Get in Touch Button -->
+        <a href="contact.html" class="dv-navbar-phone-btn" aria-label="Get in touch" title="Get in touch">
+          <span class="dv-navbar-phone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </span>
+          <span class="dv-navbar-phone-label">Get in touch</span>
+        </a>
+
+        <!-- Animated Hamburger MENU Pill Button -->
+        <button type="button" id="dvNavbarToggle" class="dv-navbar-menu-btn" aria-expanded="false"
+          aria-controls="dvNavbarDrawer" aria-label="Open navigation menu">
+          <span class="dv-navbar-hamburger" aria-hidden="true">
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+          </span>
+          <span class="dv-navbar-menu-label">MENU</span>
+        </button>
+
+        <!-- CRM Login Button (Placed after MENU button on Desktop & Tablet >= 768px; inside drawer on Mobile <= 767px) -->
+        <!-- Replace href="#" with your live DigitalVerto CRM portal URL -->
+        <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" title="CRM Login">
+          <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>CRM Login</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         Right-Anchored Slide-Over Navigation Overlay (Matches Reference Video)
+         ======================================================================= -->
+    <div class="dv-navbar-overlay" id="dvNavbarOverlay" role="dialog" aria-modal="true"
+      aria-labelledby="dvNavbarOverlayTitle" aria-hidden="true">
+      <!-- Clickable Backdrop Scrim -->
+      <div class="dv-navbar-backdrop" id="dvNavbarBackdrop" aria-hidden="true"></div>
+
+      <!-- Slide-Over Drawer Panel -->
+      <aside class="dv-navbar-drawer" id="dvNavbarDrawer">
+        <div>
+          <!-- Overlay Header: Logo + CLOSE Pill -->
+          <div class="dv-navbar-drawer-header">
+            <a href="index.html" class="dv-navbar-logo-link" data-dv-close-on-click="true"
+              aria-label="DigitalVerto Home">
+              <span class="dv-navbar-logo-frame">
+                <!-- Image source synced automatically from #dvNavbarLogoImg when empty (or set path directly) -->
+                <img id="dvNavbarDrawerLogoImg" class="dv-navbar-logo-img" src="assets/images/digital-verto-logo.webp"
+                  alt="DigitalVerto Logo" width="1080" height="1080" draggable="false">
+              </span>
+            </a>
+
+            <button type="button" id="dvNavbarClose" class="dv-navbar-close-btn" aria-label="Close navigation menu">
+              <span class="dv-navbar-hamburger" aria-hidden="true">
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+              </span>
+              <span>CLOSE</span>
+            </button>
+          </div>
+
+          <!-- Overlay Main Body: Primary Links (Left) + Social & Contact (Right) -->
+          <div class="dv-navbar-drawer-body">
+            <nav aria-label="Main Menu">
+              <h2 id="dvNavbarOverlayTitle" class="dv-navbar-sr-only">Main Navigation</h2>
+              <!-- Primary Navigation Links -->
+              <ul class="dv-navbar-nav-list">
+                <li class="dv-navbar-nav-item">
+                  <a href="index.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Home</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="about.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Company</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="work.html" class="dv-navbar-nav-link is-active" aria-current="page" data-dv-nav-link="true">Work</a>
+                </li>
+                <li class="dv-navbar-nav-item dv-navbar-has-dropdown" id="dvNavbarServicesItem">
+                  <div class="dv-navbar-nav-row">
+                    <!-- Separate Services landing page link -->
+                    <a href="services.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Services</a>
+                    <!-- Dedicated dropdown toggle for Services submenu -->
+                    <button type="button" id="dvNavbarServicesToggle" class="dv-navbar-dropdown-toggle"
+                      aria-expanded="false" aria-controls="dvNavbarServicesMenu" aria-label="Toggle Services dropdown">
+                      <svg class="dv-navbar-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- Expandable Services Submenu (Add or remove any N number of <li> items here) -->
+                  <div class="dv-navbar-submenu-wrap" id="dvNavbarServicesMenu" aria-hidden="true">
+                    <div class="dv-navbar-submenu-inner">
+                      <ul class="dv-navbar-submenu-list" aria-label="DigitalVerto Services">
+                        <li><a href="services.html#service-01" class="dv-navbar-submenu-link" data-dv-sub-link="true">Branding &amp; Design</a>
+                        </li>
+                        <li><a href="services.html#service-02" class="dv-navbar-submenu-link" data-dv-sub-link="true">Web &amp; App
+                            Development</a></li>
+                        <li><a href="services.html#service-03" class="dv-navbar-submenu-link" data-dv-sub-link="true">Search Engine
+                            Optimisation (SEO)</a></li>
+                        <li><a href="services.html#service-04" class="dv-navbar-submenu-link" data-dv-sub-link="true">PPC Services</a></li>
+                        <li><a href="services.html#service-05" class="dv-navbar-submenu-link" data-dv-sub-link="true">Social Media</a></li>
+                        <li><a href="services.html#service-06" class="dv-navbar-submenu-link" data-dv-sub-link="true">PR &amp; Influencer
+                            Marketing</a></li>
+                        <li><a href="services.html#service-07" class="dv-navbar-submenu-link" data-dv-sub-link="true">Content Marketing</a>
+                        </li>
+                        <li><a href="services.html#service-08" class="dv-navbar-submenu-link" data-dv-sub-link="true">Event Marketing</a></li>
+                        <li><a href="services.html#service-09" class="dv-navbar-submenu-link" data-dv-sub-link="true">Digital Marketing For
+                            Politicians</a></li>
+                        <li><a href="services.html#service-10" class="dv-navbar-submenu-link" data-dv-sub-link="true">WhatsApp Marketing</a>
+                        </li>
+                        <li><a href="services.html#service-11" class="dv-navbar-submenu-link" data-dv-sub-link="true">Video Production</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="#" class="dv-navbar-nav-link" data-dv-nav-link="true" data-dv-placeholder="blog-url">Blog</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="contact.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Contact</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Secondary Column: Mobile CRM Button + Social Links + Contact Info -->
+            <div class="dv-navbar-drawer-aside">
+              <!-- Visible in mobile drawer (<= 767px) so top mobile bar stays clean like reference -->
+              <div class="dv-navbar-drawer-crm">
+                <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" data-dv-close-on-click="true"
+                  title="CRM Login">
+                  <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>CRM Login</span>
+                </a>
+              </div>
+
+              <ul class="dv-navbar-drawer-social" aria-label="DigitalVerto Social Media">
+                <li><a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Instagram</a></li>
+                <li><a href="#" class="dv-navbar-drawer-social-link" data-dv-placeholder="youtube-url" data-dv-close-on-click="true">YouTube</a></li>
+                <li><a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank" rel="noopener noreferrer" class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">X</a>
+                </li>
+              </ul>
+
+              <div class="dv-navbar-drawer-contact">
+                <a href="tel:+918644864473" class="dv-navbar-drawer-phone"
+                  aria-label="Call DigitalVerto at +91 8644-8644-73">
+                  +91 8644-8644-73
+                </a>
+                <a href="mailto:info@digitalverto.com" class="dv-navbar-drawer-email"
+                  title="Email DigitalVerto">
+                  info@digitalverto.com
+                </a>
+                <address class="dv-navbar-drawer-address">
+                  57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                  Andhra Pradesh 520010
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Bottom Utility Links -->
+        <div class="dv-navbar-drawer-footer" aria-label="Utility Links">
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="privacy-url" data-dv-close-on-click="true">Privacy Policy</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="terms-url" data-dv-close-on-click="true">Terms of Use</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="support-url" data-dv-close-on-click="true">Support</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="careers-url" data-dv-close-on-click="true">Careers</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+  <!-- =========================================================================
+       SECTION 1: NAVBAR (END)
+       ========================================================================= -->
+
+  <!-- Fixed 3px Scroll Progress Indicator -->
+  <div class="dv-work-scroll-progress" aria-hidden="true"></div>
+
+  <main id="work-main">
+    <!-- =====================================================================
+         SECTION 01 — HERO
+         ===================================================================== -->
+    <section id="hero" class="relative overflow-hidden bg-dv-white pt-8 pb-14 md:pt-12 md:pb-16 lg:pt-14 lg:pb-20"
+      aria-labelledby="hero-heading">
+      <!-- Work-Page Animated Geometric & Studio Canvas Layers -->
+      <div class="dv-work-hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="dv-work-bg-dots pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="dv-work-bg-orb-light absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full"></div>
+        <div
+          class="dv-work-bg-frame hidden md:block absolute top-14 left-[44%] w-28 h-36 rounded-2xl"></div>
+        <div
+          class="dv-work-bg-ring hidden lg:block absolute -bottom-20 left-[38%] w-56 h-56 rounded-full"></div>
+        <svg class="hidden md:block absolute top-0 right-0 w-[520px] h-[260px] opacity-35" viewBox="0 0 520 260"
+          fill="none">
+          <path class="dv-work-bg-stroke" d="M30 220 C 160 60, 320 190, 490 24" stroke="#00b1af" stroke-width="1.5" />
+          <circle cx="490" cy="24" r="4" fill="#3de0dd" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Copy, CTAs & Studio Focus -->
+          <div class="dv-work-hero-copy lg:col-span-5 relative z-10 pt-1" data-dv-reveal="left">
+            <div class="inline-flex items-center gap-3 mb-5" data-dv-reveal="left">
+              <span class="h-0.5 w-8 bg-dv-iris inline-block" aria-hidden="true"></span>
+              <p class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-dv-iris">
+                OUR WORK &bull; VIJAYAWADA
+              </p>
+            </div>
+
+            <h1 id="hero-heading"
+              class="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-black uppercase tracking-tight leading-[1.03] text-dv-aubergine mb-6"
+              data-dv-reveal="left" data-dv-delay="1">
+              IDEAS MADE <span class="dv-work-gradient-text">VISIBLE</span>
+              <span class="block mt-2">
+                IMPACT MADE <span class="text-dv-iris">REAL</span>
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg leading-relaxed text-dv-aubergine/80 max-w-xl mb-5" data-dv-reveal="left"
+              data-dv-delay="2">
+              At <strong class="font-extrabold text-dv-iris">DigitalVerto</strong>, we turn bold
+              ideas into creative experiences and meaningful digital impact. From branding and
+              design to digital marketing, campaigns and web experiences, every project reflects our
+              passion for creativity, strategy and helping brands move forward.
+            </p>
+
+            <p class="text-sm sm:text-base leading-relaxed text-dv-aubergine/65 max-w-xl mb-6" data-dv-reveal="left"
+              data-dv-delay="3">
+              Headquartered in Vijayawada, our studio partners with ambitious startups, enterprises,
+              public leaders, and live event creators to craft campaigns that stand out and perform.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 mb-7" data-dv-reveal="left" data-dv-delay="4">
+              <a href="#explore-work"
+                class="group dv-btn-sheen inline-flex items-center justify-center gap-3 bg-dv-iris text-dv-white font-bold text-xs sm:text-sm tracking-[0.12em] uppercase px-7 py-4 shadow-lg shadow-dv-iris/25 hover:bg-dv-aubergine hover:text-dv-white hover:shadow-xl hover:shadow-dv-aubergine/20 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2">
+                <span>EXPLORE OUR WORK</span>
+                <svg class="dv-work-arrow-diag w-4 h-4 text-dv-white group-hover:text-dv-iris" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+
+              <a href="contact.html" data-dv-contact-link data-contact-label="Start a Project"
+                class="group dv-btn-sheen inline-flex items-center justify-center gap-3 bg-dv-white text-dv-aubergine border border-dv-aubergine/20 font-bold text-xs sm:text-sm tracking-[0.12em] uppercase px-7 py-4 hover:bg-dv-aubergine hover:text-dv-white hover:border-dv-aubergine hover:shadow-xl hover:shadow-dv-aubergine/20 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2">
+                <span>START A PROJECT</span>
+                <svg class="dv-work-arrow-diag w-4 h-4 text-dv-aubergine group-hover:text-dv-iris" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Highlighted Scroll Down Callout -->
+            <div class="pt-6 border-t border-dv-aubergine/10" data-dv-reveal="left" data-dv-delay="5">
+              <a href="#experience"
+                class="group inline-flex items-center gap-5 rounded-2xl border border-dv-iris/25 bg-[#f4fbfb] px-6 py-5 shadow-sm hover:border-dv-aubergine hover:bg-dv-aubergine hover:shadow-xl hover:shadow-dv-aubergine/15 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2">
+                <span class="dv-work-scroll-line block w-1 h-12 bg-dv-iris/25 rounded-full shrink-0"
+                  aria-hidden="true"></span>
+                <span class="flex flex-col">
+                  <span
+                    class="text-[11px] font-bold tracking-[0.22em] uppercase text-dv-iris group-hover:text-[#3de0dd] transition-colors">
+                    DISCOVER MORE
+                  </span>
+                  <span
+                    class="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none text-dv-aubergine group-hover:text-dv-white transition-colors mt-1">
+                    SCROLL <span class="text-dv-iris group-hover:text-[#3de0dd]">DOWN</span>
+                  </span>
+                </span>
+                <span
+                  class="ml-2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-dv-iris text-dv-white group-hover:bg-[#3de0dd] group-hover:text-dv-aubergine transition-colors shrink-0"
+                  aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14" />
+                    <path d="m19 12-7 7-7-7" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Asymmetric Creative Portfolio Collage -->
+          <div class="dv-work-hero-collage lg:col-span-7 relative" data-dv-reveal="right" data-dv-delay="1">
+            <!-- Decorative Iris Blue Architectural Accent Frame -->
+            <div
+              class="hidden lg:block absolute -top-4 -right-4 w-36 h-36 rounded-2xl border-2 border-dv-iris/30 pointer-events-none"
+              aria-hidden="true"></div>
+            <div
+              class="hidden lg:block absolute -bottom-5 left-12 w-24 h-24 rounded-full dv-work-aqua-gradient opacity-20 blur-xl pointer-events-none"
+              aria-hidden="true"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+              <!-- Dominant Hero Video Reel (Spans 8 cols on sm+, 2 cols on mobile) -->
+              <div
+                class="col-span-2 sm:col-span-8 dv-work-hero-panel relative rounded-2xl overflow-hidden bg-[#0d1010] border border-dv-aubergine/10 shadow-xl aspect-[16/10]">
+                <video id="hero-reel-video" autoplay class="dv-work-hero-video block w-full h-full object-cover" muted loop
+                  preload="metadata" poster="assets/images/work-hero-reel-poster.webp"
+                  aria-label="DigitalVerto creative services showreel featuring branding, digital marketing, and web design">
+                  <source src="assets/videos/work-hero-creative-reel.mp4" type="video/mp4" />
+                  <img src="assets/images/work-hero-reel-poster.webp"
+                    alt="DigitalVerto creative studio portfolio showcase" class="block w-full h-full object-cover" />
+                </video>
+              </div>
+
+              <!-- Panel 1: Branding & Identity -->
+              <div
+                class="col-span-1 sm:col-span-4 dv-work-hero-panel relative rounded-2xl overflow-hidden bg-[#0d1010] border border-dv-aubergine/10 shadow-lg aspect-[4/5] sm:aspect-auto sm:h-full">
+                <img src="assets/images/work-hero-branding-design.webp"
+                  alt="Branding and identity design stationery mockup with luminous aqua foil stamping"
+                  class="dv-work-hero-panel-img block w-full h-full object-cover" />
+              </div>
+
+              <!-- Panel 2: Social Media Creative -->
+              <div
+                class="col-span-1 sm:col-span-4 dv-work-hero-panel relative rounded-2xl overflow-hidden bg-[#0d1010] border border-dv-aubergine/10 shadow-lg aspect-square">
+                <img src="assets/images/work-hero-social-creative.png"
+                  alt="Social media creative design cards and campaign visuals"
+                  class="dv-work-hero-panel-img block w-full h-full object-cover" />
+              </div>
+
+              <!-- Panel 3: Digital Marketing Campaigns -->
+              <div
+                class="col-span-2 sm:col-span-8 dv-work-hero-panel relative rounded-2xl overflow-hidden bg-[#0d1010] border border-dv-aubergine/10 shadow-lg aspect-[2/1] sm:aspect-auto sm:h-full">
+                <img src="assets/images/work-hero-digital-campaign.webp"
+                  alt="Digital marketing campaign performance engine and ad creatives"
+                  class="dv-work-hero-panel-img block w-full h-full object-cover" />
+              </div>
+
+              <!-- Panel 5: Event Marketing Visuals -->
+              <div
+                class="col-span-1 sm:col-span-6 dv-work-hero-panel relative rounded-2xl overflow-hidden bg-[#0d1010] border border-dv-aubergine/10 shadow-lg h-full">
+                <img src="assets/images/work-hero-event-visual.jpg"
+                  alt="Event marketing monumental stage and projection visuals"
+                  class="dv-work-hero-panel-img block w-full h-full object-cover" />
+              </div>
+
+              <!-- Panel 6: Website Design Previews -->
+              <div
+                class="col-span-1 sm:col-span-6 dv-work-hero-panel relative rounded-2xl overflow-hidden bg-[#0d1010] border border-dv-aubergine/10 shadow-lg aspect-[4/3]">
+                <img src="assets/images/work-hero-web-preview.webp"
+                  alt="Website design preview displaying modern digital experience UI"
+                  class="dv-work-hero-panel-img block w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 02 — OUR EXPERIENCE & CLIENT CONNECTIONS
+         ===================================================================== -->
+    <section id="experience"
+      class="relative overflow-hidden bg-[#0d1010] text-dv-white border-y border-dv-white/10 py-16 md:py-24"
+      aria-labelledby="experience-heading">
+      <!-- Dark Animated Geometric & Floating Frame Backdrop -->
+      <div class="dv-work-cta-grid absolute inset-0 pointer-events-none opacity-65" aria-hidden="true"></div>
+      <div class="dv-work-cta-ambient absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          class="dv-work-bg-ring-dark hidden md:block absolute -top-24 -left-20 w-64 h-64 rounded-full"></div>
+        <div
+          class="dv-work-bg-frame-dark hidden lg:block absolute top-12 right-12 w-36 h-28 rounded-2xl"></div>
+        <div
+          class="dv-work-bg-frame-dark hidden md:block absolute -bottom-10 left-1/3 w-28 h-28 rounded-2xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 lg:px-10">
+        <!-- Section Header -->
+        <div class="dv-work-exp-header grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 md:mb-16">
+          <div class="lg:col-span-7" data-dv-reveal="left">
+            <div class="inline-flex items-center gap-3 mb-4">
+              <span class="h-0.5 w-8 bg-[#3de0dd] inline-block" aria-hidden="true"></span>
+              <p class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#3de0dd]">
+                OUR EXPERIENCE
+              </p>
+            </div>
+            <h2 id="experience-heading"
+              class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.08] text-dv-white">
+              EVERY PROJECT BUILDS A <span class="text-[#3de0dd]">CONNECTION</span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5" data-dv-reveal="right" data-dv-delay="1">
+            <p class="text-base sm:text-lg leading-relaxed text-dv-white/80">
+              At <strong class="font-bold text-[#3de0dd]">DigitalVerto</strong>, every partnership
+              brings a fresh perspective—turning shared vision into bold brands, memorable
+              campaigns, and lasting digital growth.
+            </p>
+          </div>
+        </div>
+
+        <!-- Three White Experience Cards on Dark Canvas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div
+            class="dv-work-stat-card rounded-2xl bg-dv-white text-dv-aubergine border-2 border-dv-iris/20 p-8 sm:p-10 lg:p-11 flex flex-col justify-between shadow-xl"
+            data-dv-reveal="left" data-dv-delay="1">
+            <span class="dv-work-stat-orb" aria-hidden="true"></span>
+            <div class="relative z-10">
+              <span class="dv-work-stat-bar block mb-7" aria-hidden="true"></span>
+              <p class="text-5xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight leading-none mb-3">
+                <span class="dv-work-gradient-text" data-count-target="120" data-count-suffix="+">120+</span>
+              </p>
+              <p class="text-xs sm:text-sm font-extrabold tracking-[0.18em] uppercase text-dv-aubergine mb-6">
+                CLIENTS
+              </p>
+            </div>
+            <div class="relative z-10 pt-4">
+              <span class="block h-0.5 w-full bg-gradient-to-r from-dv-iris/45 via-[#3de0dd]/30 to-transparent mb-4"
+                aria-hidden="true"></span>
+              <p class="text-sm text-dv-aubergine/80 leading-relaxed">
+                Long-term creative and digital partnerships spanning growing businesses, regional
+                leaders, and ambitious founders.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="dv-work-stat-card rounded-2xl bg-dv-white text-dv-aubergine border-2 border-dv-iris/20 p-8 sm:p-10 lg:p-11 flex flex-col justify-between shadow-xl"
+            data-dv-reveal="up" data-dv-delay="2">
+            <span class="dv-work-stat-orb" aria-hidden="true"></span>
+            <div class="relative z-10">
+              <span class="dv-work-stat-bar block mb-7" aria-hidden="true"></span>
+              <p class="text-5xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight leading-none mb-3">
+                <span class="dv-work-gradient-text" data-count-target="350" data-count-suffix="+">350+</span>
+              </p>
+              <p class="text-xs sm:text-sm font-extrabold tracking-[0.18em] uppercase text-dv-aubergine mb-6">
+                PROJECTS COMPLETED
+              </p>
+            </div>
+            <div class="relative z-10 pt-4">
+              <span class="block h-0.5 w-full bg-gradient-to-r from-dv-iris/45 via-[#3de0dd]/30 to-transparent mb-4"
+                aria-hidden="true"></span>
+              <p class="text-sm text-dv-aubergine/80 leading-relaxed">
+                Brand identity systems, custom websites, visual collateral, and creative assets
+                crafted with strategic precision.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="dv-work-stat-card rounded-2xl bg-dv-white text-dv-aubergine border-2 border-dv-iris/20 p-8 sm:p-10 lg:p-11 flex flex-col justify-between shadow-xl"
+            data-dv-reveal="right" data-dv-delay="3">
+            <span class="dv-work-stat-orb" aria-hidden="true"></span>
+            <div class="relative z-10">
+              <span class="dv-work-stat-bar block mb-7" aria-hidden="true"></span>
+              <p class="text-5xl sm:text-6xl lg:text-[4.25rem] font-black tracking-tight leading-none mb-3">
+                <span class="dv-work-gradient-text" data-count-target="150" data-count-suffix="+">150+</span>
+              </p>
+              <p class="text-xs sm:text-sm font-extrabold tracking-[0.18em] uppercase text-dv-aubergine mb-6">
+                CAMPAIGNS DELIVERED
+              </p>
+            </div>
+            <div class="relative z-10 pt-4">
+              <span class="block h-0.5 w-full bg-gradient-to-r from-dv-iris/45 via-[#3de0dd]/30 to-transparent mb-4"
+                aria-hidden="true"></span>
+              <p class="text-sm text-dv-aubergine/80 leading-relaxed">
+                High-reach digital marketing, social media storytelling, public outreach, and live
+                event promotions built for impact.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 03 — EXPLORE OUR WORK
+         ===================================================================== -->
+    <section id="explore-work" class="relative overflow-x-clip bg-dv-white py-16 md:py-24 lg:py-28"
+      aria-labelledby="explore-heading">
+      <!-- Portfolio Floating Frames, Vector Paths & Soft Gradient Layers -->
+      <div class="dv-work-bg-dots pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="dv-work-bg-orb-light absolute -top-24 right-[-6%] w-[460px] h-[460px] rounded-full"></div>
+        <div class="dv-work-bg-orb-light absolute top-[44%] -left-32 w-[420px] h-[420px] rounded-full"></div>
+        <div class="dv-work-bg-orb-light absolute -bottom-24 right-[10%] w-[380px] h-[380px] rounded-full"></div>
+        <div
+          class="dv-work-bg-frame hidden lg:block absolute top-16 right-10 w-32 h-40 rounded-2xl"></div>
+        <div
+          class="dv-work-bg-frame-alt hidden md:block absolute top-[36%] left-6 w-28 h-36 rounded-2xl"></div>
+        <div
+          class="dv-work-bg-ring hidden lg:block absolute top-[54%] -right-24 w-72 h-72 rounded-full"></div>
+        <div
+          class="dv-work-bg-frame hidden md:block absolute bottom-20 left-[12%] w-36 h-24 rounded-2xl"></div>
+        <svg class="hidden md:block absolute top-8 left-0 w-[440px] h-[180px] opacity-30" viewBox="0 0 440 180"
+          fill="none">
+          <path class="dv-work-bg-stroke" d="M-20 130 C 90 20, 220 155, 410 40" stroke="#00b1af" stroke-width="1.4" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 lg:px-10">
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 md:mb-12">
+          <div class="lg:col-span-7" data-dv-reveal="left">
+            <div class="inline-flex items-center gap-3 mb-4">
+              <span class="h-0.5 w-8 bg-dv-iris inline-block" aria-hidden="true"></span>
+              <p class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-dv-iris">
+                SELECTED PROJECTS
+              </p>
+            </div>
+            <h2 id="explore-heading"
+              class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.08] text-dv-aubergine">
+              EXPLORE <span class="dv-work-gradient-text">OUR WORK</span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5" data-dv-reveal="right" data-dv-delay="1">
+            <p class="text-base sm:text-lg leading-relaxed text-dv-aubergine/75">
+              From bold brand identities to engaging campaigns and digital experiences, explore the
+              creative work and ideas we bring to life.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="mb-10 md:mb-14" data-dv-reveal="left" data-dv-delay="2">
+          <div class="dv-work-filter-scroll flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-2" role="group"
+            aria-label="Filter projects by service category">
+            <button type="button"
+              class="dv-work-filter-btn shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide border transition-all duration-300 bg-dv-iris text-dv-white border-dv-iris shadow-sm shadow-dv-iris/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2"
+              data-filter="all" aria-pressed="true">
+              Show All
+            </button>
+
+            <button type="button"
+              class="dv-work-filter-btn shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide border transition-all duration-300 bg-dv-white text-dv-aubergine border-dv-aubergine/15 hover:text-dv-iris hover:border-dv-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2"
+              data-filter="branding" aria-pressed="false">
+              Branding and design
+            </button>
+
+            <button type="button"
+              class="dv-work-filter-btn shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide border transition-all duration-300 bg-dv-white text-dv-aubergine border-dv-aubergine/15 hover:text-dv-iris hover:border-dv-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2"
+              data-filter="digital-marketing" aria-pressed="false">
+              Digital Marketing
+            </button>
+
+            <button type="button"
+              class="dv-work-filter-btn shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide border transition-all duration-300 bg-dv-white text-dv-aubergine border-dv-aubergine/15 hover:text-dv-iris hover:border-dv-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2"
+              data-filter="political-marketing" aria-pressed="false">
+              Digital Marketing For Politicians
+            </button>
+
+            <button type="button"
+              class="dv-work-filter-btn shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide border transition-all duration-300 bg-dv-white text-dv-aubergine border-dv-aubergine/15 hover:text-dv-iris hover:border-dv-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2"
+              data-filter="event-marketing" aria-pressed="false">
+              Event Marketing
+            </button>
+
+            <button type="button"
+              class="dv-work-filter-btn shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold tracking-wide border transition-all duration-300 bg-dv-white text-dv-aubergine border-dv-aubergine/15 hover:text-dv-iris hover:border-dv-iris focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris focus-visible:ring-offset-2"
+              data-filter="web-design" aria-pressed="false">
+              Web design
+            </button>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Portfolio Grid -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8">
+          <!-- 01. Featured Event Project — Sid Sriram Live Concert In Vijayawada – 2025 (7 cols, Image) -->
+          <article
+            class="dv-work-card md:col-span-1 lg:col-span-7 rounded-2xl bg-dv-white border border-dv-aubergine/10 shadow-sm overflow-hidden flex flex-col"
+            data-dv-reveal="left" data-dv-delay="1" data-category="event-marketing"
+            data-project-id="sid-sriram-live-vijayawada-2025" data-title="Sid Sriram Live Concert In Vijayawada – 2025"
+            data-client="DigitalVerto &bull; Vijayawada Live Events" data-service="Event Marketing"
+            data-summary="End-to-end digital promotion, countdown social creatives, audience hype reels, and regional event branding crafted by DigitalVerto for Sid Sriram Live in Vijayawada."
+            data-media-type="image" data-media-src="assets/images/work-event-promotion-poster-01.png">
+            <div class="dv-work-media-frame relative aspect-video overflow-hidden">
+              <img src="assets/images/work-event-promotion-poster-01.png"
+                alt="Sid Sriram Live Concert In Vijayawada 2025 event marketing creative"
+                class="dv-work-media-asset w-full h-full object-cover" loading="lazy" />
+              <div class="dv-work-card-overlay absolute inset-0"></div>
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p class="text-xs font-bold tracking-[0.16em] uppercase text-dv-iris">
+                    Vijayawada Live &bull; Event Promotion
+                  </p>
+                  <span
+                    class="rounded-full bg-dv-iris/10 border border-dv-iris/25 px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase text-dv-iris">
+                    Event Marketing
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-dv-aubergine tracking-tight mb-3">
+                  Sid Sriram Live Concert In Vijayawada &ndash; 2025
+                </h3>
+                <p class="text-sm sm:text-base text-dv-aubergine/75 leading-relaxed mb-4">
+                  High-energy event creative, countdown reels, and targeted digital promotions powering
+                  one of Vijayawada&rsquo;s biggest live musical evenings at Haailand Arena.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Countdown Creatives
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Social Reels
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Event Branding
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-dv-aubergine/10">
+                  <div>
+                    <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-dv-aubergine/45">Focus</p>
+                    <p class="text-xs sm:text-sm font-bold text-dv-aubergine mt-0.5">Live Event Amplification</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-dv-aubergine/45">Location</p>
+                    <p class="text-xs sm:text-sm font-bold text-dv-aubergine mt-0.5">Vijayawada, AP</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dv-aubergine/10 flex items-center justify-between">
+                <button type="button"
+                  class="dv-work-view-btn group inline-flex flex-col items-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris rounded"
+                  data-open-project="sid-sriram-live-vijayawada-2025">
+                  <span
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-dv-aubergine group-hover:text-dv-iris transition-colors">
+                    <span>View Project</span>
+                    <span class="dv-work-arrow text-dv-iris" aria-hidden="true">&rarr;</span>
+                  </span>
+                  <span class="dv-work-underline block w-full mt-1"></span>
+                </button>
+                <button type="button" data-open-project="sid-sriram-live-vijayawada-2025"
+                  aria-label="Open Sid Sriram Live Concert In Vijayawada 2025 project preview"
+                  class="w-9 h-9 rounded-full bg-dv-aubergine text-[#00b1af] inline-flex items-center justify-center hover:bg-dv-iris hover:text-dv-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. Branding And Design for One stop tax filers (5 cols, Image) -->
+          <article
+            class="dv-work-card md:col-span-1 lg:col-span-5 rounded-2xl bg-dv-white border border-dv-aubergine/10 shadow-sm overflow-hidden flex flex-col"
+            data-dv-reveal="right" data-dv-delay="2" data-category="branding"
+            data-project-id="one-stop-tax-filers-branding" data-title="Branding And Design for One stop tax filers"
+            data-client="One Stop Tax Filers &bull; Identity &amp; Collateral" data-service="Branding and design"
+            data-summary="Complete brand identity system, typography standards, stationery, and visual collateral crafted to position One Stop Tax Filers with clarity and trust."
+            data-media-type="image" data-media-src="assets/images/work-one-stop-tax-filers.png">
+            <div class="dv-work-media-frame relative aspect-square overflow-hidden">
+              <img src="assets/images/work-one-stop-tax-filers.png"
+                alt="Branding and design system showcase for One stop tax filers"
+                class="dv-work-media-asset w-full h-full object-cover" loading="lazy" />
+              <div class="dv-work-card-overlay absolute inset-0"></div>
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p class="text-xs font-bold tracking-[0.16em] uppercase text-dv-iris">
+                    One Stop Tax Filers &bull; Identity
+                  </p>
+                  <span
+                    class="rounded-full bg-dv-iris/10 border border-dv-iris/25 px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase text-dv-iris">
+                    Branding &amp; Design
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-dv-aubergine tracking-tight mb-3">
+                  Branding And Design for One stop tax filers
+                </h3>
+                <p class="text-sm sm:text-base text-dv-aubergine/75 leading-relaxed mb-4">
+                  Cohesive visual identity, exterior signage, stationery design, and refined corporate
+                  collateral built for credibility across client touchpoints.
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Logo System
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Signage &amp; Print
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Brand Guidelines
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dv-aubergine/10 flex items-center justify-between">
+                <button type="button"
+                  class="dv-work-view-btn group inline-flex flex-col items-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris rounded"
+                  data-open-project="one-stop-tax-filers-branding">
+                  <span
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-dv-aubergine group-hover:text-dv-iris transition-colors">
+                    <span>View Project</span>
+                    <span class="dv-work-arrow text-dv-iris" aria-hidden="true">&rarr;</span>
+                  </span>
+                  <span class="dv-work-underline block w-full mt-1"></span>
+                </button>
+                <button type="button" data-open-project="one-stop-tax-filers-branding"
+                  aria-label="Open Branding And Design for One stop tax filers project preview"
+                  class="w-9 h-9 rounded-full bg-dv-aubergine text-[#00b1af] inline-flex items-center justify-center hover:bg-dv-iris hover:text-dv-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. AP Political Campaign 2024 (5 cols, Portrait Image) -->
+          <article
+            class="dv-work-card md:col-span-1 lg:col-span-5 rounded-2xl bg-dv-white border border-dv-aubergine/10 shadow-sm overflow-hidden flex flex-col"
+            data-dv-reveal="left" data-dv-delay="1" data-category="political-marketing"
+            data-project-id="ap-political-campaign-2024" data-title="AP Political Campaign 2024"
+            data-client="Andhra Pradesh &bull; Public Outreach &amp; Strategy"
+            data-service="Digital Marketing For Politicians"
+            data-summary="High-impact digital outreach, constituency-level creative communication, and unified campaign branding across Andhra Pradesh for the 2024 election cycle."
+            data-media-type="image" data-media-src="assets/images/work-ap-campaign-2024.png">
+            <div class="dv-work-media-frame relative aspect-[1149/1369] overflow-hidden">
+              <img src="assets/images/work-ap-campaign-2024.png"
+                alt="AP Political Campaign 2024 outreach creative and strategic branding visual"
+                class="dv-work-media-asset w-full h-full object-cover" loading="lazy" />
+              <div class="dv-work-card-overlay absolute inset-0"></div>
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p class="text-xs font-bold tracking-[0.16em] uppercase text-dv-iris">
+                    Andhra Pradesh &bull; Election 2024
+                  </p>
+                  <span
+                    class="rounded-full bg-dv-iris/10 border border-dv-iris/25 px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase text-dv-iris">
+                    Political Marketing
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-dv-aubergine tracking-tight mb-3">
+                  AP Political Campaign 2024
+                </h3>
+                <p class="text-sm sm:text-base text-dv-aubergine/75 leading-relaxed mb-4">
+                  Strategic digital messaging, voter outreach visuals, and rapid-response social
+                  campaigns built for statewide public connection.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Voter Outreach
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Constituency Creatives
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-dv-aubergine/10">
+                  <div>
+                    <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-dv-aubergine/45">Scope</p>
+                    <p class="text-xs sm:text-sm font-bold text-dv-aubergine mt-0.5">Public Outreach</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-dv-aubergine/45">Region</p>
+                    <p class="text-xs sm:text-sm font-bold text-dv-aubergine mt-0.5">Andhra Pradesh</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dv-aubergine/10 flex items-center justify-between">
+                <button type="button"
+                  class="dv-work-view-btn group inline-flex flex-col items-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris rounded"
+                  data-open-project="ap-political-campaign-2024">
+                  <span
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-dv-aubergine group-hover:text-dv-iris transition-colors">
+                    <span>View Project</span>
+                    <span class="dv-work-arrow text-dv-iris" aria-hidden="true">&rarr;</span>
+                  </span>
+                  <span class="dv-work-underline block w-full mt-1"></span>
+                </button>
+                <button type="button" data-open-project="ap-political-campaign-2024"
+                  aria-label="Open AP Political Campaign 2024 project preview"
+                  class="w-9 h-9 rounded-full bg-dv-aubergine text-[#00b1af] inline-flex items-center justify-center hover:bg-dv-iris hover:text-dv-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. Featured Campaign — Digital Marketing for Cinema Bandi (7 cols, Image) -->
+          <article
+            class="dv-work-card md:col-span-1 lg:col-span-7 rounded-2xl bg-dv-white border border-dv-aubergine/10 shadow-sm overflow-hidden flex flex-col"
+            data-dv-reveal="right" data-dv-delay="2" data-category="digital-marketing"
+            data-project-id="digital-marketing-cinema-bandi" data-title="Digital Marketing for Cinema Bandi"
+            data-client="Cinema Bandi &bull; Film Promotion &amp; Social" data-service="Digital Marketing"
+            data-summary="Multi-channel film marketing, engaging social reels, and audience-building digital creatives crafted by DigitalVerto to build buzz and sustain viewer momentum."
+            data-media-type="image" data-media-src="assets/images/work-digital-campaign-cinema-bandi.webp">
+            <div class="dv-work-media-frame relative aspect-square overflow-hidden">
+              <img src="assets/images/work-digital-campaign-cinema-bandi.webp"
+                alt="Digital Marketing for Cinema Bandi campaign creative"
+                class="dv-work-media-asset w-full h-full object-cover" loading="lazy" />
+              <div class="dv-work-card-overlay absolute inset-0"></div>
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p class="text-xs font-bold tracking-[0.16em] uppercase text-dv-iris">
+                    Cinema Bandi &bull; Digital Amplification
+                  </p>
+                  <span
+                    class="rounded-full bg-dv-iris/10 border border-dv-iris/25 px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase text-dv-iris">
+                    Digital Marketing
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-dv-aubergine tracking-tight mb-3">
+                  Digital Marketing for Cinema Bandi
+                </h3>
+                <p class="text-sm sm:text-base text-dv-aubergine/75 leading-relaxed mb-4">
+                  Scroll-stopping social campaigns, brand storytelling creatives, and targeted digital
+                  outreach designed to spark conversation and wide audience engagement.
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Social Storytelling
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Campaign Creatives
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Audience Growth
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dv-aubergine/10 flex items-center justify-between">
+                <button type="button"
+                  class="dv-work-view-btn group inline-flex flex-col items-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris rounded"
+                  data-open-project="digital-marketing-cinema-bandi">
+                  <span
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-dv-aubergine group-hover:text-dv-iris transition-colors">
+                    <span>View Project</span>
+                    <span class="dv-work-arrow text-dv-iris" aria-hidden="true">&rarr;</span>
+                  </span>
+                  <span class="dv-work-underline block w-full mt-1"></span>
+                </button>
+                <button type="button" data-open-project="digital-marketing-cinema-bandi"
+                  aria-label="Open Digital Marketing for Cinema Bandi project preview"
+                  class="w-9 h-9 rounded-full bg-dv-aubergine text-[#00b1af] inline-flex items-center justify-center hover:bg-dv-iris hover:text-dv-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. Web Development for BuildX (12 cols Split Editorial Feature, Image) -->
+          <article
+            class="dv-work-card md:col-span-2 lg:col-span-12 rounded-2xl bg-dv-white border border-dv-aubergine/10 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+            data-dv-reveal="scale" data-dv-delay="1" data-category="web-design" data-project-id="web-development-buildx"
+            data-title="Web Development for BuildX" data-client="BuildX &bull; Custom Web Experience"
+            data-service="Web design"
+            data-summary="Modern, high-performance website design and responsive development engineered for BuildX, combining clean architecture with conversion-focused UX."
+            data-media-type="image" data-media-src="assets/images/work-web-design-buildx.png">
+            <div class="dv-work-media-frame relative lg:col-span-7 aspect-video overflow-hidden">
+              <img src="assets/images/work-web-design-buildx.png"
+                alt="Web Development for BuildX responsive website showcase"
+                class="dv-work-media-asset w-full h-full object-cover" loading="lazy" />
+              <div class="dv-work-card-overlay absolute inset-0"></div>
+            </div>
+
+            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p class="text-xs font-bold tracking-[0.16em] uppercase text-dv-iris">
+                    BuildX &bull; Custom Web Platform
+                  </p>
+                  <span
+                    class="rounded-full bg-dv-iris/10 border border-dv-iris/25 px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase text-dv-iris">
+                    Web Design
+                  </span>
+                </div>
+                <h3 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-dv-aubergine tracking-tight mb-3">
+                  Web Development for BuildX
+                </h3>
+                <p class="text-sm sm:text-base text-dv-aubergine/75 leading-relaxed mb-4">
+                  Responsive UI architecture, clean interaction design, and fast custom web
+                  engineering built by DigitalVerto to turn visitors into enquiries.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    UI/UX Design
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Responsive Web Dev
+                  </span>
+                  <span
+                    class="rounded-full bg-dv-aubergine/5 border border-dv-aubergine/10 px-3 py-1 text-[11px] font-semibold text-dv-aubergine/80">
+                    Conversion Flow
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3 pt-4 border-t border-dv-aubergine/10">
+                  <div>
+                    <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-dv-aubergine/45">Architecture</p>
+                    <p class="text-xs sm:text-sm font-bold text-dv-aubergine mt-0.5">Mobile-First Grid</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-dv-aubergine/45">Studio</p>
+                    <p class="text-xs sm:text-sm font-bold text-dv-aubergine mt-0.5">DigitalVerto</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dv-aubergine/10 flex items-center justify-between">
+                <button type="button"
+                  class="dv-work-view-btn group inline-flex flex-col items-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris rounded"
+                  data-open-project="web-development-buildx">
+                  <span
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-dv-aubergine group-hover:text-dv-iris transition-colors">
+                    <span>View Project</span>
+                    <span class="dv-work-arrow text-dv-iris" aria-hidden="true">&rarr;</span>
+                  </span>
+                  <span class="dv-work-underline block w-full mt-1"></span>
+                </button>
+                <button type="button" data-open-project="web-development-buildx"
+                  aria-label="Open Web Development for BuildX project preview"
+                  class="w-9 h-9 rounded-full bg-dv-aubergine text-[#00b1af] inline-flex items-center justify-center hover:bg-dv-iris hover:text-dv-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Gallery Bottom Link -->
+        <div
+          class="mt-14 md:mt-16 pt-10 border-t border-dv-aubergine/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="text-sm text-dv-aubergine/65" data-dv-reveal="left">
+            Selected flagship campaigns and brand experiences delivered by DigitalVerto across Vijayawada and Andhra
+            Pradesh.
+          </p>
+
+          <a href="contact.html" data-dv-contact-link
+            data-contact-label="Have a project in mind? Let's talk" data-dv-reveal="right" data-dv-delay="1"
+            class="dv-work-link-arrow inline-flex items-center gap-3 text-sm sm:text-base font-extrabold tracking-[0.12em] uppercase text-dv-aubergine hover:text-dv-iris transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris rounded py-1">
+            <span>HAVE A PROJECT IN MIND? LET'S TALK</span>
+            <span class="dv-work-arrow text-dv-iris" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 04 — FINAL CONTACT CTA
+         ===================================================================== -->
+    <section id="final-cta" class="relative overflow-hidden bg-[#0d1010] text-dv-white py-20 md:py-28 lg:py-32"
+      aria-labelledby="final-cta-heading">
+      <!-- Animated Studio Background Image & Atmospheric Layers -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <img src="assets/images/work-hero-reel-poster.webp" alt="" class="dv-work-cta-bg-img w-full h-full object-cover"
+          loading="lazy" />
+        <div class="dv-work-cta-overlay-strong absolute inset-0"></div>
+        <div class="dv-work-cta-grid absolute inset-0"></div>
+        <div class="dv-work-cta-ambient absolute inset-0"></div>
+        <div class="dv-work-bg-ring-dark hidden md:block absolute -bottom-28 -right-20 w-80 h-80 rounded-full"></div>
+        <div class="dv-work-bg-frame-dark hidden lg:block absolute top-14 left-[56%] w-28 h-28 rounded-2xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 md:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-3 mb-5" data-dv-reveal="left">
+              <span class="h-0.5 w-8 bg-[#3de0dd] inline-block" aria-hidden="true"></span>
+              <p class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[#3de0dd]">
+                HAVE A PROJECT IN MIND?
+              </p>
+            </div>
+
+            <h2 id="final-cta-heading"
+              class="text-3xl sm:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight leading-[1.06] text-dv-white mb-6"
+              data-dv-reveal="left" data-dv-delay="1">
+              LET'S BUILD SOMETHING <span class="text-[#3de0dd]">MEANINGFUL</span> TOGETHER
+            </h2>
+
+            <p class="text-base sm:text-lg lg:text-xl leading-relaxed text-dv-white/80 max-w-2xl mb-10"
+              data-dv-reveal="left" data-dv-delay="2">
+              Whether you want to grow your business, strengthen your brand, reach more people or
+              create something new, <strong class="font-bold text-[#3de0dd]">DigitalVerto</strong> is
+              ready to help you take the next step.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4" data-dv-reveal="left" data-dv-delay="3">
+              <a href="contact.html" data-dv-contact-link data-contact-label="Let's Work Together"
+                class="group dv-btn-sheen inline-flex items-center justify-center gap-3 bg-dv-iris text-dv-white font-bold text-xs sm:text-sm tracking-[0.14em] uppercase px-8 py-4 sm:px-9 sm:py-5 shadow-xl shadow-dv-iris/30 hover:bg-dv-aubergine hover:text-dv-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de0dd] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1010]">
+                <span>LET'S WORK TOGETHER</span>
+                <svg class="dv-work-arrow-diag w-4 h-4 text-dv-white group-hover:text-[#00b1af]" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Studio Connection Card -->
+          <div class="lg:col-span-4" data-dv-reveal="right" data-dv-delay="2">
+            <div class="dv-work-glass-dark rounded-2xl p-6 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#3de0dd]">
+                  Digital Verto &bull; Vijayawada
+                </span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#3de0dd] inline-block" aria-hidden="true"></span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-extrabold text-dv-white tracking-tight mb-3">
+                Ready to start your next campaign?
+              </h3>
+              <p class="text-sm text-dv-white/75 leading-relaxed mb-5">
+                Connect with our creative, digital marketing, web engineering, and campaign strategy
+                team to bring your goals to life.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="rounded-full bg-dv-white/10 border border-dv-white/15 px-3 py-1 text-[11px] font-semibold text-dv-white/85">
+                  Branding
+                </span>
+                <span
+                  class="rounded-full bg-dv-white/10 border border-dv-white/15 px-3 py-1 text-[11px] font-semibold text-dv-white/85">
+                  Digital Marketing
+                </span>
+                <span
+                  class="rounded-full bg-dv-white/10 border border-dv-white/15 px-3 py-1 text-[11px] font-semibold text-dv-white/85">
+                  Events &amp; Political
+                </span>
+                <span
+                  class="rounded-full bg-dv-white/10 border border-dv-white/15 px-3 py-1 text-[11px] font-semibold text-dv-white/85">
+                  Web Design
+                </span>
+              </div>
+
+              <a href="contact.html" data-dv-contact-link data-contact-label="Start a Conversation"
+                class="group dv-btn-sheen w-full inline-flex items-center justify-between gap-3 bg-dv-white text-dv-aubergine font-bold text-xs tracking-[0.14em] uppercase px-6 py-4 hover:bg-dv-aubergine hover:text-dv-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3de0dd]">
+                <span>CONNECT WITH US</span>
+                <svg class="dv-work-arrow-diag w-4 h-4 text-dv-aubergine group-hover:text-dv-iris" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       SECTION 3: FOOTER (START)
+       ========================================================================= -->
+  <footer class="dv-footer-root" id="dvFooterRoot">
+    <!-- Cursor-Revealed Architectural Art & Soft Ambient Glow -->
+    <div class="dv-footer-spotlight-art" aria-hidden="true"></div>
+    <div class="dv-footer-spotlight-glow" aria-hidden="true"></div>
+
+    <div class="dv-footer-container">
+
+      <!-- Band 1: Four-Column Information Row -->
+      <div class="dv-footer-grid">
+
+        <!-- Column 1: Logo, Description & Contact Details -->
+        <div class="dv-footer-col dv-footer-col-brand" data-dv-reveal>
+          <a href="index.html" class="dv-footer-logo-link" aria-label="DigitalVerto Home">
+            <span class="dv-footer-logo-frame">
+              <!-- Replace src with your live logo asset path -->
+              <img id="dvFooterLogoImg" class="dv-footer-logo-img" src="assets/images/digital-verto-logo.webp" alt="DigitalVerto Logo"
+                width="1080" height="1080" loading="lazy" draggable="false">
+            </span>
+          </a>
+
+          <p class="dv-footer-description">
+            Digital Verto Consulting Private Limited is one of the Best Digital Marketing companies in Vijayawada. Our
+            digital marketing services involve the use of latest technology breakthrough design for your disruptive
+            digital transformation.
+          </p>
+
+          <ul class="dv-footer-contact-list" aria-label="DigitalVerto Contact Details">
+            <li>
+              <a href="mailto:info@digitalverto.com" class="dv-footer-contact-link">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>info@digitalverto.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918644864473" class="dv-footer-contact-link dv-footer-contact-phone"
+                aria-label="Call DigitalVerto at +91 8644-8644-73">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+                <span>+91 8644-8644-73</span>
+              </a>
+            </li>
+            <li class="dv-footer-address-item">
+              <svg class="dv-footer-contact-icon dv-footer-address-icon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <address class="dv-footer-address">
+                57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                Andhra Pradesh 520010
+              </address>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <nav class="dv-footer-col" aria-label="Footer Quick Links" data-dv-reveal>
+          <h2 class="dv-footer-heading">Quick Links</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="index.html" class="dv-footer-link">Home</a></li>
+            <li><a href="about.html" class="dv-footer-link">About Us</a></li>
+            <li><a href="services.html" class="dv-footer-link">Services</a></li>
+            <li><a href="work.html" class="dv-footer-link is-active" aria-current="page">Our Work</a></li>
+            <li><a href="#" class="dv-footer-link" data-dv-placeholder="blog-url">Blog</a></li>
+            <li><a href="contact.html" class="dv-footer-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 3: Services -->
+        <nav class="dv-footer-col" aria-label="DigitalVerto Services" data-dv-reveal>
+          <h2 class="dv-footer-heading">Services</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="services.html#service-01" class="dv-footer-link">Branding &amp; Design</a></li>
+            <li><a href="services.html#service-02" class="dv-footer-link">Web &amp; App Development</a></li>
+            <li><a href="services.html#service-03" class="dv-footer-link">Search Engine Optimisation (SEO)</a></li>
+            <li><a href="services.html#service-04" class="dv-footer-link">PPC Services</a></li>
+            <li><a href="services.html#service-05" class="dv-footer-link">Social Media</a></li>
+            <li><a href="services.html#service-06" class="dv-footer-link">PR &amp; Influencer Marketing</a></li>
+            <li><a href="services.html" class="dv-footer-link dv-footer-more-link" aria-label="View more services">More <span
+                  class="dv-footer-more-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 4: Newsletter -->
+        <div class="dv-footer-col dv-footer-col-newsletter" data-dv-reveal>
+          <h2 class="dv-footer-heading">Join our newsletter</h2>
+          <p class="dv-footer-newsletter-copy">
+            Receive digital insights, creative updates, and campaign strategies from DigitalVerto.
+          </p>
+          <form class="dv-footer-newsletter-form" id="dvFooterNewsletterForm" action="" method="post" novalidate>
+            <div class="dv-footer-input-wrap">
+              <label for="dvFooterNewsletterEmail" class="dv-footer-sr-only">Email address</label>
+              <input type="email" id="dvFooterNewsletterEmail" name="email" class="dv-footer-input"
+                placeholder="Email address" autocomplete="email" required>
+              <button type="submit" class="dv-footer-submit-btn" aria-label="Subscribe to DigitalVerto newsletter">
+                <svg class="dv-footer-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+            <p class="dv-footer-newsletter-status" id="dvFooterNewsletterStatus" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Band 2: Oversized DIGITALVERTO Wordmark + Large GET IN TOUCH Pill Button -->
+      <div class="dv-footer-showcase">
+        <div class="dv-footer-wordmark-wrap" data-dv-reveal>
+          <span class="dv-footer-wordmark" aria-label="DIGITALVERTO">
+            <span class="dv-footer-sr-only">DIGITALVERTO</span>
+            <span class="dv-footer-wordmark-digital" aria-hidden="true">DIGITAL</span><span
+              class="dv-footer-wordmark-verto" aria-hidden="true">VERT<span class="dv-footer-wordmark-o"><svg
+                  viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 88.99 37.33 A 41 41 0 1 1 62.67 11.01" stroke="currentColor" stroke-width="11.5"
+                    stroke-linecap="round" />
+                  <circle cx="79" cy="21" r="6.2" fill="#ffffff" />
+                </svg></span></span>
+          </span>
+        </div>
+
+        <!-- Contact page CTA -->
+        <a href="contact.html" class="dv-footer-contact-btn" aria-label="Get in touch with DigitalVerto" data-dv-reveal>
+          <span>GET IN TOUCH</span>
+          <svg class="dv-footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Band 3: Bottom Divider, Copyright/Legal & Social Icons -->
+      <div class="dv-footer-bottom" data-dv-reveal>
+        <div class="dv-footer-legal">
+          <p class="dv-footer-copyright">&copy; <span id="dvFooterYear">2026</span> DigitalVerto. All rights reserved.
+          </p>
+          <div class="dv-footer-legal-links">
+            <a href="#" class="dv-footer-legal-link" data-dv-placeholder="privacy-url">Privacy Policy</a>
+            <a href="#" class="dv-footer-legal-link" data-dv-placeholder="terms-url">Terms of Use</a>
+          </div>
+        </div>
+
+        <div class="dv-footer-social-wrap">
+          <span class="dv-footer-social-label">Follow us</span>
+          <ul class="dv-footer-social-list" aria-label="DigitalVerto Social Media">
+            <li>
+              <a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/i/flow/login?redirect_after_login=%2Fdigitalverto" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer" class="dv-footer-social-link" aria-label="DigitalVerto Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="dv-footer-social-link" data-dv-placeholder="youtube-url" aria-label="DigitalVerto YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <!-- =========================================================================
+       SECTION 3: FOOTER (END)
+       ========================================================================= -->
+
+  <script src="js/navbar.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/work.js" defer></script>
+</body>
+
+</html>

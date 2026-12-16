@@ -1,0 +1,1194 @@
+/* ==========================================================================
+   SECTION 1 CSS: NAVBAR (START)
+   - All rules scoped with the `.dv-navbar-` prefix to prevent conflicts.
+   - Uses ONLY DigitalVerto brand colours:
+       Iris Blue : #00b1af
+       Aubergine : #231f20
+       White     : #ffffff
+   - Responsive breakpoints:
+       Desktop      : >= 1024px (large & standard desktop / laptop)
+       Tablet       : 768px - 1023px (retains top meta links + 2-col drawer)
+       Mobile       : <= 767px (hides desktop CRM pill, 1-col drawer)
+       Small Mobile : <= 479px (tightened padding & control sizing down to 320px)
+   ========================================================================== */
+
+.dv-navbar-root {
+  --dv-iris: #00b1af;
+  --dv-aqua: #3de0dd;
+  --dv-obsidian: #0f1112;
+  --dv-aubergine: #231f20;
+  --dv-white: #ffffff;
+  --dv-surface-pill: rgba(255, 255, 255, 0.08);
+  --dv-surface-crm: linear-gradient(135deg, rgba(0, 177, 175, 0.28) 0%, rgba(61, 224, 221, 0.14) 100%);
+  --dv-border-subtle: rgba(255, 255, 255, 0.18);
+  --dv-border-iris: rgba(61, 224, 221, 0.55);
+  --dv-border-iris-soft: rgba(61, 224, 221, 0.24);
+  --dv-text-muted: rgba(255, 255, 255, 0.72);
+  --dv-backdrop-scrim: rgba(13, 16, 16, 0.68);
+  --dv-drawer-bg:
+    radial-gradient(circle at 92% 8%, rgba(61, 224, 221, 0.22) 0%, rgba(0, 177, 175, 0.10) 36%, transparent 68%),
+    radial-gradient(circle at 8% 92%, rgba(0, 177, 175, 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, #121416 0%, #1d1a1b 100%);
+  --dv-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Montserrat", "Antenna", sans-serif;
+  color: var(--dv-white);
+  position: relative;
+  z-index: 9990;
+}
+
+.dv-navbar-root *,
+.dv-navbar-root *::before,
+.dv-navbar-root *::after {
+  box-sizing: border-box;
+}
+
+.dv-navbar-root ::selection {
+  background-color: rgba(0, 177, 175, 0.35);
+  color: var(--dv-white);
+}
+
+/* Screen-reader utility scoped to navbar */
+.dv-navbar-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessible visible focus rings */
+.dv-navbar-root a:focus-visible,
+.dv-navbar-root button:focus-visible {
+  outline: 2px solid var(--dv-aqua);
+  outline-offset: 3px;
+}
+
+/* Reserve top space for fixed header without shifting hero below fold */
+#dvMainContent {
+  padding-top: 76px;
+}
+
+/* ==========================================================================
+   1. Top Navbar Bar (Dark Radiant Glass: visible at top & scroll up)
+   ========================================================================== */
+
+.dv-navbar-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 76px;
+  padding: 0 40px;
+  background:
+    radial-gradient(50% 190% at 88% 0%, rgba(61, 224, 221, 0.24) 0%, rgba(0, 177, 175, 0.09) 55%, transparent 100%),
+    radial-gradient(42% 180% at 12% 100%, rgba(0, 177, 175, 0.20) 0%, transparent 100%),
+    linear-gradient(180deg, rgba(16, 19, 22, 0.82) 0%, rgba(22, 23, 27, 0.76) 100%);
+  border-bottom: 1px solid rgba(61, 224, 221, 0.30);
+  box-shadow:
+    0 14px 40px rgba(8, 10, 12, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(61, 224, 221, 0.16);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  z-index: 9991;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.38s var(--dv-ease-smooth),
+    opacity 0.28s ease,
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  will-change: transform, opacity;
+}
+
+/* Cursor-reactive radiant glass sheen across top navbar */
+.dv-navbar-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--dv-nx, 50%) var(--dv-ny, 50%),
+    rgba(61, 224, 221, 0.16) 0%,
+    rgba(0, 177, 175, 0.06) 45%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+/* Radiant bottom hairline light along navbar edge */
+.dv-navbar-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--dv-nx, 50%) 0px,
+    #3de0dd 0%,
+    #00b1af 45%,
+    transparent 78%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.dv-navbar-bar.is-pointer-active::before,
+.dv-navbar-bar.is-pointer-active::after {
+  opacity: 1;
+}
+
+.dv-navbar-bar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dv-navbar-bar.is-scrolled {
+  background:
+    radial-gradient(50% 190% at 88% 0%, rgba(61, 224, 221, 0.26) 0%, rgba(0, 177, 175, 0.10) 55%, transparent 100%),
+    radial-gradient(42% 180% at 12% 100%, rgba(0, 177, 175, 0.22) 0%, transparent 100%),
+    linear-gradient(180deg, rgba(13, 16, 19, 0.92) 0%, rgba(18, 20, 24, 0.88) 100%);
+  border-bottom-color: rgba(61, 224, 221, 0.40);
+  box-shadow:
+    0 18px 46px rgba(8, 10, 12, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(61, 224, 221, 0.22);
+}
+
+/* Hide smoothly while scrolling down */
+.dv-navbar-bar.is-hidden {
+  transform: translate3d(0, calc(-100% - 4px), 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dv-navbar-bar.is-hidden:focus-within {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Fade out top bar while drawer is open */
+.dv-navbar-root.is-open .dv-navbar-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dv-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  min-width: 0;
+}
+
+.dv-navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. DigitalVerto Brand Logo (Preserves original 1:1 image without distortion)
+   ========================================================================== */
+
+.dv-navbar-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  border: 0;
+  border-radius: 10px;
+  transition: transform 0.24s var(--dv-ease-smooth), opacity 0.24s ease;
+}
+
+.dv-navbar-logo-link:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.dv-navbar-root .dv-navbar-logo-link:focus-visible {
+  outline: none;
+  opacity: 0.9;
+}
+
+/* Crisp white framed badge on dark radiant glass bar & drawer */
+.dv-navbar-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 114px;
+  height: 48px;
+  padding: 0 6px;
+  background-color: var(--dv-white);
+  border: 1px solid rgba(61, 224, 221, 0.36);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), 0 0 18px rgba(61, 224, 221, 0.14);
+  overflow: hidden;
+}
+
+.dv-navbar-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ==========================================================================
+   3. Action Pill Buttons (CRM Login, Phone Expand Pill, MENU / CLOSE)
+   ========================================================================== */
+
+/* CRM Login Button (Dark Radiant Glass) */
+.dv-navbar-crm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(0, 177, 175, 0.34) 0%, rgba(61, 224, 221, 0.18) 100%);
+  border: 1px solid rgba(61, 224, 221, 0.56);
+  color: var(--dv-white);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 177, 175, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    background 0.28s var(--dv-ease-smooth),
+    border-color 0.28s var(--dv-ease-smooth),
+    color 0.28s var(--dv-ease-smooth),
+    box-shadow 0.28s var(--dv-ease-smooth),
+    transform 0.28s var(--dv-ease-smooth);
+}
+
+.dv-navbar-crm-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--dv-aqua);
+  transition: color 0.28s var(--dv-ease-smooth);
+}
+
+.dv-navbar-crm-btn:hover,
+.dv-navbar-crm-btn:focus-visible {
+  background: linear-gradient(135deg, #3de0dd 0%, #00b1af 100%);
+  border-color: var(--dv-aqua);
+  color: var(--dv-obsidian);
+  box-shadow: 0 10px 28px rgba(61, 224, 221, 0.38);
+  transform: translateY(-1px);
+}
+
+.dv-navbar-crm-btn:hover .dv-navbar-crm-icon,
+.dv-navbar-crm-btn:focus-visible .dv-navbar-crm-icon {
+  color: var(--dv-obsidian);
+}
+
+/* Phone Circle -> Leftward Pill Expansion (Dark Glass) */
+.dv-navbar-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  color: var(--dv-white);
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition:
+    max-width 0.38s var(--dv-ease-smooth),
+    padding 0.38s var(--dv-ease-smooth),
+    background-color 0.28s var(--dv-ease-smooth),
+    border-color 0.28s var(--dv-ease-smooth),
+    color 0.28s var(--dv-ease-smooth),
+    box-shadow 0.28s var(--dv-ease-smooth);
+}
+
+.dv-navbar-phone-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--dv-aqua);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.24s ease;
+}
+
+.dv-navbar-phone-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  margin-left: 0;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.24s ease,
+    color 0.24s ease,
+    transform 0.32s var(--dv-ease-smooth),
+    margin-left 0.32s var(--dv-ease-smooth);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+
+  .dv-navbar-phone-btn:hover,
+  .dv-navbar-phone-btn:focus-visible {
+    max-width: 175px;
+    padding: 0 16px 0 13px;
+    background-color: var(--dv-white);
+    border-color: var(--dv-white);
+    color: var(--dv-obsidian);
+    box-shadow: 0 8px 26px rgba(61, 224, 221, 0.30);
+  }
+
+  .dv-navbar-phone-btn:hover .dv-navbar-phone-icon,
+  .dv-navbar-phone-btn:focus-visible .dv-navbar-phone-icon {
+    color: var(--dv-iris);
+  }
+
+  .dv-navbar-phone-btn:hover .dv-navbar-phone-label,
+  .dv-navbar-phone-btn:focus-visible .dv-navbar-phone-label {
+    margin-left: 8px;
+    opacity: 1;
+    color: var(--dv-obsidian);
+    transform: translateX(0);
+  }
+}
+
+/* MENU / CLOSE Pill Buttons (Dark Radiant Glass) */
+.dv-navbar-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--dv-white);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 0.28s var(--dv-ease-smooth),
+    border-color 0.28s var(--dv-ease-smooth),
+    color 0.28s var(--dv-ease-smooth),
+    box-shadow 0.28s var(--dv-ease-smooth),
+    transform 0.28s var(--dv-ease-smooth);
+}
+
+.dv-navbar-menu-btn .dv-navbar-hamburger-line {
+  background-color: var(--dv-aqua);
+}
+
+.dv-navbar-menu-btn:hover,
+.dv-navbar-menu-btn:focus-visible {
+  background-color: var(--dv-white);
+  border-color: var(--dv-white);
+  color: var(--dv-obsidian);
+  box-shadow: 0 8px 26px rgba(61, 224, 221, 0.30);
+  transform: translateY(-1px);
+}
+
+.dv-navbar-menu-btn:hover .dv-navbar-hamburger-line,
+.dv-navbar-menu-btn:focus-visible .dv-navbar-hamburger-line {
+  background-color: var(--dv-iris);
+}
+
+.dv-navbar-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background-color: var(--dv-surface-pill);
+  border: 1px solid var(--dv-border-subtle);
+  color: var(--dv-white);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.28s var(--dv-ease-smooth),
+    border-color 0.28s var(--dv-ease-smooth),
+    color 0.28s var(--dv-ease-smooth),
+    box-shadow 0.28s var(--dv-ease-smooth),
+    transform 0.28s var(--dv-ease-smooth);
+}
+
+.dv-navbar-close-btn:hover,
+.dv-navbar-close-btn:focus-visible {
+  background-color: var(--dv-white);
+  border-color: var(--dv-white);
+  color: var(--dv-aubergine);
+  box-shadow: 0 6px 20px rgba(0, 177, 175, 0.28);
+  transform: translateY(-1px);
+}
+
+.dv-navbar-close-btn:hover .dv-navbar-hamburger-line,
+.dv-navbar-close-btn:focus-visible .dv-navbar-hamburger-line {
+  background-color: var(--dv-iris);
+}
+
+.dv-navbar-menu-btn:hover .dv-navbar-hamburger-line:nth-child(2) {
+  transform: scaleX(0.72);
+}
+
+/* Animated Hamburger Icon (morphs smoothly when drawer opens) */
+.dv-navbar-hamburger {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 15px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.dv-navbar-hamburger-line {
+  display: block;
+  width: 100%;
+  height: 1.75px;
+  background-color: currentColor;
+  border-radius: 9999px;
+  transform-origin: center;
+  transition: transform 0.32s var(--dv-ease-smooth), opacity 0.22s ease, background-color 0.24s ease;
+}
+
+.dv-navbar-menu-btn[aria-expanded="true"] .dv-navbar-hamburger-line:nth-child(1),
+.dv-navbar-close-btn .dv-navbar-hamburger-line:nth-child(1) {
+  transform: translateY(4.6px) rotate(45deg);
+}
+
+.dv-navbar-menu-btn[aria-expanded="true"] .dv-navbar-hamburger-line:nth-child(2),
+.dv-navbar-close-btn .dv-navbar-hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.dv-navbar-menu-btn[aria-expanded="true"] .dv-navbar-hamburger-line:nth-child(3),
+.dv-navbar-close-btn .dv-navbar-hamburger-line:nth-child(3) {
+  transform: translateY(-4.6px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   4. Full-Screen / Right-Drawer Navigation Overlay
+   ========================================================================== */
+
+.dv-navbar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 0.42s;
+}
+
+.dv-navbar-overlay.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.dv-navbar-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--dv-backdrop-scrim);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.38s var(--dv-ease-smooth);
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-backdrop {
+  opacity: 1;
+}
+
+.dv-navbar-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(640px, 60vw, 1140px);
+  background: var(--dv-drawer-bg);
+  border-left: 2px solid rgba(0, 177, 175, 0.65);
+  box-shadow: -20px 0 50px rgba(35, 31, 32, 0.65);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 40px 32px;
+  transform: translateX(100%);
+  transition: transform 0.44s var(--dv-ease-smooth);
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-drawer {
+  transform: translateX(0);
+}
+
+.dv-navbar-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  flex-shrink: 0;
+  margin-bottom: 28px;
+}
+
+.dv-navbar-drawer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 36px 40px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+/* Primary Navigation Links */
+.dv-navbar-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dv-navbar-nav-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.32s var(--dv-ease-smooth), transform 0.38s var(--dv-ease-smooth);
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle staggered reveal */
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(4) {
+  transition-delay: 0.20s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(5) {
+  transition-delay: 0.24s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(6) {
+  transition-delay: 0.28s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-nav-item:nth-child(7) {
+  transition-delay: 0.32s;
+}
+
+/* Fade inner content rapidly on close */
+.dv-navbar-overlay:not(.is-open) .dv-navbar-nav-item,
+.dv-navbar-overlay:not(.is-open) .dv-navbar-drawer-aside,
+.dv-navbar-overlay:not(.is-open) .dv-navbar-drawer-footer {
+  transition-delay: 0s;
+  transition-duration: 0.16s;
+}
+
+.dv-navbar-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dv-text-muted);
+  transition:
+    color 0.24s ease,
+    transform 0.28s var(--dv-ease-smooth);
+}
+
+.dv-navbar-nav-link.is-active {
+  color: var(--dv-white);
+  font-weight: 700;
+}
+
+.dv-navbar-nav-link:hover,
+.dv-navbar-nav-link:focus-visible {
+  color: var(--dv-aqua);
+  transform: translateX(6px);
+}
+
+/* Split Row for Items With Separate Page Link + Expandable Dropdown */
+.dv-navbar-nav-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dv-navbar-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: var(--dv-surface-pill);
+  border: 1px solid var(--dv-border-subtle);
+  color: var(--dv-white);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.26s var(--dv-ease-smooth),
+    border-color 0.26s var(--dv-ease-smooth),
+    color 0.26s var(--dv-ease-smooth),
+    transform 0.26s var(--dv-ease-smooth);
+}
+
+.dv-navbar-dropdown-toggle:hover,
+.dv-navbar-dropdown-toggle:focus-visible,
+.dv-navbar-has-dropdown.is-expanded .dv-navbar-dropdown-toggle {
+  background-color: var(--dv-white);
+  border-color: var(--dv-white);
+  color: var(--dv-iris);
+  box-shadow: 0 4px 14px rgba(0, 177, 175, 0.24);
+}
+
+.dv-navbar-dropdown-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.34s var(--dv-ease-smooth);
+}
+
+.dv-navbar-has-dropdown.is-expanded .dv-navbar-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth CSS Grid Accordion supporting any N number of service items */
+.dv-navbar-submenu-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.38s var(--dv-ease-smooth),
+    opacity 0.28s ease,
+    visibility 0s linear 0.38s;
+}
+
+.dv-navbar-has-dropdown.is-expanded .dv-navbar-submenu-wrap {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.42s var(--dv-ease-smooth),
+    opacity 0.32s ease 0.06s,
+    visibility 0s linear 0s;
+}
+
+.dv-navbar-submenu-inner {
+  overflow: hidden;
+}
+
+.dv-navbar-submenu-list {
+  list-style: none;
+  margin: 12px 0 6px 4px;
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid var(--dv-border-iris);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dv-navbar-submenu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dv-text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition:
+    color 0.22s ease,
+    transform 0.24s var(--dv-ease-smooth);
+}
+
+.dv-navbar-submenu-link::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--dv-iris);
+  opacity: 0.45;
+  flex-shrink: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.dv-navbar-submenu-link:hover,
+.dv-navbar-submenu-link:focus-visible,
+.dv-navbar-submenu-link.is-active {
+  color: var(--dv-aqua);
+  transform: translateX(5px);
+}
+
+.dv-navbar-submenu-link:hover::before,
+.dv-navbar-submenu-link:focus-visible::before,
+.dv-navbar-submenu-link.is-active::before {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Optional indicator badge styling */
+.dv-navbar-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background-color: var(--dv-iris);
+  color: var(--dv-aubergine);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Right Column: Social & Contact Details */
+.dv-navbar-drawer-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 40px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.34s var(--dv-ease-smooth) 0.16s, transform 0.38s var(--dv-ease-smooth) 0.16s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-drawer-aside {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dv-navbar-drawer-crm {
+  display: none;
+}
+
+.dv-navbar-drawer-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dv-navbar-drawer-social-link {
+  display: inline-block;
+  color: var(--dv-white);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.22s ease, transform 0.24s var(--dv-ease-smooth);
+}
+
+.dv-navbar-drawer-social-link:hover,
+.dv-navbar-drawer-social-link:focus-visible {
+  color: var(--dv-aqua);
+  transform: translateX(-4px);
+}
+
+.dv-navbar-drawer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--dv-white);
+}
+
+.dv-navbar-drawer-phone {
+  color: var(--dv-white);
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.dv-navbar-drawer-phone:hover,
+.dv-navbar-drawer-phone:focus-visible {
+  color: var(--dv-aqua);
+}
+
+.dv-navbar-drawer-email {
+  color: var(--dv-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.22s ease;
+}
+
+.dv-navbar-drawer-email:hover,
+.dv-navbar-drawer-email:focus-visible {
+  color: var(--dv-aqua);
+}
+
+.dv-navbar-drawer-address {
+  margin: 0;
+  color: var(--dv-text-muted);
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 310px;
+}
+
+/* Bottom Utility Row */
+.dv-navbar-drawer-footer {
+  border-top: 1px solid var(--dv-border-iris-soft);
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: space-between;
+  gap: 14px 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.22s;
+}
+
+.dv-navbar-overlay.is-open .dv-navbar-drawer-footer {
+  opacity: 1;
+}
+
+.dv-navbar-footer-link {
+  color: var(--dv-text-muted);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.22s ease;
+}
+
+.dv-navbar-footer-link:hover,
+.dv-navbar-footer-link:focus-visible {
+  color: var(--dv-aqua);
+}
+
+/* Background scroll lock when menu is open */
+.dv-navbar-scroll-locked {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   5. Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet (768px - 1023px): Keeps logo + CRM Login left, Phone + MENU right; 2-col drawer at ~82vw */
+@media (max-width: 1023px) {
+  #dvMainContent {
+    padding-top: 72px;
+  }
+
+  .dv-navbar-bar {
+    height: 72px;
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .dv-navbar-left {
+    gap: 20px;
+  }
+
+  .dv-navbar-logo-frame {
+    width: 100px;
+    height: 42px;
+    padding: 0 5px;
+  }
+
+  .dv-navbar-right {
+    gap: 8px;
+  }
+
+  .dv-navbar-crm-btn,
+  .dv-navbar-menu-btn,
+  .dv-navbar-close-btn {
+    height: 38px;
+    padding: 0 14px;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .dv-navbar-phone-btn {
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    padding: 0 9px;
+  }
+
+  .dv-navbar-phone-label {
+    font-size: 12px;
+  }
+
+  .dv-navbar-drawer {
+    width: 82vw;
+    padding: 0 24px 28px;
+  }
+
+  .dv-navbar-drawer-header {
+    height: 72px;
+    margin-bottom: 24px;
+  }
+
+  .dv-navbar-nav-link {
+    font-size: 28px;
+  }
+}
+
+/* Mobile (<= 767px): Mobile bar (Logo + Phone + MENU) & 1-col drawer */
+@media (max-width: 767px) {
+  #dvMainContent {
+    padding-top: 66px;
+  }
+
+  .dv-navbar-bar {
+    height: 66px;
+    padding: 0 20px;
+  }
+
+  /* Move CRM Login cleanly into the mobile drawer so 320px-480px top bar stays uncluttered */
+  .dv-navbar-right .dv-navbar-crm-btn {
+    display: none;
+  }
+
+  .dv-navbar-logo-frame {
+    width: 92px;
+    height: 38px;
+  }
+
+  .dv-navbar-phone-btn {
+    height: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    padding: 0 8px;
+  }
+
+  .dv-navbar-menu-btn,
+  .dv-navbar-close-btn {
+    height: 36px;
+    padding: 0 14px;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .dv-navbar-drawer {
+    width: 94vw;
+    padding: 0 20px 28px;
+  }
+
+  .dv-navbar-drawer-header {
+    height: 66px;
+    margin-bottom: 22px;
+  }
+
+  .dv-navbar-drawer-body {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .dv-navbar-nav-link {
+    font-size: 24px;
+  }
+
+  .dv-navbar-drawer-aside {
+    align-items: flex-start;
+    text-align: left;
+    gap: 28px;
+  }
+
+  .dv-navbar-drawer-social-link:hover,
+  .dv-navbar-drawer-social-link:focus-visible {
+    transform: translateX(4px);
+  }
+
+  .dv-navbar-dropdown-toggle {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dv-navbar-submenu-link {
+    font-size: 13.5px;
+  }
+
+  .dv-navbar-drawer-crm {
+    display: block;
+    width: 100%;
+  }
+
+  .dv-navbar-drawer-crm .dv-navbar-crm-btn {
+    display: inline-flex;
+    height: 42px;
+    padding: 0 20px;
+    font-size: 12px;
+  }
+
+  .dv-navbar-drawer-contact {
+    align-items: flex-start;
+  }
+
+  .dv-navbar-drawer-address {
+    max-width: 100%;
+  }
+
+  .dv-navbar-drawer-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+}
+
+/* Small Mobile (<= 479px, including 390px, 375px, 320px) */
+@media (max-width: 479px) {
+  #dvMainContent {
+    padding-top: 62px;
+  }
+
+  .dv-navbar-bar {
+    height: 62px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .dv-navbar-logo-frame {
+    width: 84px;
+    height: 36px;
+    padding: 0 4px;
+    border-radius: 8px;
+  }
+
+  .dv-navbar-right {
+    gap: 8px;
+  }
+
+  .dv-navbar-drawer {
+    width: 94vw;
+    padding: 0 16px 24px;
+  }
+
+  .dv-navbar-drawer-header {
+    height: 62px;
+    margin-bottom: 20px;
+  }
+
+  .dv-navbar-nav-link {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================================================
+   6. Reduced-Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dv-navbar-bar {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .dv-navbar-bar::before,
+  .dv-navbar-bar::after {
+    display: none !important;
+  }
+
+  .dv-navbar-logo-link,
+  .dv-navbar-crm-btn,
+  .dv-navbar-crm-icon,
+  .dv-navbar-phone-btn,
+  .dv-navbar-phone-icon,
+  .dv-navbar-phone-label,
+  .dv-navbar-menu-btn,
+  .dv-navbar-close-btn,
+  .dv-navbar-hamburger-line,
+  .dv-navbar-overlay,
+  .dv-navbar-backdrop,
+  .dv-navbar-drawer,
+  .dv-navbar-nav-item,
+  .dv-navbar-nav-link,
+  .dv-navbar-dropdown-toggle,
+  .dv-navbar-dropdown-chevron,
+  .dv-navbar-submenu-wrap,
+  .dv-navbar-submenu-link,
+  .dv-navbar-submenu-link::before,
+  .dv-navbar-drawer-aside,
+  .dv-navbar-drawer-social-link,
+  .dv-navbar-drawer-phone,
+  .dv-navbar-drawer-email,
+  .dv-navbar-drawer-footer,
+  .dv-navbar-footer-link {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   SECTION 1 CSS: NAVBAR (END)
+   ========================================================================== */
