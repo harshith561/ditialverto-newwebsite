@@ -174,6 +174,9 @@
 
     if (!video) return;
 
+    // Enable inline playback on iOS Safari via DOM property without triggering HTML compat lint warnings
+    video.playsInline = true;
+
     function syncPlayUI() {
       if (!playToggle || !playLabel) return;
       var paused = video.paused;
