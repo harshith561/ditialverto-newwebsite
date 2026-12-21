@@ -190,5 +190,5 @@ Then open `http://localhost:8080` (or the port shown in your terminal) in your b
 
 - **Keep concerns separated**: Put shared layout styles in `global.css`, navigation in `navbar.css`/`navbar.js`, footer in `footer.css`/`footer.js`, and page-only changes in that page's own CSS/JS file.
 - **Stick to brand colours**: Iris Blue (`#00b1af`), Aubergine (`#231f20`), White (`#ffffff`), and Luminous Aqua (`#3de0dd`).
-- **Respect placeholder links**: Links currently marked with `data-dv-placeholder="..."` (`Blog`, `CRM Login`, `YouTube`, `Privacy Policy`, `Terms of Use`, `Support`, `Careers`, and individual service detail cards on `services.html`) can be replaced with live URLs as soon as those pages are built.
+- **Respect placeholder links**: Remaining links marked with `data-dv-placeholder="..."` (`CRM Login`, `Support`, `Careers`, and individual service detail links) can be replaced with live URLs as soon as those destinations are ready.
 - **Test before publishing**: After edits, check all five pages on desktop, tablet, and mobile widths, verify console logs are error-free, and confirm all images and videos load with `200`/`206` status codes.
