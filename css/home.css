@@ -1262,7 +1262,7 @@
 /* ---- Scroll Parallax Wrapper & Continuous Vector Animations ---- */
 .dv-home-parallax-layer {
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  backface-visibility: hidden;
 }
 
 .dv-home-bg-spin {

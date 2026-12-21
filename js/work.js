@@ -14,50 +14,82 @@
   const heroSection = document.getElementById("hero");
   const expSection = document.getElementById("experience");
 
-  function updateScrollProgress() {
+  let targetScrollP = 0;
+  let currentScrollP = 0;
+  let targetHeroP = 0;
+  let currentHeroP = 0;
+  let targetExpP = 0;
+  let currentExpP = 0;
+  let scrollRafId = 0;
+
+  function measureScrollProgress() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     const maxScroll = Math.max(
       1,
       document.documentElement.scrollHeight - document.documentElement.clientHeight
     );
-    const progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
-    document.documentElement.style.setProperty("--dv-scroll-p", progress.toFixed(4));
+    targetScrollP = Math.min(1, Math.max(0, scrollTop / maxScroll));
 
     if (heroSection && !prefersReducedMotion.matches) {
       const heroHeight = Math.max(1, heroSection.offsetHeight || 600);
-      const heroProgress = Math.min(1, Math.max(0, scrollTop / heroHeight));
-      document.documentElement.style.setProperty("--dv-hero-p", heroProgress.toFixed(4));
+      targetHeroP = Math.min(1, Math.max(0, scrollTop / heroHeight));
     } else {
-      document.documentElement.style.setProperty("--dv-hero-p", "0");
+      targetHeroP = 0;
     }
 
     if (expSection && !prefersReducedMotion.matches) {
       const vh = window.innerHeight || document.documentElement.clientHeight;
       const rect = expSection.getBoundingClientRect();
       const centerOffset = (vh * 0.5 - (rect.top + rect.height * 0.5)) / Math.max(1, vh);
-      const clamped = Math.min(1, Math.max(-1, centerOffset));
-      document.documentElement.style.setProperty("--dv-exp-p", clamped.toFixed(4));
+      targetExpP = Math.min(1, Math.max(-1, centerOffset));
     } else {
-      document.documentElement.style.setProperty("--dv-exp-p", "0");
+      targetExpP = 0;
     }
   }
 
-  let scrollTicking = false;
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(function () {
-          updateScrollProgress();
-          scrollTicking = false;
-        });
-        scrollTicking = true;
-      }
-    },
-    { passive: true }
-  );
+  function applyWorkProgress() {
+    document.documentElement.style.setProperty("--dv-scroll-p", currentScrollP.toFixed(4));
+    document.documentElement.style.setProperty("--dv-hero-p", currentHeroP.toFixed(4));
+    document.documentElement.style.setProperty("--dv-exp-p", currentExpP.toFixed(4));
+  }
+
+  function tickScrollProgress() {
+    scrollRafId = 0;
+    const speed = 0.16;
+    currentScrollP += (targetScrollP - currentScrollP) * 0.24;
+    currentHeroP += (targetHeroP - currentHeroP) * speed;
+    currentExpP += (targetExpP - currentExpP) * speed;
+
+    if (Math.abs(targetScrollP - currentScrollP) < 0.0005) currentScrollP = targetScrollP;
+    if (Math.abs(targetHeroP - currentHeroP) < 0.0005) currentHeroP = targetHeroP;
+    if (Math.abs(targetExpP - currentExpP) < 0.0005) currentExpP = targetExpP;
+
+    applyWorkProgress();
+
+    if (
+      currentScrollP !== targetScrollP ||
+      currentHeroP !== targetHeroP ||
+      currentExpP !== targetExpP
+    ) {
+      scrollRafId = window.requestAnimationFrame(tickScrollProgress);
+    }
+  }
+
+  function updateScrollProgress() {
+    measureScrollProgress();
+    if (!scrollRafId) {
+      scrollRafId = window.requestAnimationFrame(tickScrollProgress);
+    }
+  }
+
+  measureScrollProgress();
+  currentScrollP = targetScrollP;
+  currentHeroP = targetHeroP;
+  currentExpP = targetExpP;
+  applyWorkProgress();
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
   window.addEventListener("resize", updateScrollProgress, { passive: true });
-  updateScrollProgress();
 
   // 2. IntersectionObserver Reveal Animations ([data-dv-reveal]) — Replay Every Screen Entry
   const revealNodes = document.querySelectorAll("[data-dv-reveal]");
@@ -106,10 +138,11 @@
   } else {
     const revealObserver = new IntersectionObserver(
       function (entries) {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 1;
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             revealElement(entry.target);
-          } else {
+          } else if (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36) {
             resetRevealElement(entry.target);
           }
         });
@@ -207,15 +240,16 @@
 
       const countObserver = new IntersectionObserver(
         function (entries) {
+          const vh = window.innerHeight || document.documentElement.clientHeight || 1;
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               animateCounter(entry.target);
-            } else {
+            } else if (entry.boundingClientRect.top > vh + 24 || entry.boundingClientRect.bottom < -24) {
               resetCounter(entry.target);
             }
           });
         },
-        { threshold: 0.2 }
+        { threshold: 0.08 }
       );
 
       countNodes.forEach(function (el) {

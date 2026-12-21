@@ -14,7 +14,12 @@ Built as a pure static **HTML, CSS, and Vanilla JavaScript** website with **Tail
 | **About Us** | [`about.html`](about.html) | Company story, background video hero, CEO message, Why Choose Us pillars, 6-D Process, Mission & Vision, 2020–Present Journey timeline, 17-member Team carousel, and FAQ. |
 | **Work** | [`work.html`](work.html) | Portfolio showcase with hero creative reel, agency metrics, and interactive 6-category project filtering (`Show All`, `Branding and design`, `Digital Marketing`, `Digital Marketing For Politicians`, `Event Marketing`, `Web design`). |
 | **Services** | [`services.html`](services.html) | Typewriter hero, filterable 11-service zigzag gallery (`#service-01` to `#service-11`), Integrated Marketing, methodology cards, collaboration video, and Connect CTA. |
+| **Training** | [`training.html`](training.html) | Job-oriented digital marketing course overview, 18-module curriculum filter, 5-stage Digital Growth Pathway, student reviews carousel, and brochure/pillar modals. |
+| **Blog** | [`blog/index.html`](blog/index.html) | Editorial magazine featuring DigitalVerto insights, MUVERA featured article, 9-category filter, Bento picks, curated popular list, searchable paginated archive (73 titles), and newsletter CTA. |
 | **Contact Us** | [`contact.html`](contact.html) | Hero video stage, direct phone/email/WhatsApp/address details, Google Maps embed, social links, and contact form with client-side validation. |
+| **Privacy Policy** | [`privacy.html`](privacy.html) | Privacy Policy page with sticky clause navigation, data collection, usage, cookies, security, user rights, and DigitalVerto contact details. |
+| **Refund Policy** | [`refund.html`](refund.html) | Refund Policy page for Digital Verto Consulting Pvt Ltd covering service payments, eligibility, 10-working-day processing, and non-refundable services. |
+| **Terms & Conditions** | [`terms.html`](terms.html) | Legal Terms and Conditions page for Digital Verto Consulting Pvt Ltd with sticky clause navigation and governing law details. |
 
 ---
 
@@ -26,7 +31,16 @@ digitalverto-website/
 ├── about.html
 ├── work.html
 ├── services.html
+├── training.html
 ├── contact.html
+├── privacy.html
+├── refund.html
+├── terms.html
+├── blog/
+│   ├── index.html               # Blog & Insights magazine page
+│   ├── css/
+│   │   └── style.css            # Blog page styles, hover glows & animations
+│   └── images/                  # Blog showcase & hero collage images
 ├── partials/
 │   ├── header.html              # Master shared navbar markup
 │   └── footer.html              # Master shared footer markup
@@ -35,11 +49,11 @@ digitalverto-website/
 │   ├── navbar.css               # Fixed top bar & slide-over navigation drawer
 │   ├── footer.css               # Shared footer layout, wordmark & newsletter styles
 │   ├── tailwind.css             # Pre-compiled Tailwind utilities (used by services.html)
-│   └── home.css / about.css / work.css / services.css / contact.css
+│   └── home.css / about.css / work.css / services.css / training.css / contact.css / terms.css (shared by terms.html, privacy.html & refund.html)
 ├── js/
 │   ├── navbar.js                # Drawer toggle, focus trap, Services submenu & scroll behaviour
 │   ├── footer.js                # Dynamic copyright year, glow effect & newsletter validation
-│   └── home.js / about.js / work.js / services.js / contact.js
+│   └── home.js / about.js / work.js / services.js / training.js / contact.js
 ├── assets/
 │   ├── images/                  # Photos, logos, posters & team portraits
 │   ├── icons/                   # SVG icons

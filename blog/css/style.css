@@ -1,0 +1,959 @@
+/* ==========================================================================
+   DigitalVerto — Blog & Insights Stylesheet (blog/css/style.css)
+   - Prefix: dv-blog-
+   - Brand Tokens:
+       Iris Blue     : #00b1af
+       Luminous Aqua : #3de0dd
+       Aubergine     : #231f20
+       Light Canvas  : #f7f9f9
+       Muted Text    : #777777
+       Light Borders : #e9eeee
+   - External CSS only (no inline styles in blog/index.html).
+   ========================================================================== */
+
+:root {
+  --dv-blog-iris: #00b1af;
+  --dv-blog-aqua: #3de0dd;
+  --dv-blog-aubergine: #231f20;
+  --dv-blog-canvas: #f7f9f9;
+  --dv-blog-muted: #777777;
+  --dv-blog-border: #e9eeee;
+  --dv-blog-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top Reading / Scroll Progress Hairline */
+.dv-blog-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9992;
+  background: linear-gradient(90deg, var(--dv-blog-iris) 0%, var(--dv-blog-aqua) 100%);
+  transform: scaleX(var(--dv-scroll-p, 0));
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   1. SCROLL REVEAL SYSTEM (Progressive Enhancement)
+   ========================================================================== */
+
+.dv-blog-js-ready [data-dv-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.78s var(--dv-blog-ease),
+    transform 0.78s var(--dv-blog-ease);
+  will-change: opacity, transform;
+}
+
+.dv-blog-js-ready [data-dv-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.dv-blog-js-ready [data-dv-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.dv-blog-js-ready [data-dv-reveal="scale"] {
+  transform: translate3d(0, 22px, 0) scale(0.96);
+}
+
+.dv-blog-js-ready [data-dv-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (min-width: 768px) {
+  .dv-blog-js-ready [data-dv-delay="1"] {
+    transition-delay: 0.08s;
+  }
+  .dv-blog-js-ready [data-dv-delay="2"] {
+    transition-delay: 0.16s;
+  }
+  .dv-blog-js-ready [data-dv-delay="3"] {
+    transition-delay: 0.24s;
+  }
+  .dv-blog-js-ready [data-dv-delay="4"] {
+    transition-delay: 0.32s;
+  }
+}
+
+/* Line-by-line & word staggered entrance (replays whenever #blog-hero enters view) */
+.dv-blog-js-ready #blog-hero:not(.is-revealed) .dv-blog-hero-word {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.dv-blog-js-ready #blog-hero.is-revealed .dv-blog-hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  animation: dvBlogWordRise 0.85s var(--dv-blog-ease) forwards;
+}
+
+.dv-blog-hero-word {
+  display: inline-block;
+}
+
+.dv-blog-hero-word-1 { animation-delay: 0.06s; }
+.dv-blog-hero-word-2 { animation-delay: 0.15s; }
+.dv-blog-hero-word-3 { animation-delay: 0.24s; }
+.dv-blog-hero-word-4 { animation-delay: 0.33s; }
+.dv-blog-hero-word-5 { animation-delay: 0.42s; }
+
+@keyframes dvBlogWordRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dv-blog-js-ready #blog-hero:not(.is-revealed) .dv-blog-hero-fade,
+.dv-blog-js-ready #blog-hero:not(.is-revealed) .dv-blog-hero-cta-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.dv-blog-js-ready #blog-hero.is-revealed .dv-blog-hero-fade {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: dvBlogFadeUp 0.8s var(--dv-blog-ease) 0.48s forwards;
+}
+
+.dv-blog-js-ready #blog-hero.is-revealed .dv-blog-hero-cta-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: dvBlogFadeUp 0.8s var(--dv-blog-ease) 0.62s forwards;
+}
+
+@keyframes dvBlogFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   2. EDITORIAL LUMINOUS AQUA HERO + FEATURED STAGE (Reference Inspired)
+   ========================================================================== */
+
+.dv-blog-editorial-stage {
+  background:
+    radial-gradient(circle at 84% 16%, rgba(61, 224, 221, 0.38) 0%, rgba(61, 224, 221, 0) 44%),
+    radial-gradient(circle at 12% 72%, rgba(0, 177, 175, 0.16) 0%, rgba(0, 177, 175, 0) 48%),
+    linear-gradient(135deg, #e9fbf9 0%, #d2f6f2 48%, #c0f0ea 100%);
+}
+
+/* Subtle architectural vertical stripes matching editorial magazine reference */
+.dv-blog-vertical-columns {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 177, 175, 0.03) 0px,
+    rgba(0, 177, 175, 0.03) 1px,
+    transparent 1px,
+    transparent 96px
+  );
+  background-size: 96px 100%;
+}
+
+/* Two-tone signature brand gradient for "Verto" matching Home hero */
+.dv-blog-verto-gradient {
+  display: inline-block;
+  padding: 0.08em 0.12em 0.1em;
+  margin: -0.08em -0.12em -0.1em;
+  background-image: linear-gradient(110deg, #009c9a 0%, #00b1af 35%, #00cbc8 52%, #00b1af 70%, #008b89 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transform: translateZ(0);
+  animation: dvBlogTextSheen 7s ease-in-out infinite;
+}
+
+@keyframes dvBlogTextSheen {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Editorial italic emphasis inside hero heading (inspired by reference typography) */
+.dv-blog-editorial-italic {
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding-right: 0.08em;
+}
+
+/* Floating geometric shapes & animated innovation line */
+.dv-blog-float-slow {
+  animation: dvBlogFloatSlow 11s ease-in-out infinite alternate;
+}
+
+.dv-blog-float-reverse {
+  animation: dvBlogFloatReverse 14s ease-in-out infinite alternate;
+}
+
+@keyframes dvBlogFloatSlow {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(12px, -16px, 0) rotate(4deg);
+  }
+}
+
+@keyframes dvBlogFloatReverse {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-14px, 14px, 0) rotate(-4deg);
+  }
+}
+
+.dv-blog-pulse-dot {
+  animation: dvBlogPulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes dvBlogPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 177, 175, 0.45);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 8px rgba(0, 177, 175, 0);
+  }
+}
+
+/* Animated geometric innovation trace line */
+.dv-blog-innovation-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.dv-blog-innovation-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent 0%, #3de0dd 50%, transparent 100%);
+  animation: dvBlogLineSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes dvBlogLineSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+/* Tilted Floating Photo Collage Badges (Continuous Weightless Float) */
+.dv-blog-hero-orbit {
+  animation: dvBlogOrbitSpin 38s linear infinite;
+}
+
+.dv-blog-collage-card-left {
+  transform: translate3d(0, 0, 0) rotate(-5deg);
+  animation: dvBlogCardFloatLeft 4.8s ease-in-out infinite alternate;
+  transition: box-shadow 0.45s var(--dv-blog-ease), border-color 0.45s var(--dv-blog-ease);
+  will-change: transform;
+}
+
+.dv-blog-collage-card-right {
+  transform: translate3d(0, -4px, 0) rotate(4.5deg);
+  animation: dvBlogCardFloatRight 5.4s ease-in-out 0.6s infinite alternate;
+  transition: box-shadow 0.45s var(--dv-blog-ease), border-color 0.45s var(--dv-blog-ease);
+  will-change: transform;
+}
+
+.dv-blog-collage-card-accent {
+  transform: translate3d(0, 0, 0) rotate(-2.5deg);
+  animation: dvBlogCardFloatAccent 5.8s ease-in-out 0.9s infinite alternate;
+  transition: box-shadow 0.45s var(--dv-blog-ease), border-color 0.45s var(--dv-blog-ease);
+  will-change: transform;
+}
+
+.dv-blog-collage-group:hover .dv-blog-collage-card-left,
+.dv-blog-collage-group:hover .dv-blog-collage-card-right,
+.dv-blog-collage-group:hover .dv-blog-collage-card-accent {
+  box-shadow: 0 24px 48px rgba(0, 177, 175, 0.24);
+}
+
+.dv-blog-floating-badge {
+  animation: dvBlogBadgeFloat 5.2s ease-in-out 0.3s infinite alternate;
+  box-shadow: 0 14px 32px rgba(0, 177, 175, 0.14);
+  transition: box-shadow 0.38s var(--dv-blog-ease), border-color 0.38s var(--dv-blog-ease);
+  will-change: transform;
+}
+
+.dv-blog-floating-badge-delayed {
+  animation: dvBlogBadgeFloat 4.9s ease-in-out 1.1s infinite alternate;
+  box-shadow: 0 14px 32px rgba(0, 177, 175, 0.14);
+  transition: box-shadow 0.38s var(--dv-blog-ease), border-color 0.38s var(--dv-blog-ease);
+  will-change: transform;
+}
+
+.dv-blog-floating-badge:hover,
+.dv-blog-floating-badge-delayed:hover {
+  border-color: rgba(0, 177, 175, 0.55);
+  box-shadow: 0 18px 38px rgba(0, 177, 175, 0.22);
+}
+
+@keyframes dvBlogOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dvBlogCardFloatLeft {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  100% {
+    transform: translate3d(-3px, -11px, 0) rotate(-2.8deg);
+  }
+}
+
+@keyframes dvBlogCardFloatRight {
+  0% {
+    transform: translate3d(0, -7px, 0) rotate(4.5deg);
+  }
+  100% {
+    transform: translate3d(4px, 5px, 0) rotate(2deg);
+  }
+}
+
+@keyframes dvBlogCardFloatAccent {
+  0% {
+    transform: translate3d(0, 4px, 0) rotate(-2.5deg);
+  }
+  100% {
+    transform: translate3d(-3px, -7px, 0) rotate(1deg);
+  }
+}
+
+@keyframes dvBlogBadgeFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Featured Article Frosted Shell & Image Hover */
+.dv-blog-featured-shell {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 28px 70px rgba(15, 76, 75, 0.10);
+  transition: box-shadow 0.45s var(--dv-blog-ease), border-color 0.45s var(--dv-blog-ease);
+}
+
+.dv-blog-featured-shell:hover {
+  border-color: rgba(0, 177, 175, 0.6);
+  box-shadow:
+    0 32px 84px -10px rgba(0, 177, 175, 0.28),
+    0 0 34px rgba(61, 224, 221, 0.22);
+}
+
+.dv-blog-featured-img {
+  transition:
+    transform 0.85s var(--dv-blog-ease),
+    filter 0.65s var(--dv-blog-ease);
+}
+
+.dv-blog-featured-shell:hover .dv-blog-featured-img {
+  transform: scale(1.055);
+  filter: saturate(1.1) contrast(1.04) brightness(1.03);
+}
+
+.dv-blog-featured-overlay {
+  opacity: 0.35;
+  transition: opacity 0.45s var(--dv-blog-ease);
+}
+
+.dv-blog-featured-shell:hover .dv-blog-featured-overlay {
+  opacity: 0.62;
+}
+
+.dv-blog-arrow-icon {
+  transition: transform 0.32s var(--dv-blog-ease);
+}
+
+.dv-blog-arrow-trigger:hover .dv-blog-arrow-icon,
+.dv-blog-featured-shell:hover .dv-blog-featured-arrow {
+  transform: translateX(5px);
+}
+
+/* Featured Card Text Sequence */
+.dv-blog-featured-shell.is-revealed .dv-blog-seq-1 {
+  animation: dvBlogFadeUp 0.6s var(--dv-blog-ease) 0.05s both;
+}
+.dv-blog-featured-shell.is-revealed .dv-blog-seq-2 {
+  animation: dvBlogFadeUp 0.7s var(--dv-blog-ease) 0.15s both;
+}
+.dv-blog-featured-shell.is-revealed .dv-blog-seq-3 {
+  animation: dvBlogFadeUp 0.7s var(--dv-blog-ease) 0.25s both;
+}
+.dv-blog-featured-shell.is-revealed .dv-blog-seq-4 {
+  animation: dvBlogFadeUp 0.7s var(--dv-blog-ease) 0.35s both;
+}
+
+/* ==========================================================================
+   3. CATEGORY FILTER BAR
+   ========================================================================== */
+
+.dv-blog-cat-strip {
+  -ms-overflow-style: none;
+}
+
+@supports (scrollbar-width: none) {
+  .dv-blog-cat-strip {
+    scrollbar-width: none;
+  }
+}
+
+.dv-blog-cat-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.dv-blog-cat-pill {
+  position: relative;
+  border: 1px solid var(--dv-blog-border);
+  background-color: #ffffff;
+  color: var(--dv-blog-aubergine);
+  transition:
+    background-color 0.28s var(--dv-blog-ease),
+    color 0.28s var(--dv-blog-ease),
+    border-color 0.28s var(--dv-blog-ease),
+    transform 0.28s var(--dv-blog-ease),
+    box-shadow 0.28s var(--dv-blog-ease);
+}
+
+.dv-blog-cat-pill::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--dv-blog-iris);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--dv-blog-ease);
+}
+
+.dv-blog-cat-pill:hover {
+  border-color: rgba(0, 177, 175, 0.5);
+  color: var(--dv-blog-iris);
+  transform: translateY(-1px);
+}
+
+.dv-blog-cat-pill:hover::after {
+  transform: scaleX(1);
+}
+
+.dv-blog-cat-pill.is-active {
+  background-color: var(--dv-blog-iris);
+  border-color: var(--dv-blog-iris);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 177, 175, 0.24);
+}
+
+.dv-blog-cat-pill.is-active::after {
+  background-color: #ffffff;
+  transform: scaleX(0.45);
+}
+
+/* ==========================================================================
+   4. ARTICLE CARDS (LATEST INSIGHTS & ARCHIVE)
+   ========================================================================== */
+
+.dv-blog-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid var(--dv-blog-border);
+  border-radius: 1.25rem;
+  isolation: isolate;
+  transition:
+    translate 0.42s var(--dv-blog-ease),
+    border-color 0.42s var(--dv-blog-ease),
+    box-shadow 0.42s var(--dv-blog-ease);
+}
+
+/* Cursor-tracking radial Iris glow across card surface */
+.dv-blog-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--dv-mx, 50%) var(--dv-my, 28%),
+    rgba(61, 224, 221, 0.15),
+    rgba(0, 177, 175, 0.05) 42%,
+    transparent 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s var(--dv-blog-ease);
+}
+
+/* Luminous HD gradient border rim following cursor */
+.dv-blog-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    320px circle at var(--dv-mx, 50%) var(--dv-my, 28%),
+    #3de0dd,
+    #00b1af 45%,
+    rgba(0, 177, 175, 0.12) 82%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.4s var(--dv-blog-ease);
+}
+
+.dv-blog-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.dv-blog-card:hover {
+  translate: 0 -7px;
+  border-color: rgba(0, 177, 175, 0.65);
+  box-shadow:
+    0 24px 56px -10px rgba(0, 177, 175, 0.28),
+    0 0 28px rgba(61, 224, 221, 0.20),
+    0 10px 26px rgba(35, 31, 32, 0.08);
+}
+
+.dv-blog-card:hover::before,
+.dv-blog-card:hover::after {
+  opacity: 1;
+}
+
+/* HD image clarity + diagonal glass sheen sweep */
+.dv-blog-card > a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.85s var(--dv-blog-ease);
+}
+
+.dv-blog-card:hover > a::after {
+  left: 165%;
+}
+
+.dv-blog-card-img {
+  transition:
+    transform 0.78s var(--dv-blog-ease),
+    filter 0.6s var(--dv-blog-ease);
+}
+
+.dv-blog-card:hover .dv-blog-card-img {
+  transform: scale(1.065);
+  filter: saturate(1.1) contrast(1.04) brightness(1.03);
+}
+
+/* Custom Cover Image Slot (Shown when article.image is "" until custom artwork is added) */
+.dv-blog-card-placeholder {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(61, 224, 221, 0.24) 0%, rgba(61, 224, 221, 0) 52%),
+    radial-gradient(circle at 18% 85%, rgba(0, 177, 175, 0.20) 0%, rgba(0, 177, 175, 0) 55%),
+    linear-gradient(140deg, #121617 0%, #231f20 58%, #0f3636 100%);
+  transition: transform 0.78s var(--dv-blog-ease);
+}
+
+.dv-blog-card-placeholder-grid {
+  background-image:
+    linear-gradient(to right, rgba(61, 224, 221, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 224, 221, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dv-blog-card:hover .dv-blog-card-placeholder {
+  transform: scale(1.04);
+}
+
+.dv-blog-card:hover .dv-blog-arrow-icon {
+  transform: translateX(5px);
+}
+
+/* Staggered card entrance animation (replays every time cards enter view) */
+.dv-blog-js-ready .dv-blog-card-enter {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.dv-blog-js-ready .dv-blog-card-enter.is-revealed {
+  animation: dvBlogCardEnter 0.65s var(--dv-blog-ease) both;
+}
+
+@keyframes dvBlogCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dv-blog-stagger-0 { animation-delay: 0.02s; }
+.dv-blog-stagger-1 { animation-delay: 0.08s; }
+.dv-blog-stagger-2 { animation-delay: 0.14s; }
+.dv-blog-stagger-3 { animation-delay: 0.20s; }
+.dv-blog-stagger-4 { animation-delay: 0.26s; }
+.dv-blog-stagger-5 { animation-delay: 0.32s; }
+
+/* ==========================================================================
+   5. EDITORIAL BENTO FEATURE (IDEAS WORTH EXPLORING)
+   ========================================================================== */
+
+.dv-blog-bento-section {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(0, 177, 175, 0.22) 0%, rgba(0, 177, 175, 0) 46%),
+    radial-gradient(circle at 88% 82%, rgba(61, 224, 221, 0.16) 0%, rgba(61, 224, 221, 0) 48%),
+    linear-gradient(155deg, #0d1010 0%, #191d1e 48%, #231f20 100%);
+}
+
+.dv-blog-bento-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #111415;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  transition:
+    translate 0.45s var(--dv-blog-ease),
+    box-shadow 0.45s var(--dv-blog-ease),
+    border-color 0.45s var(--dv-blog-ease);
+}
+
+.dv-blog-bento-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    420px circle at var(--dv-mx, 50%) var(--dv-my, 50%),
+    #3de0dd,
+    #00b1af 48%,
+    rgba(61, 224, 221, 0.14) 84%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.42s var(--dv-blog-ease);
+}
+
+.dv-blog-bento-card:hover {
+  translate: 0 -6px;
+  border-color: rgba(61, 224, 221, 0.7);
+  box-shadow:
+    0 28px 66px -10px rgba(0, 177, 175, 0.34),
+    0 0 34px rgba(61, 224, 221, 0.22),
+    0 14px 32px rgba(35, 31, 32, 0.18);
+}
+
+.dv-blog-bento-card:hover::after {
+  opacity: 1;
+}
+
+.dv-blog-bento-img {
+  transition:
+    transform 0.85s var(--dv-blog-ease),
+    filter 0.65s var(--dv-blog-ease);
+}
+
+.dv-blog-bento-card:hover .dv-blog-bento-img {
+  transform: scale(1.065);
+  filter: saturate(1.1) contrast(1.04);
+}
+
+.dv-blog-bento-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(20, 18, 19, 0.92) 0%,
+    rgba(20, 18, 19, 0.58) 48%,
+    rgba(20, 18, 19, 0.18) 100%
+  );
+  opacity: 0.92;
+  transition: opacity 0.4s var(--dv-blog-ease);
+}
+
+.dv-blog-bento-card:hover .dv-blog-bento-overlay {
+  opacity: 1;
+}
+
+.dv-blog-bento-content {
+  transform: translate3d(0, 4px, 0);
+  transition: transform 0.45s var(--dv-blog-ease);
+}
+
+.dv-blog-bento-card:hover .dv-blog-bento-content {
+  transform: translate3d(0, -4px, 0);
+}
+
+.dv-blog-bento-card:hover .dv-blog-arrow-icon {
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   6. POPULAR ARTICLES NUMBERED EDITORIAL LIST
+   ========================================================================== */
+
+.dv-blog-popular-row {
+  border-bottom: 1px solid var(--dv-blog-border);
+  transition:
+    background-color 0.3s var(--dv-blog-ease),
+    border-color 0.3s var(--dv-blog-ease),
+    padding-left 0.3s var(--dv-blog-ease);
+}
+
+.dv-blog-popular-row:hover {
+  background-color: var(--dv-blog-canvas);
+  border-bottom-color: var(--dv-blog-iris);
+  padding-left: 0.75rem;
+}
+
+.dv-blog-popular-num {
+  transition: color 0.3s var(--dv-blog-ease);
+}
+
+.dv-blog-popular-row:hover .dv-blog-popular-num,
+.dv-blog-popular-row:hover .dv-blog-popular-title {
+  color: var(--dv-blog-iris);
+}
+
+.dv-blog-popular-row:hover .dv-blog-arrow-icon {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   7. NEWSLETTER SECTION (AUBERGINE + ANIMATED IRIS GEOMETRY)
+   ========================================================================== */
+
+.dv-blog-newsletter-section {
+  background:
+    radial-gradient(circle at 88% 22%, rgba(0, 177, 175, 0.22) 0%, rgba(0, 177, 175, 0) 48%),
+    radial-gradient(circle at 10% 85%, rgba(61, 224, 221, 0.14) 0%, rgba(61, 224, 221, 0) 44%),
+    var(--dv-blog-aubergine);
+}
+
+.dv-blog-newsletter-grid {
+  background-image:
+    linear-gradient(to right, rgba(61, 224, 221, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 224, 221, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: dvBlogGridDrift 22s linear infinite;
+}
+
+@keyframes dvBlogGridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(72px, 72px, 0);
+  }
+}
+
+/* ==========================================================================
+   8. EDITORIAL ARTICLE PREVIEW MODAL & BUTTONS
+   ========================================================================== */
+
+.dv-blog-btn-iris {
+  background-color: var(--dv-blog-iris);
+  color: #ffffff;
+  transition:
+    background-color 0.28s var(--dv-blog-ease),
+    transform 0.28s var(--dv-blog-ease),
+    box-shadow 0.28s var(--dv-blog-ease);
+}
+
+.dv-blog-btn-iris:hover {
+  background-color: #009896;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 177, 175, 0.28);
+}
+
+.dv-blog-btn-aubergine {
+  background-color: var(--dv-blog-aubergine);
+  color: #ffffff;
+  transition:
+    background-color 0.28s var(--dv-blog-ease),
+    transform 0.28s var(--dv-blog-ease),
+    box-shadow 0.28s var(--dv-blog-ease);
+}
+
+.dv-blog-btn-aubergine:hover {
+  background-color: var(--dv-blog-iris);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 177, 175, 0.25);
+}
+
+/* Pagination buttons */
+.dv-blog-page-btn {
+  border: 1px solid var(--dv-blog-border);
+  background-color: #ffffff;
+  color: var(--dv-blog-aubergine);
+  transition:
+    background-color 0.24s var(--dv-blog-ease),
+    border-color 0.24s var(--dv-blog-ease),
+    color 0.24s var(--dv-blog-ease);
+}
+
+.dv-blog-page-btn:hover:not(:disabled) {
+  border-color: var(--dv-blog-iris);
+  color: var(--dv-blog-iris);
+}
+
+.dv-blog-page-btn.is-active {
+  background-color: var(--dv-blog-iris);
+  border-color: var(--dv-blog-iris);
+  color: #ffffff;
+}
+
+.dv-blog-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Share Action Icon Button */
+.dv-blog-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--dv-blog-border);
+  background-color: var(--dv-blog-canvas);
+  color: var(--dv-blog-aubergine);
+  border-radius: 9999px;
+  padding: 0.42rem 0.72rem;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.24s var(--dv-blog-ease),
+    border-color 0.24s var(--dv-blog-ease),
+    color 0.24s var(--dv-blog-ease),
+    transform 0.24s var(--dv-blog-ease);
+}
+
+.dv-blog-action-btn:hover {
+  border-color: rgba(0, 177, 175, 0.55);
+  background-color: rgba(0, 177, 175, 0.08);
+  color: var(--dv-blog-iris);
+  transform: translateY(-1px);
+}
+
+.dv-blog-action-btn.is-copied {
+  border-color: var(--dv-blog-iris);
+  background-color: var(--dv-blog-iris);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   9. REDUCED MOTION OVERRIDES
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-blog-js-ready [data-dv-reveal],
+  .dv-blog-js-ready #blog-hero .dv-blog-hero-word,
+  .dv-blog-js-ready #blog-hero .dv-blog-hero-fade,
+  .dv-blog-js-ready #blog-hero .dv-blog-hero-cta-reveal,
+  .dv-blog-js-ready .dv-blog-card-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .dv-blog-float-slow,
+  .dv-blog-float-reverse,
+  .dv-blog-hero-orbit,
+  .dv-blog-pulse-dot,
+  .dv-blog-verto-gradient,
+  .dv-blog-collage-card-left,
+  .dv-blog-collage-card-right,
+  .dv-blog-collage-card-accent,
+  .dv-blog-floating-badge,
+  .dv-blog-floating-badge-delayed,
+  .dv-blog-innovation-line::after,
+  .dv-blog-newsletter-grid {
+    animation: none !important;
+  }
+
+  .dv-blog-featured-img,
+  .dv-blog-card-img,
+  .dv-blog-card-placeholder,
+  .dv-blog-bento-img,
+  .dv-blog-arrow-icon,
+  .dv-blog-bento-content,
+  .dv-blog-card,
+  .dv-blog-card::before,
+  .dv-blog-card::after,
+  .dv-blog-card > a::after,
+  .dv-blog-bento-card,
+  .dv-blog-bento-card::after {
+    transition: none !important;
+  }
+}

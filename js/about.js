@@ -123,16 +123,16 @@
     }
 
     const observer = new IntersectionObserver(function (entries) {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 1;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('dv-about-reveal-visible');
-        } else {
+        } else if (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36) {
           entry.target.classList.remove('dv-about-reveal-visible');
         }
       });
     }, {
-      threshold: 0.08,
-      rootMargin: '0px 0px -24px 0px'
+      threshold: 0.04
     });
 
     elements.forEach(function (el) {
@@ -579,27 +579,61 @@
     const layers = document.querySelectorAll('[data-dv-parallax]');
     if (!layers.length) return;
 
-    let ticking = false;
-    function updateParallax() {
+    const states = Array.prototype.map.call(layers, function (el) {
+      return {
+        el: el,
+        box: el.parentElement || el.closest('section') || el,
+        strength: parseFloat(el.getAttribute('data-dv-parallax')) || 16,
+        current: 0,
+        target: 0
+      };
+    });
+
+    let rafId = 0;
+
+    function measure() {
       const vh = window.innerHeight || 900;
-      layers.forEach(function (el) {
-        const strength = parseFloat(el.getAttribute('data-dv-parallax')) || 16;
-        const rect = el.getBoundingClientRect();
+      states.forEach(function (st) {
+        const rect = st.box.getBoundingClientRect();
+        if (rect.bottom < -vh * 0.4 || rect.top > vh * 1.4) return;
         const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
-        const shiftY = Math.max(Math.min(centerOffset * strength, strength), -strength);
-        el.style.transform = 'translate3d(0, ' + shiftY.toFixed(1) + 'px, 0)';
+        st.target = Math.max(Math.min(centerOffset * st.strength, st.strength), -st.strength);
       });
-      ticking = false;
     }
 
-    window.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(updateParallax);
-        ticking = true;
+    function tick() {
+      rafId = 0;
+      let moving = false;
+      states.forEach(function (st) {
+        const diff = st.target - st.current;
+        if (Math.abs(diff) > 0.05) {
+          st.current += diff * 0.16;
+          moving = true;
+        } else {
+          st.current = st.target;
+        }
+        st.el.style.transform = 'translate3d(0, ' + st.current.toFixed(1) + 'px, 0)';
+      });
+      if (moving) {
+        rafId = window.requestAnimationFrame(tick);
       }
-    }, { passive: true });
+    }
 
-    updateParallax();
+    function onScroll() {
+      measure();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    measure();
+    states.forEach(function (st) {
+      st.current = st.target;
+      st.el.style.transform = 'translate3d(0, ' + st.current.toFixed(1) + 'px, 0)';
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
   }
 
   /* ---------------------------------------------------------------------

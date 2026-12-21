@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog &amp; Insights — DigitalVerto | Digital Marketing, SEO, AI &amp; Branding</title>
+  <meta name="description"
+    content="Explore DigitalVerto Insights — perspectives, strategies, and editorial articles on digital marketing, branding, technology, AI, SEO, and business growth." />
+
+  <link rel="icon" href="../assets/images/digital-verto-logo.webp" type="image/webp" />
+  <link rel="preload" as="image" href="images/blog-featured-muvera.webp" />
+
+  <!-- Google Fonts: Montserrat (400–900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & DigitalVerto Brand Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "dv-iris": "#00b1af",
+              "dv-aqua": "#3de0dd",
+              "dv-aubergine": "#231f20",
+              "dv-canvas": "#f7f9f9",
+              "dv-muted": "#777777",
+              "dv-border": "#e9eeee",
+              "dv-white": "#ffffff"
+            },
+            fontFamily: {
+              sans: ["Montserrat", "sans-serif"]
+            }
+          }
+        }
+      };
+    }
+    document.documentElement.classList.add("dv-blog-js-ready");
+  </script>
+
+  <!-- Shared & Blog External Stylesheets (External CSS Only) -->
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="m-0 min-h-screen flex flex-col bg-dv-white text-dv-aubergine font-sans antialiased overflow-x-clip">
+  <!-- Top Reading / Scroll Progress Hairline -->
+  <div class="dv-blog-scroll-progress" id="dvBlogScrollProgress" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       SECTION 01: NAVIGATION HEADER (EXACT SITE NAVBAR)
+       ========================================================================= -->
+  <header class="dv-navbar-root" id="dvNavbarRoot">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dv-navbar-bar" aria-label="Primary Navigation">
+
+      <!-- Left Cluster: Brand Logo -->
+      <div class="dv-navbar-left">
+        <a href="../index.html" class="dv-navbar-logo-link" aria-label="DigitalVerto Home">
+          <span class="dv-navbar-logo-frame">
+            <img id="dvNavbarLogoImg" class="dv-navbar-logo-img" src="../assets/images/digital-verto-logo.webp"
+              alt="DigitalVerto Logo" width="1080" height="1080" draggable="false" />
+          </span>
+        </a>
+      </div>
+
+      <!-- Right Cluster: Expanding Phone Pill + Animated MENU Pill + CRM Login Button -->
+      <div class="dv-navbar-right">
+
+        <!-- Get in Touch / Let's Talk Button -->
+        <a href="../contact.html" class="dv-navbar-phone-btn" aria-label="Get in touch" title="Get in touch">
+          <span class="dv-navbar-phone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </span>
+          <span class="dv-navbar-phone-label">Get in touch</span>
+        </a>
+
+        <!-- Animated Hamburger MENU Pill Button -->
+        <button type="button" id="dvNavbarToggle" class="dv-navbar-menu-btn" aria-expanded="false"
+          aria-controls="dvNavbarDrawer" aria-label="Open navigation menu">
+          <span class="dv-navbar-hamburger" aria-hidden="true">
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+            <span class="dv-navbar-hamburger-line"></span>
+          </span>
+          <span class="dv-navbar-menu-label">MENU</span>
+        </button>
+
+        <!-- CRM Login Button -->
+        <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" title="CRM Login">
+          <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>CRM Login</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Right-Anchored Slide-Over Navigation Overlay -->
+    <div class="dv-navbar-overlay" id="dvNavbarOverlay" role="dialog" aria-modal="true"
+      aria-labelledby="dvNavbarOverlayTitle" aria-hidden="true">
+      <div class="dv-navbar-backdrop" id="dvNavbarBackdrop" aria-hidden="true"></div>
+
+      <aside class="dv-navbar-drawer" id="dvNavbarDrawer">
+        <div>
+          <!-- Overlay Header -->
+          <div class="dv-navbar-drawer-header">
+            <a href="../index.html" class="dv-navbar-logo-link" data-dv-close-on-click="true"
+              aria-label="DigitalVerto Home">
+              <span class="dv-navbar-logo-frame">
+                <img id="dvNavbarDrawerLogoImg" class="dv-navbar-logo-img"
+                  src="../assets/images/digital-verto-logo.webp" alt="DigitalVerto Logo" width="1080" height="1080"
+                  draggable="false" />
+              </span>
+            </a>
+
+            <button type="button" id="dvNavbarClose" class="dv-navbar-close-btn" aria-label="Close navigation menu">
+              <span class="dv-navbar-hamburger" aria-hidden="true">
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+                <span class="dv-navbar-hamburger-line"></span>
+              </span>
+              <span>CLOSE</span>
+            </button>
+          </div>
+
+          <!-- Overlay Main Body -->
+          <div class="dv-navbar-drawer-body">
+            <nav aria-label="Main Menu">
+              <h2 id="dvNavbarOverlayTitle" class="dv-navbar-sr-only">Main Navigation</h2>
+              <ul class="dv-navbar-nav-list">
+                <li class="dv-navbar-nav-item">
+                  <a href="../index.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Home</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="../about.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Company</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="../work.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Work</a>
+                </li>
+                <li class="dv-navbar-nav-item dv-navbar-has-dropdown" id="dvNavbarServicesItem">
+                  <div class="dv-navbar-nav-row">
+                    <a href="../services.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Services</a>
+                    <button type="button" id="dvNavbarServicesToggle" class="dv-navbar-dropdown-toggle"
+                      aria-expanded="false" aria-controls="dvNavbarServicesMenu" aria-label="Toggle Services dropdown">
+                      <svg class="dv-navbar-dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="dv-navbar-submenu-wrap" id="dvNavbarServicesMenu" aria-hidden="true">
+                    <div class="dv-navbar-submenu-inner">
+                      <ul class="dv-navbar-submenu-list" aria-label="DigitalVerto Services">
+                        <li><a href="../services.html#service-01" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Branding &amp; Design</a></li>
+                        <li><a href="../services.html#service-02" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Web &amp; App Development</a></li>
+                        <li><a href="../services.html#service-03" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Search Engine Optimisation (SEO)</a></li>
+                        <li><a href="../services.html#service-04" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">PPC Services</a></li>
+                        <li><a href="../services.html#service-05" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Social Media</a></li>
+                        <li><a href="../services.html#service-06" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">PR &amp; Influencer Marketing</a></li>
+                        <li><a href="../services.html#service-07" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Content Marketing</a></li>
+                        <li><a href="../services.html#service-08" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Event Marketing</a></li>
+                        <li><a href="../services.html#service-09" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Digital Marketing For Politicians</a></li>
+                        <li><a href="../services.html#service-10" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">WhatsApp Marketing</a></li>
+                        <li><a href="../services.html#service-11" class="dv-navbar-submenu-link"
+                            data-dv-sub-link="true">Video Production</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="../training.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Training</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="index.html" class="dv-navbar-nav-link is-active" aria-current="page"
+                    data-dv-nav-link="true">Blog</a>
+                </li>
+                <li class="dv-navbar-nav-item">
+                  <a href="../contact.html" class="dv-navbar-nav-link" data-dv-nav-link="true">Contact</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Secondary Column -->
+            <div class="dv-navbar-drawer-aside">
+              <div class="dv-navbar-drawer-crm">
+                <a href="#" class="dv-navbar-crm-btn" data-dv-placeholder="crm-url" data-dv-close-on-click="true"
+                  title="CRM Login">
+                  <svg class="dv-navbar-crm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>CRM Login</span>
+                </a>
+              </div>
+
+              <ul class="dv-navbar-drawer-social" aria-label="DigitalVerto Social Media">
+                <li><a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">Instagram</a></li>
+                <li><a href="#" class="dv-navbar-drawer-social-link" data-dv-placeholder="youtube-url"
+                    data-dv-close-on-click="true">YouTube</a></li>
+                <li><a href="https://x.com/digitalverto" target="_blank" rel="noopener noreferrer"
+                    class="dv-navbar-drawer-social-link" data-dv-close-on-click="true">X</a></li>
+              </ul>
+
+              <div class="dv-navbar-drawer-contact">
+                <a href="tel:+918644864473" class="dv-navbar-drawer-phone"
+                  aria-label="Call DigitalVerto at +91 8644-8644-73">
+                  +91 8644-8644-73
+                </a>
+                <a href="mailto:info@digitalverto.com" class="dv-navbar-drawer-email" title="Email DigitalVerto">
+                  info@digitalverto.com
+                </a>
+                <address class="dv-navbar-drawer-address">
+                  57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                  Andhra Pradesh 520010
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Bottom Utility Links -->
+        <div class="dv-navbar-drawer-footer" aria-label="Utility Links">
+          <a href="../privacy.html" class="dv-navbar-footer-link" data-dv-close-on-click="true">Privacy Policy</a>
+          <a href="../terms.html" class="dv-navbar-footer-link" data-dv-close-on-click="true">Terms and Conditions</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="support-url"
+            data-dv-close-on-click="true">Support</a>
+          <a href="#" class="dv-navbar-footer-link" data-dv-placeholder="careers-url"
+            data-dv-close-on-click="true">Careers</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="dvBlogMain">
+
+    <!-- =====================================================================
+         SECTION 02 & 03 COMBINED EDITORIAL STAGE:
+         LUMINOUS AQUA HERO + FROSTED SPLIT FEATURED ARTICLE
+         (Styled after the uploaded editorial reference + DigitalVerto tokens)
+         ===================================================================== -->
+    <div class="dv-blog-editorial-stage relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+      <!-- Subtle Architectural Vertical Columns & Floating Shapes -->
+      <div class="dv-blog-vertical-columns pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="dv-blog-float-slow pointer-events-none absolute -top-24 right-8 w-80 h-80 rounded-full bg-dv-aqua/25 blur-3xl"
+        aria-hidden="true"></div>
+      <div
+        class="dv-blog-float-reverse pointer-events-none absolute bottom-10 -left-24 w-96 h-96 rounded-full bg-dv-iris/15 blur-3xl"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <!-- ===============================================================
+             SECTION 02: BLOG HERO
+             =============================================================== -->
+        <section id="blog-hero" aria-labelledby="blog-hero-heading">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+
+            <!-- Left Column: Eyebrow, Staggered Heading, Description & CTA -->
+            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+              <div class="inline-flex items-center gap-3">
+                <span class="dv-blog-pulse-dot w-2.5 h-2.5 rounded-full bg-dv-iris shrink-0" aria-hidden="true"></span>
+                <span class="text-base sm:text-lg font-black tracking-tight leading-normal">
+                  <span class="text-dv-aubergine">Digital</span> <span class="dv-blog-verto-gradient">Verto</span>
+                </span>
+                <span class="dv-blog-innovation-line hidden sm:block w-16 h-[2px] bg-dv-iris/25 rounded-full"
+                  aria-hidden="true"></span>
+              </div>
+
+              <h1 id="blog-hero-heading"
+                class="m-0 text-[clamp(2.45rem,5.8vw,4.75rem)] font-black tracking-tight leading-[1.03] text-dv-aubergine">
+                <span class="dv-blog-hero-word dv-blog-hero-word-1">INSIGHTS</span>
+                <span class="dv-blog-hero-word dv-blog-hero-word-2">THAT</span>
+                <br class="hidden sm:block" />
+                <span class="dv-blog-hero-word dv-blog-hero-word-3 text-dv-iris">MOVE</span>
+                <span class="dv-blog-hero-word dv-blog-hero-word-4 dv-blog-editorial-italic text-dv-iris">IDEAS</span>
+                <span class="dv-blog-hero-word dv-blog-hero-word-5">FORWARD</span>
+              </h1>
+
+              <p
+                class="dv-blog-hero-fade m-0 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-dv-aubergine/80">
+                Explore the latest insights, strategies and perspectives on digital marketing, branding, technology,
+                AI, SEO and business growth.
+              </p>
+
+              <div class="dv-blog-hero-cta-reveal pt-1 flex flex-wrap items-center gap-4">
+                <a href="#explore-categories"
+                  class="dv-blog-btn-aubergine dv-blog-arrow-trigger inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dv-iris">
+                  <span>EXPLORE ARTICLES</span>
+                  <svg class="dv-blog-arrow-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href="#explore-all-articles"
+                  class="inline-flex items-center gap-2 rounded-full border border-dv-aubergine/15 bg-white/75 backdrop-blur-sm px-6 py-3.5 text-xs sm:text-sm font-bold text-dv-aubergine no-underline transition-colors hover:border-dv-iris hover:text-dv-iris">
+                  <span>Browse Full Archive</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Balanced Floating Editorial Stage -->
+            <div class="dv-blog-hero-fade lg:col-span-5 relative flex flex-col items-center justify-center">
+              <div class="relative w-full max-w-[460px] py-4 sm:py-6 flex flex-col items-center">
+
+                <!-- Subtle Rotating Geometric Halo -->
+                <div
+                  class="dv-blog-hero-orbit pointer-events-none absolute inset-4 sm:inset-2 rounded-full border border-dashed border-dv-iris/25"
+                  aria-hidden="true"></div>
+                <div
+                  class="pointer-events-none absolute inset-10 rounded-full bg-white/35 blur-2xl"
+                  aria-hidden="true"></div>
+
+                <!-- Top Floating Editorial Metric Pill -->
+                <div class="relative z-20 self-start sm:ml-2 mb-4">
+                  <div
+                    class="dv-blog-floating-badge-delayed inline-flex items-center gap-2.5 rounded-full bg-white/90 backdrop-blur-md border border-white px-4 py-2">
+                    <span class="dv-blog-pulse-dot w-2 h-2 rounded-full bg-dv-iris shrink-0" aria-hidden="true"></span>
+                    <span class="text-xs font-extrabold text-dv-aubergine">
+                      <span id="dvHeroArticleCount" class="text-dv-iris">73</span> Articles
+                    </span>
+                    <span class="text-dv-aubergine/30" aria-hidden="true">&bull;</span>
+                    <span class="text-xs font-bold text-dv-aubergine/75">8 Core Topics</span>
+                  </div>
+                </div>
+
+                <!-- Layered 3-Card Floating Collage -->
+                <div class="dv-blog-collage-group relative z-10 w-full flex items-center justify-center py-2"
+                  aria-hidden="true">
+                  <div class="relative flex items-center justify-center">
+                    <div
+                      class="dv-blog-collage-card-left w-40 h-32 sm:w-48 sm:h-36 rounded-2xl overflow-hidden border-[4px] border-white shadow-2xl bg-dv-aubergine -mr-6 z-10">
+                      <img src="images/blog-hero-collage-01.webp" alt=""
+                        class="w-full h-full object-cover object-center" />
+                    </div>
+                    <div
+                      class="dv-blog-collage-card-right w-40 h-32 sm:w-48 sm:h-36 rounded-2xl overflow-hidden border-[4px] border-white shadow-2xl bg-dv-aubergine -mt-8 z-20">
+                      <img src="images/blog-hero-collage-02.webp" alt=""
+                        class="w-full h-full object-cover object-center" />
+                    </div>
+                    <div
+                      class="dv-blog-collage-card-accent hidden sm:block absolute -bottom-7 right-6 w-36 h-24 rounded-2xl overflow-hidden border-[3px] border-white shadow-xl bg-dv-aubergine z-30">
+                      <img src="images/blog-ai-assistants.webp" alt=""
+                        class="w-full h-full object-cover object-center" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Floating Topic Pill -->
+                <div class="relative z-30 self-center sm:self-end sm:mr-2 mt-6 sm:mt-10">
+                  <div
+                    class="dv-blog-floating-badge inline-flex items-center gap-2.5 rounded-full bg-white/90 backdrop-blur-md border border-white px-5 py-2.5">
+                    <svg class="w-4 h-4 text-dv-iris shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                      </polygon>
+                    </svg>
+                    <span class="text-xs font-bold text-dv-aubergine">Marketing • AI • SEO • Brand</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 03: FEATURED ARTICLE (SPLIT EDITORIAL CARD IN FROSTED FRAME)
+             =============================================================== -->
+        <section id="featured-article" aria-labelledby="featured-article-heading" class="mt-12 sm:mt-14 lg:mt-16">
+          <div id="dvFeaturedArticleMount" data-dv-reveal="scale"
+            class="dv-blog-featured-shell rounded-[28px] p-3 sm:p-4 lg:p-5">
+            <!-- Populated cleanly from DV_BLOG_ARTICLES (featured: true) -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 04: EXPLORE BLOG CATEGORIES
+         ===================================================================== -->
+    <section id="explore-categories" aria-labelledby="categories-heading"
+      class="bg-dv-white border-y border-dv-border py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div data-dv-reveal="left" class="space-y-2">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-dv-iris">Curated Topics</span>
+            </div>
+            <h2 id="categories-heading"
+              class="m-0 text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-dv-aubergine">
+              EXPLORE BY <span class="text-dv-iris">CATEGORY</span>
+            </h2>
+            <p class="m-0 text-sm sm:text-base text-dv-muted max-w-2xl">
+              Find insights and ideas across the topics shaping the digital world.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="dvCategoryVisibleCount"
+              class="inline-flex items-center rounded-full bg-dv-canvas border border-dv-border px-4 py-2 text-xs font-bold text-dv-aubergine"
+              aria-live="polite">
+              Showing all articles
+            </span>
+            <button type="button" id="dvCategoryResetBtn"
+              class="hidden rounded-full border border-dv-iris/40 bg-dv-iris/10 px-4 py-2 text-xs font-bold text-dv-iris cursor-pointer transition-colors hover:bg-dv-iris hover:text-white">
+              All Articles
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scrollable / Responsive Category Filter Pills -->
+        <div id="dvCategoryBar" class="dv-blog-cat-strip flex items-center gap-2.5 overflow-x-auto pb-2 lg:flex-wrap"
+          role="group" aria-label="Filter articles by category">
+          <!-- Buttons injected by JS from DV_BLOG_CATEGORIES -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 05: LATEST ARTICLES (3-COL DESKTOP / 2-COL TABLET / 1-COL MOBILE)
+         ===================================================================== -->
+    <section id="latest-insights" aria-labelledby="latest-insights-heading" class="bg-dv-white py-16 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-dv-border">
+          <div data-dv-reveal="left" class="space-y-2">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-dv-iris">Editorial Feed</span>
+            </div>
+            <h2 id="latest-insights-heading"
+              class="m-0 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-dv-aubergine">
+              LATEST <span class="text-dv-iris">INSIGHTS</span>
+            </h2>
+            <p class="m-0 text-sm sm:text-base text-dv-muted max-w-2xl">
+              Fresh perspectives, practical strategies and ideas to help businesses grow.
+            </p>
+          </div>
+
+          <a href="#explore-all-articles"
+            class="dv-blog-arrow-trigger inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] text-dv-iris no-underline shrink-0">
+            <span>View All Articles</span>
+            <svg class="dv-blog-arrow-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Article Card Grid -->
+        <div id="dvLatestArticlesGrid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
+          aria-live="polite">
+          <!-- Cards populated dynamically from DV_BLOG_ARTICLES -->
+        </div>
+
+        <!-- Progressive Load More Controls for Latest Insights -->
+        <div id="dvLatestLoadMoreWrap" class="hidden mt-10 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" id="dvLatestLoadMoreBtn"
+            class="dv-blog-btn-aubergine rounded-full px-7 py-3 text-xs font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+            Load More Insights
+          </button>
+          <a href="#explore-all-articles"
+            class="rounded-full border border-dv-border bg-dv-canvas px-6 py-3 text-xs font-bold text-dv-aubergine no-underline transition-colors hover:border-dv-iris hover:text-dv-iris">
+            Jump to Searchable Archive &darr;
+          </a>
+        </div>
+
+        <!-- Empty State for Category Filter with No Matches Yet -->
+        <div id="dvLatestEmptyState"
+          class="hidden mt-10 rounded-3xl border border-dv-border bg-dv-canvas p-10 text-center space-y-4">
+          <p class="m-0 text-lg font-extrabold text-dv-aubergine">
+            No articles are assigned to this category yet.
+          </p>
+          <p class="m-0 text-sm text-dv-muted max-w-lg mx-auto">
+            Add articles with this category inside the <code class="font-semibold text-dv-iris">DV_BLOG_ARTICLES</code>
+            array, or reset the filter to view all available insights.
+          </p>
+          <button type="button" id="dvLatestEmptyResetBtn"
+            class="dv-blog-btn-iris rounded-full px-6 py-3 text-xs font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+            Show All Articles
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 06: EDITORIAL BENTO FEATURE (IDEAS WORTH EXPLORING)
+         ===================================================================== -->
+    <section id="editorial-bento" aria-labelledby="bento-heading"
+      class="dv-blog-bento-section relative text-white border-y border-white/10 py-16 sm:py-20 lg:py-24 overflow-hidden">
+      <div class="dv-blog-float-slow pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-dv-iris/15 blur-3xl"
+        aria-hidden="true"></div>
+      <div class="dv-blog-float-reverse pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-dv-aqua/10 blur-3xl"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div data-dv-reveal="left" class="space-y-2 mb-10">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-dv-aqua">Editor’s Pick</span>
+          </div>
+          <h2 id="bento-heading"
+            class="m-0 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white">
+            IDEAS WORTH <span class="text-dv-aqua">EXPLORING</span>
+          </h2>
+        </div>
+
+        <!-- Asymmetric Bento Grid:
+             Row 1-2 Left (7 cols): Large featured card
+             Row 1-2 Right (5 cols): Two stacked cards
+             Row 3 Full (12 cols): Wide horizontal card -->
+        <div id="dvBentoGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+          <!-- Populated cleanly from DV_BLOG_ARTICLES (bentoSlot 1..4) -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 07: POPULAR ARTICLES (MOST READ. MOST VALUABLE.)
+         ===================================================================== -->
+    <section id="popular-articles" aria-labelledby="popular-heading"
+      class="bg-dv-white py-16 sm:py-20 lg:py-24 border-b border-dv-border">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+          <!-- Left Column: Editorial Heading & Context -->
+          <div data-dv-reveal="left" class="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-dv-iris">Editorial Highlights</span>
+            </div>
+            <h2 id="popular-heading"
+              class="m-0 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.03] text-dv-aubergine">
+              MOST READ. <span class="text-dv-iris block sm:inline">MOST VALUABLE.</span>
+            </h2>
+            <p class="m-0 text-sm sm:text-base leading-relaxed text-dv-muted">
+              A manually curated selection of essential guides covering search algorithms, brand identity, video
+              strategy, and AI workflows.
+            </p>
+          </div>
+
+          <!-- Right Column: Numbered Editorial List -->
+          <div data-dv-reveal="right" class="lg:col-span-7 border-t border-dv-border">
+            <ol id="dvPopularArticlesList" class="m-0 p-0 list-none">
+              <!-- Populated from DV_BLOG_ARTICLES (popularOrder) -->
+            </ol>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 08: ALL ARTICLES / ARCHIVE (SEARCH + CATEGORY + SORT + PAGINATION)
+         ===================================================================== -->
+    <section id="explore-all-articles" aria-labelledby="archive-heading" class="bg-dv-canvas py-16 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+
+        <div data-dv-reveal="left" class="space-y-2 mb-8">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-dv-iris">Complete Collection</span>
+          </div>
+          <h2 id="archive-heading"
+            class="m-0 text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-dv-aubergine">
+            EXPLORE ALL <span class="text-dv-iris">ARTICLES</span>
+          </h2>
+        </div>
+
+        <!-- Search, Category & Sort Toolbar -->
+        <div
+          class="rounded-2xl bg-dv-white border border-dv-border p-4 sm:p-5 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <label for="dvArchiveSearchInput" class="sr-only">Search articles by title</label>
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dv-muted"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="dvArchiveSearchInput" placeholder="Search article titles..."
+              class="w-full rounded-xl border border-dv-border bg-dv-canvas pl-10 pr-20 py-2.5 text-sm font-medium text-dv-aubergine placeholder-dv-muted focus:outline-none focus:border-dv-iris focus:bg-white transition-colors" />
+            <button type="button" id="dvArchiveClearSearch"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg bg-dv-aubergine/10 px-2.5 py-1 text-[11px] font-bold text-dv-aubergine cursor-pointer hover:bg-dv-iris hover:text-white transition-colors">
+              Clear
+            </button>
+          </div>
+
+          <!-- Category Select -->
+          <div class="md:col-span-4">
+            <label for="dvArchiveCategorySelect" class="sr-only">Filter archive by category</label>
+            <select id="dvArchiveCategorySelect"
+              class="w-full rounded-xl border border-dv-border bg-dv-canvas px-3.5 py-2.5 text-sm font-semibold text-dv-aubergine focus:outline-none focus:border-dv-iris focus:bg-white transition-colors">
+              <!-- Options populated from DV_BLOG_CATEGORIES -->
+            </select>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="md:col-span-3">
+            <label for="dvArchiveSortSelect" class="sr-only">Sort articles</label>
+            <select id="dvArchiveSortSelect"
+              class="w-full rounded-xl border border-dv-border bg-dv-canvas px-3.5 py-2.5 text-sm font-semibold text-dv-aubergine focus:outline-none focus:border-dv-iris focus:bg-white transition-colors">
+              <option value="default">Sort: Editorial Order</option>
+              <option value="newest">Sort: Newest First (by date)</option>
+              <option value="oldest">Sort: Oldest First (by date)</option>
+              <option value="az">Sort: Title (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Archive Status Bar -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-dv-muted">
+          <span id="dvArchiveStatusText" aria-live="polite">Loading articles...</span>
+          <button type="button" id="dvArchiveResetAllBtn"
+            class="hidden text-dv-iris font-bold underline underline-offset-4 cursor-pointer bg-transparent border-0 p-0">
+            Reset Search &amp; Filters
+          </button>
+        </div>
+
+        <!-- Archive Grid -->
+        <div id="dvArchiveGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+          <!-- Paginated archive cards -->
+        </div>
+
+        <!-- Archive No-Results Empty State -->
+        <div id="dvArchiveEmptyState"
+          class="hidden mt-8 rounded-3xl border border-dv-border bg-dv-white p-10 text-center space-y-4">
+          <p class="m-0 text-lg font-extrabold text-dv-aubergine">No matching articles found</p>
+          <p class="m-0 text-sm text-dv-muted max-w-md mx-auto">
+            Try clearing your search term or switching back to All Articles to browse the full DigitalVerto collection.
+          </p>
+          <button type="button" id="dvArchiveEmptyResetBtn"
+            class="dv-blog-btn-iris rounded-full px-6 py-3 text-xs font-extrabold uppercase tracking-[0.12em] cursor-pointer">
+            Clear Search &amp; Filters
+          </button>
+        </div>
+
+        <!-- Pagination Controls -->
+        <nav id="dvArchivePagination" class="mt-10 flex flex-wrap items-center justify-center gap-2"
+          aria-label="Archive Pagination">
+          <!-- Prev / Page Numbers / Next injected by JS -->
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 09: NEWSLETTER / SUBSCRIPTION CTA
+         ===================================================================== -->
+    <section id="blog-newsletter" aria-labelledby="newsletter-heading"
+      class="dv-blog-newsletter-section relative text-white py-20 sm:py-24 lg:py-28 overflow-hidden">
+      <!-- Animated Geometric Lines & Abstract Iris Lighting -->
+      <div class="dv-blog-newsletter-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden="true"></div>
+      <div
+        class="dv-blog-float-slow pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full border border-dv-aqua/20"
+        aria-hidden="true"></div>
+      <div
+        class="dv-blog-float-reverse pointer-events-none absolute -left-20 -bottom-20 w-72 h-72 rounded-full border border-dv-iris/25"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <div data-dv-reveal class="space-y-4">
+          <div class="inline-flex items-center justify-center gap-3">
+            <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-dv-aqua">DigitalVerto Dispatch</span>
+            <span class="w-8 h-0.5 bg-dv-iris" aria-hidden="true"></span>
+          </div>
+
+          <h2 id="newsletter-heading"
+            class="m-0 text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.04] text-white">
+            STAY AHEAD OF <span class="text-dv-aqua">WHAT'S NEXT.</span>
+          </h2>
+
+          <p class="m-0 mx-auto max-w-2xl text-sm sm:text-base lg:text-lg font-medium leading-relaxed text-white/80">
+            Get fresh insights, digital trends and practical marketing ideas delivered straight to your inbox.
+          </p>
+        </div>
+
+        <form id="dvBlogNewsletterForm" data-dv-reveal data-dv-delay="1" class="mt-8 mx-auto max-w-xl space-y-3"
+          novalidate>
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 rounded-2xl sm:rounded-full bg-white/10 backdrop-blur-md border border-white/15 p-2">
+            <label for="dvBlogNewsletterEmail" class="sr-only">Email address</label>
+            <input type="email" id="dvBlogNewsletterEmail" name="email" placeholder="Enter your email address"
+              autocomplete="email" required
+              class="w-full flex-1 bg-transparent px-4 py-3 text-sm font-medium text-white placeholder-white/55 focus:outline-none" />
+            <button type="submit" id="dvBlogNewsletterBtn"
+              class="dv-blog-btn-iris rounded-xl sm:rounded-full px-7 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] cursor-pointer shrink-0">
+              Subscribe
+            </button>
+          </div>
+          <p id="dvBlogNewsletterStatus" class="m-0 min-h-[1.25rem] text-xs font-semibold text-dv-aqua"
+            aria-live="polite"></p>
+          <p class="m-0 text-xs text-white/55">
+            No spam. Unsubscribe anytime. Only curated marketing, SEO, AI &amp; branding insights.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       SECTION 10: FOOTER (EXACT SITE FOOTER)
+       ========================================================================= -->
+  <footer class="dv-footer-root" id="dvFooterRoot">
+    <div class="dv-footer-spotlight-art" aria-hidden="true"></div>
+    <div class="dv-footer-spotlight-glow" aria-hidden="true"></div>
+
+    <div class="dv-footer-container">
+
+      <!-- Band 1: Four-Column Information Row -->
+      <div class="dv-footer-grid">
+
+        <!-- Column 1: Logo, Description & Contact Details -->
+        <div class="dv-footer-col dv-footer-col-brand" data-dv-reveal>
+          <a href="../index.html" class="dv-footer-logo-link" aria-label="DigitalVerto Home">
+            <span class="dv-footer-logo-frame">
+              <img id="dvFooterLogoImg" class="dv-footer-logo-img" src="../assets/images/digital-verto-logo.webp"
+                alt="DigitalVerto Logo" width="1080" height="1080" loading="lazy" draggable="false" />
+            </span>
+          </a>
+
+          <p class="dv-footer-description">
+            Digital Verto Consulting Private Limited is one of the Best Digital Marketing companies in Vijayawada. Our
+            digital marketing services involve the use of latest technology breakthrough design for your disruptive
+            digital transformation.
+          </p>
+
+          <ul class="dv-footer-contact-list" aria-label="DigitalVerto Contact Details">
+            <li>
+              <a href="mailto:info@digitalverto.com" class="dv-footer-contact-link">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>info@digitalverto.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918644864473" class="dv-footer-contact-link dv-footer-contact-phone"
+                aria-label="Call DigitalVerto at +91 8644-8644-73">
+                <svg class="dv-footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
+                </svg>
+                <span>+91 8644-8644-73</span>
+              </a>
+            </li>
+            <li class="dv-footer-address-item">
+              <svg class="dv-footer-contact-icon dv-footer-address-icon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <address class="dv-footer-address">
+                57-1-12/2, 2nd floor, RH Plaza, Karanam Gari St, Panta Kaluva Rd, Patamata, Benz Circle, Vijayawada,
+                Andhra Pradesh 520010
+              </address>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <nav class="dv-footer-col" aria-label="Footer Quick Links" data-dv-reveal>
+          <h2 class="dv-footer-heading">Quick Links</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="../index.html" class="dv-footer-link">Home</a></li>
+            <li><a href="../about.html" class="dv-footer-link">About Us</a></li>
+            <li><a href="../services.html" class="dv-footer-link">Services</a></li>
+            <li><a href="../training.html" class="dv-footer-link">Training</a></li>
+            <li><a href="../work.html" class="dv-footer-link">Our Work</a></li>
+            <li><a href="index.html" class="dv-footer-link is-active" aria-current="page">Blog</a></li>
+            <li><a href="../contact.html" class="dv-footer-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 3: Services -->
+        <nav class="dv-footer-col" aria-label="DigitalVerto Services" data-dv-reveal>
+          <h2 class="dv-footer-heading">Services</h2>
+          <ul class="dv-footer-link-list">
+            <li><a href="../services.html#service-01" class="dv-footer-link">Branding &amp; Design</a></li>
+            <li><a href="../services.html#service-02" class="dv-footer-link">Web &amp; App Development</a></li>
+            <li><a href="../services.html#service-03" class="dv-footer-link">Search Engine Optimisation (SEO)</a></li>
+            <li><a href="../services.html#service-04" class="dv-footer-link">PPC Services</a></li>
+            <li><a href="../services.html#service-05" class="dv-footer-link">Social Media</a></li>
+            <li><a href="../services.html#service-06" class="dv-footer-link">PR &amp; Influencer Marketing</a></li>
+            <li><a href="../services.html" class="dv-footer-link dv-footer-more-link"
+                aria-label="View more services">More <span class="dv-footer-more-arrow"
+                  aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 4: Newsletter -->
+        <div class="dv-footer-col dv-footer-col-newsletter" data-dv-reveal>
+          <h2 class="dv-footer-heading">Join our newsletter</h2>
+          <p class="dv-footer-newsletter-copy">
+            Receive digital insights, creative updates, and campaign strategies from DigitalVerto.
+          </p>
+          <form class="dv-footer-newsletter-form" id="dvFooterNewsletterForm" action="" method="post" novalidate>
+            <div class="dv-footer-input-wrap">
+              <label for="dvFooterNewsletterEmail" class="dv-footer-sr-only">Email address</label>
+              <input type="email" id="dvFooterNewsletterEmail" name="email" class="dv-footer-input"
+                placeholder="Email address" autocomplete="email" required />
+              <button type="submit" class="dv-footer-submit-btn" aria-label="Subscribe to DigitalVerto newsletter">
+                <svg class="dv-footer-submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+            </div>
+            <p class="dv-footer-newsletter-status" id="dvFooterNewsletterStatus" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Band 2: Oversized DIGITALVERTO Wordmark + Large GET IN TOUCH Pill Button -->
+      <div class="dv-footer-showcase">
+        <div class="dv-footer-wordmark-wrap" data-dv-reveal>
+          <span class="dv-footer-wordmark" aria-label="DIGITALVERTO">
+            <span class="dv-footer-sr-only">DIGITALVERTO</span>
+            <span class="dv-footer-wordmark-digital" aria-hidden="true">DIGITAL</span><span
+              class="dv-footer-wordmark-verto" aria-hidden="true">VERT<span class="dv-footer-wordmark-o"><svg
+                  viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 88.99 37.33 A 41 41 0 1 1 62.67 11.01" stroke="currentColor" stroke-width="11.5"
+                    stroke-linecap="round" />
+                  <circle cx="79" cy="21" r="6.2" fill="#ffffff" />
+                </svg></span></span>
+          </span>
+        </div>
+
+        <a href="../contact.html" class="dv-footer-contact-btn" aria-label="Get in touch with DigitalVerto"
+          data-dv-reveal>
+          <span>GET IN TOUCH</span>
+          <svg class="dv-footer-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Band 3: Bottom Divider, Copyright/Legal & Social Icons -->
+      <div class="dv-footer-bottom" data-dv-reveal>
+        <div class="dv-footer-legal">
+          <p class="dv-footer-copyright">&copy; <span id="dvFooterYear">2026</span> DigitalVerto. All rights reserved.
+          </p>
+          <div class="dv-footer-legal-links">
+            <a href="../privacy.html" class="dv-footer-legal-link">Privacy Policy</a>
+            <a href="../terms.html" class="dv-footer-legal-link">Terms and Conditions</a>
+            <a href="../refund.html" class="dv-footer-legal-link">Refund Policy</a>
+          </div>
+        </div>
+
+        <div class="dv-footer-social-wrap">
+          <span class="dv-footer-social-label">Follow us</span>
+          <ul class="dv-footer-social-list" aria-label="DigitalVerto Social Media">
+            <li>
+              <a href="https://www.facebook.com/DigitalVerto" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/company/digitalverto" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/digitalverto/" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="dv-footer-social-link" data-dv-placeholder="youtube-url"
+                aria-label="DigitalVerto YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/digitalverto" target="_blank" rel="noopener noreferrer"
+                class="dv-footer-social-link" aria-label="DigitalVerto X">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Shared Site Navigation & Footer Scripts -->
+  <script src="../js/navbar.js" defer></script>
+  <script src="../js/footer.js" defer></script>
+
+  <!-- =========================================================================
+       BLOG DATA STRUCTURE & INTERACTIVE ENGINE
+       - Edit DV_BLOG_ARTICLES below to add all supplied headings, excerpts,
+         dates, reading times, authors, images, and live article URLs.
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------------------------------------------------------------
+         1. CONFIGURABLE SETTINGS
+         --------------------------------------------------------------------- */
+      var NEWSLETTER_ENDPOINT = ""; // Set live endpoint URL when ready
+      var LATEST_INITIAL_COUNT = 9;
+      var ARCHIVE_PER_PAGE = 9;
+
+      /* ---------------------------------------------------------------------
+         2. EDITORIAL CATEGORIES (9 REQUIRED PILLS)
+         --------------------------------------------------------------------- */
+      var DV_BLOG_CATEGORIES = [
+        "All Articles",
+        "Digital Marketing",
+        "SEO & Search",
+        "Social Media Marketing",
+        "Branding & Design",
+        "Artificial Intelligence",
+        "Technology & Development",
+        "Business Growth",
+        "Industry Insights"
+      ];
+
+      /* ---------------------------------------------------------------------
+         3. REUSABLE ARTICLE DATA ARRAY
+            Fields per article:
+            - id              : unique slug/id
+            - title           : exact supplied article title (do not invent)
+            - primaryCategory : main category badge shown on cards
+            - categories      : array of matching category strings (supports multi-category)
+            - image           : image path relative to blog/index.html
+            - imageAlt        : descriptive alt text
+            - excerpt         : "" until real excerpt is added
+            - date            : "" (or "YYYY-MM-DD" when real publication date is added)
+            - readingTime     : "" until real reading time is added (e.g. "6 min read")
+            - author          : "" until real author name is added
+            - authorRole      : "" until real author role is added
+            - featured        : true for the Section 03 Featured Article
+            - bentoSlot       : 1..4 for Section 06 Editorial Bento Feature (null otherwise)
+            - popularOrder    : 1..N for Section 07 Popular Articles (null otherwise)
+            - url             : "" to open preview modal, or live article path (e.g. "muvera-algorithm.html")
+         --------------------------------------------------------------------- */
+      var DV_BLOG_ARTICLES = [
+        {
+          id: "google-muvera-algorithm",
+          title: "Google’s New MUVERA Algorithm: What It Means for the Future of Search and SEO",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Artificial Intelligence", "Technology & Development"],
+          image: "",
+          showcaseImage: "images/blog-featured-muvera.webp",
+          imageAlt: "Search analytics and SEO strategy visualization for Google MUVERA algorithm",
+          excerpt: "Search is shifting from isolated keywords to deeper multi-vector meaning. Explore how Google’s MUVERA retrieval architecture evaluates intent, entity authority, and content depth—and what SEO teams should prioritize next.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: true,
+          bentoSlot: null,
+          popularOrder: 1,
+          url: ""
+        },
+        {
+          id: "why-every-business-needs-video-marketing-2026",
+          title: "Why Every Business Needs Video Marketing in 2026",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Social Media Marketing", "Business Growth"],
+          image: "",
+          showcaseImage: "images/blog-video-marketing.webp",
+          imageAlt: "Commercial video production and digital video marketing setup",
+          excerpt: "Short-form reels, product walkthroughs, and founder stories are driving higher trust and stronger conversion rates across digital channels.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: 1,
+          popularOrder: 2,
+          url: ""
+        },
+        {
+          id: "chatgpt-vs-claude-vs-gemini-2026",
+          title: "ChatGPT vs Claude vs Gemini: Which AI Assistant Is Best in 2026?",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Technology & Development", "Digital Marketing"],
+          image: "",
+          showcaseImage: "images/blog-ai-assistants.webp",
+          imageAlt: "Modern AI workspace comparing ChatGPT, Claude, and Gemini workflows",
+          excerpt: "A practical comparison of reasoning quality, creative writing, coding speed, and research workflows across today’s leading AI models.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: 2,
+          popularOrder: 3,
+          url: ""
+        },
+        {
+          id: "importance-of-brand-identity-2025",
+          title: "The Importance of Brand Identity in 2025: Why It’s More Than Just Looks",
+          primaryCategory: "Branding & Design",
+          categories: ["Branding & Design", "Business Growth"],
+          image: "",
+          showcaseImage: "images/blog-brand-identity.webp",
+          imageAlt: "Brand identity guidelines, visual typography, and design craftsmanship",
+          excerpt: "Great branding goes beyond logos and palettes—it aligns positioning, voice, and customer experience to build lasting market preference.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: 3,
+          popularOrder: 4,
+          url: ""
+        },
+        {
+          id: "how-to-own-the-entire-serp",
+          title: "How to Own the Entire SERP: Regain Lost Visibility in Paid, Organic & Local SEO",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing", "Business Growth"],
+          image: "",
+          showcaseImage: "images/blog-serp-visibility.webp",
+          imageAlt: "Paid, organic, and local SERP visibility strategy dashboard",
+          excerpt: "Combine search ads, high-intent organic pages, and local map pack optimization to capture more real estate on every results page.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: 4,
+          popularOrder: 5,
+          url: ""
+        },
+        {
+          id: "whatsapp-ads-are-here-2025",
+          title: "WhatsApp Ads Are Here: What Marketers & Brands Need to Know in 2025",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "WhatsApp advertising and direct brand messaging campaign",
+          excerpt: "Learn how conversational ad placements inside WhatsApp open faster lead qualification and higher-intent customer journeys.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "geo-vs-seo-future-of-search-optimization",
+          title: "GEO vs SEO: The Future of Search Optimization",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Artificial Intelligence", "Digital Marketing"],
+          image: "",
+          imageAlt: "Generative Engine Optimization and Search Engine Optimization comparison",
+          excerpt: "Discover how Generative Engine Optimization complements traditional SEO so your brand earns citations in AI answers and search rankings.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "top-10-ai-marketing-tools-2026",
+          title: "Top 10 AI Marketing Tools Every Marketer Must Use in 2026",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Digital Marketing"],
+          image: "",
+          imageAlt: "AI marketing software tools and automation workflow",
+          excerpt: "From campaign research and creative testing to analytics automation, explore the AI stack helping lean marketing teams scale faster.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "what-drives-social-media-growth-2026",
+          title: "What Actually Drives Social Media Growth in 2026: Content or Design?",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Branding & Design", "Digital Marketing"],
+          image: "",
+          imageAlt: "Social media growth strategy combining content and visual design",
+          excerpt: "Design stops the scroll, while clear storytelling earns saves and shares—see how both work together for compounding reach.",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "user-generated-content-ugc-strategy",
+          title: "User-Generated Content (UGC): Strategy, Benefits & Marketing Impact",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing", "Branding & Design"],
+          image: "",
+          imageAlt: "User-generated content creators and social engagement impact",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ai-in-software-development",
+          title: "AI in Software Development: How Artificial Intelligence Is Changing Modern Programming",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Technology & Development"],
+          image: "",
+          imageAlt: "Artificial intelligence assisting software engineering and programming",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "branding-vs-marketing-real-difference",
+          title: "Branding vs Marketing – What’s the Real Difference?",
+          primaryCategory: "Branding & Design",
+          categories: ["Branding & Design", "Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Brand strategy compared with performance marketing execution",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "digital-marketing-automobile-industry",
+          title: "Digital Marketing as a Competitive Weapon in the Automobile Industry",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Automotive industry digital marketing campaigns and buyer journey",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ai-vs-human-creativity-campaigns",
+          title: "AI vs Human Creativity: When to Use Which in Campaigns",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Branding & Design", "Digital Marketing"],
+          image: "",
+          imageAlt: "Balancing AI tools with human creative direction in campaigns",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "keyword-stuffing-vs-keyword-optimization",
+          title: "Keyword Stuffing vs Keyword Optimization: A Modern SEO Guide",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing"],
+          image: "",
+          imageAlt: "Modern SEO keyword optimization best practices",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "reimagining-gemstone-investment-leprezone-canada",
+          title: "Reimagining the Future of Gemstone Investment: Insights from Leprezone-Canada",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Business Growth"],
+          image: "",
+          imageAlt: "Gemstone investment market insights from Leprezone-Canada",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "innovating-digital-slot-experiences",
+          title: "Innovating Digital Slot Experiences: The Evolution of Interactive Gameplay",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Technology & Development"],
+          image: "",
+          imageAlt: "Interactive digital gaming experience and UI innovation",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "digital-evolution-online-slot-games",
+          title: "The Digital Evolution of Online Slot Games: Industry Insights & Future Trends",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Technology & Development"],
+          image: "",
+          imageAlt: "Online gaming industry trends and interactive platform design",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "fishing-games-digital-age",
+          title: "Fishing Games in the Digital Age: From Traditional to Trendsetting Platforms",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Technology & Development"],
+          image: "",
+          imageAlt: "Modern digital gaming platforms and interactive entertainment",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "5-secrets-effective-marketing-strategies",
+          title: "5 Secrets of Effective Marketing Strategies To Grow your Business",
+          primaryCategory: "Business Growth",
+          categories: ["Business Growth", "Digital Marketing"],
+          image: "",
+          imageAlt: "Effective marketing strategies for business expansion",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ultimate-guide-tracking-seo-progress",
+          title: "The Ultimate Guide to Tracking Your SEO Progress and Performance",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing"],
+          image: "",
+          imageAlt: "SEO performance tracking dashboards and metrics",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "strategies-building-effective-digital-campaigns",
+          title: "Strategies for Building A Effective Digital Marketing Campaigns",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Digital marketing campaign planning and multi-channel execution",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "drive-traffic-to-website-10-strategies",
+          title: "Drive Traffic to Your Website with These 10 Proven Strategies",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "SEO & Search", "Business Growth"],
+          image: "",
+          imageAlt: "Website traffic growth strategies across organic and paid channels",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "elevate-small-business-vijayawada",
+          title: "Elevate Your Small Business with Effective Digital Marketing Strategies in Vijayawada",
+          primaryCategory: "Business Growth",
+          categories: ["Business Growth", "Digital Marketing", "Industry Insights"],
+          image: "",
+          imageAlt: "Small business digital marketing growth in Vijayawada",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "digital-marketing-day-2021-vijayawada",
+          title: "Digital Marketing Day 2021 – Vijayawada #DMDay2021",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Digital Marketing"],
+          image: "",
+          imageAlt: "Digital Marketing Day 2021 community event in Vijayawada",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "top-digital-marketing-trends-2021-post-covid",
+          title: "Top Digital Marketing Trends in 2021 Post COVID-19",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Industry Insights"],
+          image: "",
+          imageAlt: "Post-pandemic digital marketing trends and brand adaptation",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "7-most-common-seo-myths",
+          title: "7 Most Common SEO Myths You Need To Know About",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing"],
+          image: "",
+          imageAlt: "Debunking common search engine optimization myths",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "5-digital-marketing-mistakes",
+          title: "5 Digital Marketing Mistakes You Could Be Making Without Realizing",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Common digital marketing mistakes and campaign fixes",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "maximize-social-media-strategy-management",
+          title: "Maximize Your Social Media Strategy: The Benefits of Using Social Media Management",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Structured social media management and scheduling workflow",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "transforming-business-5-essential-elements",
+          title: "Transforming Your Business: 5 Essential Elements of Online Marketing",
+          primaryCategory: "Business Growth",
+          categories: ["Business Growth", "Digital Marketing"],
+          image: "",
+          imageAlt: "Essential pillars of digital transformation and online marketing",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "exploring-power-of-chatgpt-digital-marketing",
+          title: "Exploring the Power of Chat GPT for Digital Marketing: Harnessing the Benefits",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Digital Marketing"],
+          image: "",
+          imageAlt: "Using ChatGPT workflows for digital marketing teams",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "why-inbound-marketing-essential",
+          title: "Why Inbound Marketing is Essential for Modern Businesses ?",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Inbound marketing funnel attracting high-intent customers",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "power-of-content-marketing-next-level",
+          title: "The Power of Content Marketing: How it Can Take Your Business to the Next Level",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Strategic content marketing driving organic business growth",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "unleashing-power-google-analytics-6-features",
+          title: "Unleashing the Power of Google Analytics: 6 Cool Features You Need to Know",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing", "Technology & Development"],
+          image: "",
+          imageAlt: "Google Analytics reporting and audience insights",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "digital-marketing-trends-dominate-2023",
+          title: "The Digital Marketing Trends That Will Dominate In 2023",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Industry Insights"],
+          image: "",
+          imageAlt: "Digital marketing trends shaping campaigns in 2023",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "unlocking-potential-of-ppc-paid-search",
+          title: "Unlocking the Potential of PPC: How You Can Leverage Paid Search to Drive Sales",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "SEO & Search", "Business Growth"],
+          image: "",
+          imageAlt: "Pay-per-click paid search advertising driving conversions",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "small-business-growth-hacks-5-tactics",
+          title: "Small Business Growth Hacks: 5 Secret Tactics You Need to Try Today",
+          primaryCategory: "Business Growth",
+          categories: ["Business Growth", "Digital Marketing"],
+          image: "",
+          imageAlt: "Practical growth tactics for small businesses",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "social-media-optimization-10-reasons",
+          title: "How Social Media Optimization Can Help You Stand Out: 10 Key Reasons",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Social media optimization for brand reach and visibility",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "maximizing-online-visibility-seo-vs-sem",
+          title: "Maximizing Online Visibility – The Difference Between SEO and SEM",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing"],
+          image: "",
+          imageAlt: "Comparing Search Engine Optimization and Search Engine Marketing",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "how-to-design-and-build-your-own-website",
+          title: "How To Design And Build Your Own WebSite",
+          primaryCategory: "Technology & Development",
+          categories: ["Technology & Development", "Branding & Design"],
+          image: "",
+          imageAlt: "Designing and building a modern responsive website",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "why-brand-guidelines-key-to-brand-identity",
+          title: "Why Brand Guidelines are Key to Building a Strong Brand Identity ?",
+          primaryCategory: "Branding & Design",
+          categories: ["Branding & Design", "Business Growth"],
+          image: "",
+          imageAlt: "Brand guidelines system for consistent visual identity",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ultimate-website-traffic-guide",
+          title: "The Ultimate Website Traffic Guide: A blog about Website traffic and How to get it ?",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Comprehensive guide to growing sustainable website traffic",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "5-instagram-growth-strategies-2023",
+          title: "5 Instagram Growth Strategies to Build Your Audience in 2023",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Instagram audience growth and content strategy",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "organic-link-building-10-techniques",
+          title: "Organic Link Building: 10 Effective Techniques for Improving SEO",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing"],
+          image: "",
+          imageAlt: "Organic backlink building and domain authority SEO techniques",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "unconventional-ways-build-business-without-advertising",
+          title: "Unconventional Ways to Build a Successful Business Without Advertising",
+          primaryCategory: "Business Growth",
+          categories: ["Business Growth", "Digital Marketing"],
+          image: "",
+          imageAlt: "Organic business growth strategies without paid ads",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "measuring-success-high-roi-content-marketing",
+          title: "Measuring Success: The Metrics You Need for a High-ROI Content Marketing Plan",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Content marketing ROI metrics and performance analysis",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "5-ways-online-marketing-campaign-successful-2023",
+          title: "5 Ways to Make Your Online Marketing Campaign Successful in 2023",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Steps for running a high-converting online marketing campaign",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "boost-your-brand-content-marketing-2023",
+          title: "Boost Your Brand: Top Content Marketing Strategies for Increased Awareness in 2023",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Branding & Design"],
+          image: "",
+          imageAlt: "Content marketing strategies to grow brand awareness",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "top-google-search-console-features",
+          title: "Top Google Search Console Features You Should Know About",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Technology & Development"],
+          image: "",
+          imageAlt: "Google Search Console indexing and search performance tools",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "importance-of-brand-management-business-success",
+          title: "The Importance of Brand Management for Business Success",
+          primaryCategory: "Branding & Design",
+          categories: ["Branding & Design", "Business Growth"],
+          image: "",
+          imageAlt: "Brand management discipline supporting long-term business equity",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "content-marketing-trends-2023",
+          title: "Content Marketing Trends 2023: The Top Ten You Should Know",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Industry Insights"],
+          image: "",
+          imageAlt: "Key content marketing trends and audience formats",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "driving-online-growth-vijayawada",
+          title: "Driving Online Growth: Expert Digital Marketing Strategies in Vijayawada",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth", "Industry Insights"],
+          image: "",
+          imageAlt: "DigitalVerto digital marketing strategists in Vijayawada",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "boost-business-digital-verto-presence-vijayawada",
+          title: "Boost Your Business with Digital Verto’s Digital Presence & Optimization Services in Vijayawada",
+          primaryCategory: "Business Growth",
+          categories: ["Business Growth", "Digital Marketing", "Industry Insights"],
+          image: "",
+          imageAlt: "Digital Verto digital presence and optimization services in Vijayawada",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "navigating-social-media-challenges-2023",
+          title: "Navigating Social Media Challenges in 2023: Strategies for Success",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Overcoming organic reach and engagement challenges on social media",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "5-essential-strategies-voice-search-2023",
+          title: "5 Essential Strategies for Optimizing Your Content for Voice Search in 2023",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Digital Marketing"],
+          image: "",
+          imageAlt: "Voice search SEO optimization and conversational queries",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ten-tactics-viral-content-strategy",
+          title: "Discover Ten Successful Tactics for Developing a Viral Content Strategy with these Tips",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Social Media Marketing"],
+          image: "",
+          imageAlt: "Viral content marketing tactics and shareable storytelling",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "maximizing-online-potential-tips-for-newbies",
+          title: "Maximizing Your Online Potential: Top Digital Marketing Tips for Newbies",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Business Growth"],
+          image: "",
+          imageAlt: "Foundational digital marketing tips for beginners and founders",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "boost-campaigns-10-facebook-ad-features-2023",
+          title: "Boost Your Campaigns with These 10 Facebook Ad Features for 2023",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Facebook Ads targeting and campaign optimization features",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ultimate-guide-ppc-optimization-7-tips",
+          title: "The Ultimate Guide to PPC Optimization: 7 Tips You Need to Know",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "SEO & Search"],
+          image: "",
+          imageAlt: "PPC campaign optimization for lower CPA and higher ROAS",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "x-latest-brand-safety-innovations",
+          title: "Boost Your Social Media Advertising Game: X’s Latest Brand Safety Innovations",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Brand safety controls for social advertising on X",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "road-to-seo-success-5-google-analytics-reports",
+          title: "The Road to SEO Success – The 5 Must-Know Google Analytics Reports for Small Business Owners and Marketers",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Business Growth"],
+          image: "",
+          imageAlt: "Essential Google Analytics reports for tracking SEO growth",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "unlock-power-of-whatsapp-channels",
+          title: "Unlock the Power of WhatsApp Channels – A World of Enhanced Features Awaits You",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "WhatsApp Channels broadcast updates and audience engagement",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "top-10-digital-marketing-strategies-luxury-jewellery",
+          title: "Top 10 Digital Marketing Strategies for Luxury Jewellery Brands: Master Your Digital Presence with Digital Verto",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Digital Marketing", "Branding & Design"],
+          image: "",
+          imageAlt: "Digital marketing and branding for luxury jewellery brands",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "become-pro-bookmyshow-marketing-engagement",
+          title: "Become a Pro at BookMyShow Marketing and Engagement",
+          primaryCategory: "Industry Insights",
+          categories: ["Industry Insights", "Digital Marketing"],
+          image: "",
+          imageAlt: "Event marketing and ticket promotion strategies on BookMyShow",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "refine-marketing-google-ai-image-generation",
+          title: "Refine Your Marketing with Google’s AI Image Generation Tools – A Guide for Marketers",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Digital Marketing", "Branding & Design"],
+          image: "",
+          imageAlt: "Using Google AI image generation tools for marketing creatives",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "what-is-ai-powered-influencer-marketing",
+          title: "What is AI-Powered Influencer Marketing?",
+          primaryCategory: "Artificial Intelligence",
+          categories: ["Artificial Intelligence", "Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "AI-driven influencer discovery and campaign analytics",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "rise-of-no-code-low-code-platforms",
+          title: "The Rise of No-Code & Low-Code Platforms: What It Means for Businesses",
+          primaryCategory: "Technology & Development",
+          categories: ["Technology & Development", "Business Growth"],
+          image: "",
+          imageAlt: "No-code and low-code web and application development platforms",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "how-small-businesses-use-whatsapp",
+          title: "How Small Businesses Can Use WhatsApp to Connect and Grow",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Business Growth", "Digital Marketing"],
+          image: "",
+          imageAlt: "Small businesses using WhatsApp Business to convert customers",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "strategic-importance-digital-marketing-software-companies-india-2025",
+          title: "The Strategic Importance of Digital Marketing for Software Companies in India – 2025",
+          primaryCategory: "Digital Marketing",
+          categories: ["Digital Marketing", "Technology & Development", "Business Growth"],
+          image: "",
+          imageAlt: "B2B digital marketing strategy for software companies in India",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "how-to-design-social-media-creatives-that-convert",
+          title: "How to Design Social Media Creatives That Convert",
+          primaryCategory: "Branding & Design",
+          categories: ["Branding & Design", "Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "High-converting social media creative design layout",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "what-are-apis",
+          title: "What Are APIs?",
+          primaryCategory: "Technology & Development",
+          categories: ["Technology & Development"],
+          image: "",
+          imageAlt: "Application Programming Interfaces connecting modern software systems",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "meta-threads-launches-ads",
+          title: "Meta Threads Takes the Next Step by Launching Ads",
+          primaryCategory: "Social Media Marketing",
+          categories: ["Social Media Marketing", "Digital Marketing"],
+          image: "",
+          imageAlt: "Meta Threads advertising rollout for brands and marketers",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        },
+        {
+          id: "ultimate-guide-nap-consistency-local-seo",
+          title: "The Ultimate Guide to NAP Consistency for Local SEO",
+          primaryCategory: "SEO & Search",
+          categories: ["SEO & Search", "Business Growth"],
+          image: "",
+          imageAlt: "Name, Address, and Phone consistency for local search rankings",
+          excerpt: "",
+          date: "",
+          readingTime: "",
+          author: "",
+          authorRole: "",
+          featured: false,
+          bentoSlot: null,
+          popularOrder: null,
+          url: ""
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         4. STATE & HELPERS
+         --------------------------------------------------------------------- */
+      var activeCategory = "All Articles";
+      var latestVisibleLimit = LATEST_INITIAL_COUNT;
+      var archiveSearchQuery = "";
+      var archiveCategory = "All Articles";
+      var archiveSort = "default";
+      var archivePage = 1;
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function arrowSvg(extraClass) {
+        return (
+          '<svg class="dv-blog-arrow-icon ' + (extraClass || "w-4 h-4") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+          '<polyline points="12 5 19 12 12 19"></polyline>' +
+          "</svg>"
+        );
+      }
+
+      function getExcerptText(article) {
+        return article.excerpt && article.excerpt.trim() ? article.excerpt.trim() : "";
+      }
+
+      function getDateText(article) {
+        return article.date && article.date.trim() ? article.date.trim() : "";
+      }
+
+      function getReadingTimeText(article) {
+        return article.readingTime && article.readingTime.trim() ? article.readingTime.trim() : "";
+      }
+
+      function getMetaLine(article) {
+        return [getDateText(article), getReadingTimeText(article)].filter(Boolean).join(" • ");
+      }
+
+      function getAuthorText(article) {
+        return article.author && article.author.trim() ? article.author.trim() : "";
+      }
+
+      function getAuthorRoleText(article) {
+        return article.authorRole && article.authorRole.trim() ? article.authorRole.trim() : "";
+      }
+
+      function shareSvg() {
+        return (
+          '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="18" cy="5" r="3"></circle>' +
+          '<circle cx="6" cy="12" r="3"></circle>' +
+          '<circle cx="18" cy="19" r="3"></circle>' +
+          '<line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>' +
+          '<line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>' +
+          "</svg>"
+        );
+      }
+
+      function buildActionButtonsHtml(article) {
+        return (
+          '<button type="button" data-dv-share-id="' + escapeHtml(article.id) + '" aria-label="Share ' + escapeHtml(article.title) + '"' +
+          ' class="dv-blog-action-btn">' +
+               shareSvg() +
+          '  <span class="dv-blog-share-label">Share</span>' +
+          '</button>'
+        );
+      }
+
+      function filterByCategory(list, category) {
+        if (!category || category === "All Articles") return list.slice();
+        return list.filter(function (item) {
+          return Array.isArray(item.categories) && item.categories.indexOf(category) !== -1;
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         5. SCROLL PROGRESS & REPLAYABLE REVEAL OBSERVER (Replays Every Time)
+         --------------------------------------------------------------------- */
+      var blogRevealObserver = null;
+
+      function observeBlogReveals(rootScope) {
+        var scope = rootScope || document;
+        var targets = scope.querySelectorAll("[data-dv-reveal], .dv-blog-card-enter, #blog-hero");
+        if (!targets.length) return;
+
+        if (prefersReduced || typeof window.IntersectionObserver !== "function") {
+          targets.forEach(function (el) {
+            el.classList.add("is-revealed");
+          });
+          return;
+        }
+
+        if (!blogRevealObserver) {
+          blogRevealObserver = new IntersectionObserver(
+            function (entries) {
+              var vh = window.innerHeight || document.documentElement.clientHeight || 1;
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-revealed");
+                } else if (
+                  entry.boundingClientRect.top > vh + 36 ||
+                  entry.boundingClientRect.bottom < -36
+                ) {
+                  entry.target.classList.remove("is-revealed");
+                }
+              });
+            },
+            { threshold: 0.04 }
+          );
+        }
+
+        targets.forEach(function (el) {
+          blogRevealObserver.observe(el);
+        });
+      }
+
+      (function initScrollAndReveals() {
+        var ticking = false;
+        function updateScrollProgress() {
+          ticking = false;
+          var vh = window.innerHeight || 1;
+          var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+          var maxScroll = Math.max((document.documentElement.scrollHeight || 0) - vh, 1);
+          var ratio = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+          document.documentElement.style.setProperty("--dv-scroll-p", ratio.toFixed(4));
+        }
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(updateScrollProgress);
+            }
+          },
+          { passive: true }
+        );
+        window.addEventListener("resize", updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        observeBlogReveals(document);
+      })();
+
+      /* ---------------------------------------------------------------------
+         6. SECTION 03: FEATURED ARTICLE RENDERER
+         --------------------------------------------------------------------- */
+      function renderFeaturedArticle() {
+        var mount = document.getElementById("dvFeaturedArticleMount");
+        if (!mount || !DV_BLOG_ARTICLES.length) return;
+
+        var featured = DV_BLOG_ARTICLES.find(function (a) {
+          return a.featured === true;
+        }) || DV_BLOG_ARTICLES[0];
+
+        var href = featured.url ? escapeHtml(featured.url) : "#article-" + encodeURIComponent(featured.id);
+        var linkAttrs = featured.url ? 'href="' + href + '"' : 'href="' + href + '" data-dv-article-id="' + escapeHtml(featured.id) + '"';
+        var featuredMeta = getMetaLine(featured);
+        var featuredExcerpt = getExcerptText(featured);
+        var featuredAuthor = getAuthorText(featured);
+        var featuredRole = getAuthorRoleText(featured);
+
+        var authorHtml = featuredAuthor
+          ? '<div class="flex items-center gap-3">' +
+            '  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dv-canvas border border-dv-border text-xs font-black text-dv-iris" aria-hidden="true">' + escapeHtml(featuredAuthor.slice(0, 2).toUpperCase()) + '</span>' +
+            '  <div>' +
+            '    <p class="m-0 text-xs font-bold text-dv-aubergine">' + escapeHtml(featuredAuthor) + '</p>' +
+            (featuredRole ? '    <p class="m-0 text-[11px] font-medium text-dv-muted">' + escapeHtml(featuredRole) + '</p>' : "") +
+            '  </div>' +
+            '</div>'
+          : "";
+
+        mount.innerHTML =
+          '<article class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">' +
+          '  <a ' + linkAttrs + ' class="lg:col-span-7 relative block overflow-hidden rounded-2xl aspect-[16/10] bg-dv-aubergine group no-underline">' +
+          '    <img src="' + escapeHtml(featured.image || featured.showcaseImage) + '" alt="' + escapeHtml(featured.imageAlt) + '" class="dv-blog-featured-img w-full h-full object-cover object-center" />' +
+          '    <span class="dv-blog-featured-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-dv-aubergine/75 via-transparent to-transparent" aria-hidden="true"></span>' +
+          '  </a>' +
+          '  <div class="lg:col-span-5 bg-dv-white rounded-2xl p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 border border-dv-border/80">' +
+          '    <div class="space-y-4">' +
+          (featuredMeta
+            ? '      <div class="dv-blog-seq-1 flex items-center justify-end">' +
+              '        <span class="text-xs font-semibold text-dv-muted">' + escapeHtml(featuredMeta) + '</span>' +
+              '      </div>'
+            : "") +
+          '      <h2 id="featured-article-heading" class="dv-blog-seq-2 m-0 text-xl sm:text-2xl lg:text-[1.7rem] font-extrabold leading-[1.22] tracking-tight text-dv-aubergine">' +
+          escapeHtml(featured.title) +
+          '      </h2>' +
+          (featuredExcerpt
+            ? '      <p class="dv-blog-seq-3 m-0 text-sm sm:text-[15px] leading-relaxed text-dv-muted">' + escapeHtml(featuredExcerpt) + '</p>'
+            : "") +
+          '    </div>' +
+          '    <div class="dv-blog-seq-4 pt-4 border-t border-dv-border space-y-4">' +
+          (authorHtml ? authorHtml : "") +
+          '      <div class="flex flex-wrap items-center justify-between gap-3">' +
+          buildActionButtonsHtml(featured) +
+          '        <a ' + linkAttrs + ' class="dv-blog-btn-iris dv-blog-arrow-trigger inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.12em] no-underline">' +
+          '          <span>READ ARTICLE</span>' +
+          arrowSvg("dv-blog-featured-arrow w-3.5 h-3.5") +
+          '        </a>' +
+          '      </div>' +
+          '    </div>' +
+          '  </div>' +
+          '</article>';
+      }
+
+      /* ---------------------------------------------------------------------
+         7. REUSABLE ARTICLE CARD TEMPLATE (SECTION 05 & SECTION 08)
+         --------------------------------------------------------------------- */
+      function buildArticleCardHtml(article, index) {
+        var staggerClass = "dv-blog-stagger-" + (index % 6);
+        var href = article.url ? escapeHtml(article.url) : "#article-" + encodeURIComponent(article.id);
+        var linkAttrs = article.url
+          ? 'href="' + href + '"'
+          : 'href="' + href + '" data-dv-article-id="' + escapeHtml(article.id) + '"';
+        var cardExcerpt = getExcerptText(article);
+        var cardMeta = getMetaLine(article);
+
+        var hasImage = Boolean(article.image && article.image.trim());
+        var mediaHtml = hasImage
+          ? '<img src="' + escapeHtml(article.image) + '" alt="' + escapeHtml(article.imageAlt || article.title) + '" loading="lazy" class="dv-blog-card-img w-full h-full object-cover object-center" />'
+          : '<div class="dv-blog-card-placeholder relative w-full h-full flex flex-col items-center justify-center p-5 text-center text-white">' +
+            '  <div class="dv-blog-card-placeholder-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>' +
+            '  <div class="relative z-10 flex flex-col items-center gap-2.5">' +
+            '    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-dv-aqua/35 text-dv-aqua">' +
+            '      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>' +
+            '        <circle cx="8.5" cy="8.5" r="1.5"></circle>' +
+            '        <polyline points="21 15 16 10 5 21"></polyline>' +
+            '      </svg>' +
+            '    </span>' +
+            '    <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-dv-aqua">Add Cover Image</span>' +
+            '    <span class="text-[11px] font-medium text-white/65 max-w-[220px] truncate">images/' + escapeHtml(article.id) + '.webp</span>' +
+            '  </div>' +
+            '</div>';
+
+        return (
+          '<article class="dv-blog-card dv-blog-card-enter ' + staggerClass + ' flex flex-col overflow-hidden h-full">' +
+          '  <a ' + linkAttrs + ' class="block relative overflow-hidden aspect-[16/10] bg-dv-canvas no-underline">' +
+               mediaHtml +
+          '  </a>' +
+          '  <div class="p-6 flex-1 flex flex-col justify-between gap-5">' +
+          '    <div class="space-y-3">' +
+          (cardMeta
+            ? '      <span class="block text-[11px] font-semibold text-dv-muted">' + escapeHtml(cardMeta) + '</span>'
+            : "") +
+          '      <h3 class="m-0 text-lg sm:text-[1.18rem] font-extrabold leading-[1.3] tracking-tight text-dv-aubergine">' +
+          '        <a ' + linkAttrs + ' class="text-inherit no-underline hover:text-dv-iris transition-colors">' +
+          escapeHtml(article.title) +
+          '        </a>' +
+          '      </h3>' +
+          (cardExcerpt
+            ? '      <p class="m-0 text-sm leading-relaxed text-dv-muted">' + escapeHtml(cardExcerpt) + '</p>'
+            : "") +
+          '    </div>' +
+          '    <div class="pt-4 border-t border-dv-border flex items-center justify-between gap-3">' +
+          buildActionButtonsHtml(article) +
+          '      <a ' + linkAttrs + ' class="dv-blog-arrow-trigger inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.1em] text-dv-iris no-underline shrink-0">' +
+          '        <span>Read More</span>' +
+          arrowSvg("w-3.5 h-3.5") +
+          '      </a>' +
+          '    </div>' +
+          '  </div>' +
+          '</article>'
+        );
+      }
+
+      /* ---------------------------------------------------------------------
+         8. SECTION 04 & 05: CATEGORY FILTER BAR + LATEST INSIGHTS GRID
+         --------------------------------------------------------------------- */
+      function renderCategoryBar() {
+        var bar = document.getElementById("dvCategoryBar");
+        if (!bar) return;
+
+        bar.innerHTML = DV_BLOG_CATEGORIES.map(function (cat) {
+          var isActive = cat === activeCategory;
+          return (
+            '<button type="button" data-dv-cat="' + escapeHtml(cat) + '" aria-pressed="' + (isActive ? "true" : "false") + '"' +
+            ' class="dv-blog-cat-pill shrink-0 rounded-full px-4 py-2.5 text-xs font-bold cursor-pointer' + (isActive ? " is-active" : "") + '">' +
+            escapeHtml(cat) +
+            "</button>"
+          );
+        }).join("");
+      }
+
+      function renderLatestArticles() {
+        var grid = document.getElementById("dvLatestArticlesGrid");
+        var emptyState = document.getElementById("dvLatestEmptyState");
+        var loadMoreWrap = document.getElementById("dvLatestLoadMoreWrap");
+        var loadMoreBtn = document.getElementById("dvLatestLoadMoreBtn");
+        var countEl = document.getElementById("dvCategoryVisibleCount");
+        var resetBtn = document.getElementById("dvCategoryResetBtn");
+        if (!grid) return;
+
+        var filtered = filterByCategory(DV_BLOG_ARTICLES, activeCategory);
+        var visibleItems = filtered.slice(0, latestVisibleLimit);
+        var hasMore = filtered.length > visibleItems.length;
+
+        if (countEl) {
+          var scopeSuffix = activeCategory === "All Articles" ? "" : " in " + activeCategory;
+          countEl.textContent =
+            "Showing " + visibleItems.length + " of " + filtered.length +
+            (filtered.length === 1 ? " article" : " articles") + scopeSuffix;
+        }
+        if (resetBtn) {
+          resetBtn.classList.toggle("hidden", activeCategory === "All Articles");
+        }
+        if (loadMoreWrap) {
+          loadMoreWrap.classList.toggle("hidden", !hasMore);
+        }
+        if (loadMoreBtn && hasMore) {
+          loadMoreBtn.textContent = "Load More Insights";
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = "";
+          if (emptyState) emptyState.classList.remove("hidden");
+          return;
+        }
+
+        if (emptyState) emptyState.classList.add("hidden");
+        grid.innerHTML = visibleItems.map(function (article, idx) {
+          return buildArticleCardHtml(article, idx);
+        }).join("");
+        observeBlogReveals(grid);
+      }
+
+      function setActiveCategory(cat) {
+        activeCategory = cat;
+        latestVisibleLimit = LATEST_INITIAL_COUNT;
+        renderCategoryBar();
+        renderLatestArticles();
+      }
+
+      (function bindCategoryEvents() {
+        var bar = document.getElementById("dvCategoryBar");
+        var resetBtn = document.getElementById("dvCategoryResetBtn");
+        var emptyResetBtn = document.getElementById("dvLatestEmptyResetBtn");
+        var loadMoreBtn = document.getElementById("dvLatestLoadMoreBtn");
+
+        if (bar) {
+          bar.addEventListener("click", function (event) {
+            var btn = event.target.closest("[data-dv-cat]");
+            if (!btn) return;
+            setActiveCategory(btn.getAttribute("data-dv-cat") || "All Articles");
+          });
+        }
+
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener("click", function () {
+            latestVisibleLimit += 9;
+            renderLatestArticles();
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            setActiveCategory("All Articles");
+          });
+        }
+        if (emptyResetBtn) {
+          emptyResetBtn.addEventListener("click", function () {
+            setActiveCategory("All Articles");
+          });
+        }
+      })();
+
+      /* ---------------------------------------------------------------------
+         9. SECTION 06: EDITORIAL BENTO FEATURE (IDEAS WORTH EXPLORING)
+         --------------------------------------------------------------------- */
+      function renderBentoGrid() {
+        var grid = document.getElementById("dvBentoGrid");
+        if (!grid) return;
+
+        var bentoItems = DV_BLOG_ARTICLES.filter(function (a) {
+          return a.bentoSlot !== null && a.bentoSlot !== undefined;
+        }).sort(function (a, b) {
+          return a.bentoSlot - b.bentoSlot;
+        });
+
+        if (!bentoItems.length) return;
+
+        var slot1 = bentoItems[0];
+        var slot2 = bentoItems[1];
+        var slot3 = bentoItems[2];
+        var slot4 = bentoItems[3];
+
+        function buildBentoCard(article, wrapperClass, titleClass) {
+          if (!article) return "";
+          var href = article.url ? escapeHtml(article.url) : "#article-" + encodeURIComponent(article.id);
+          var linkAttrs = article.url
+            ? 'href="' + href + '"'
+            : 'href="' + href + '" data-dv-article-id="' + escapeHtml(article.id) + '"';
+
+          return (
+            '<a ' + linkAttrs + ' class="dv-blog-bento-card dv-blog-card-enter dv-blog-stagger-' + (article.bentoSlot || 0) + ' dv-blog-arrow-trigger block no-underline ' + wrapperClass + '">' +
+            '  <img src="' + escapeHtml(article.image || article.showcaseImage) + '" alt="' + escapeHtml(article.imageAlt) + '" loading="lazy" class="dv-blog-bento-img absolute inset-0 w-full h-full object-cover object-center" />' +
+            '  <span class="dv-blog-bento-overlay pointer-events-none absolute inset-0" aria-hidden="true"></span>' +
+            '  <div class="dv-blog-bento-content relative z-10 h-full p-6 sm:p-8 flex flex-col justify-end gap-3">' +
+            '    <span class="inline-flex self-start items-center rounded-full bg-dv-iris/90 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">' +
+            escapeHtml(article.primaryCategory) +
+            '    </span>' +
+            '    <h3 class="m-0 font-black tracking-tight leading-[1.18] text-white ' + titleClass + '">' +
+            escapeHtml(article.title) +
+            '    </h3>' +
+            '    <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.12em] text-dv-aqua">' +
+            '      <span>Read Article</span>' +
+            arrowSvg("w-3.5 h-3.5") +
+            '    </span>' +
+            '  </div>' +
+            '</a>'
+          );
+        }
+
+        var html = "";
+        if (slot1) {
+          html += buildBentoCard(slot1, "lg:col-span-7 min-h-[340px] lg:min-h-[460px]", "text-2xl sm:text-3xl");
+        }
+        if (slot2 || slot3) {
+          html += '<div class="lg:col-span-5 grid grid-cols-1 gap-5 lg:gap-6">';
+          if (slot2) html += buildBentoCard(slot2, "min-h-[218px]", "text-lg sm:text-xl");
+          if (slot3) html += buildBentoCard(slot3, "min-h-[218px]", "text-lg sm:text-xl");
+          html += "</div>";
+        }
+        if (slot4) {
+          html += buildBentoCard(slot4, "lg:col-span-12 min-h-[240px] sm:min-h-[260px]", "text-xl sm:text-2xl lg:text-3xl max-w-3xl");
+        }
+
+        grid.innerHTML = html;
+        observeBlogReveals(grid);
+      }
+
+      /* ---------------------------------------------------------------------
+         10. SECTION 07: POPULAR ARTICLES LIST (NO FAKE METRICS)
+         --------------------------------------------------------------------- */
+      function renderPopularArticles() {
+        var listEl = document.getElementById("dvPopularArticlesList");
+        if (!listEl) return;
+
+        var popular = DV_BLOG_ARTICLES.filter(function (a) {
+          return typeof a.popularOrder === "number";
+        }).sort(function (a, b) {
+          return a.popularOrder - b.popularOrder;
+        });
+
+        listEl.innerHTML = popular.map(function (article, idx) {
+          var num = String(idx + 1).padStart(2, "0");
+          var href = article.url ? escapeHtml(article.url) : "#article-" + encodeURIComponent(article.id);
+          var linkAttrs = article.url
+            ? 'href="' + href + '"'
+            : 'href="' + href + '" data-dv-article-id="' + escapeHtml(article.id) + '"';
+
+          return (
+            '<li>' +
+            '  <a ' + linkAttrs + ' class="dv-blog-popular-row dv-blog-card-enter dv-blog-stagger-' + (idx % 6) + ' dv-blog-arrow-trigger py-5 sm:py-6 pr-2 flex items-start sm:items-center justify-between gap-4 no-underline">' +
+            '    <div class="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">' +
+            '      <span class="dv-blog-popular-num text-2xl sm:text-3xl font-black text-dv-aubergine/25 tabular-nums shrink-0">' + num + '</span>' +
+            '      <div class="space-y-1 min-w-0">' +
+            '        <span class="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-dv-iris">' +
+            escapeHtml(article.primaryCategory) +
+            '        </span>' +
+            '        <h3 class="dv-blog-popular-title m-0 text-base sm:text-lg font-extrabold leading-snug text-dv-aubergine transition-colors">' +
+            escapeHtml(article.title) +
+            '        </h3>' +
+            '      </div>' +
+            '    </div>' +
+            '    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-dv-border text-dv-aubergine shrink-0 mt-1 sm:mt-0">' +
+            arrowSvg("w-4 h-4") +
+            '    </span>' +
+            '  </a>' +
+            '</li>'
+          );
+        }).join("");
+        observeBlogReveals(listEl);
+      }
+
+      /* ---------------------------------------------------------------------
+         11. SECTION 08: ARCHIVE (SEARCH, CATEGORY, SORT & PAGINATION)
+         --------------------------------------------------------------------- */
+      function populateArchiveCategories() {
+        var select = document.getElementById("dvArchiveCategorySelect");
+        if (!select) return;
+        select.innerHTML = DV_BLOG_CATEGORIES.map(function (cat) {
+          return '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + "</option>";
+        }).join("");
+      }
+
+      function getFilteredSortedArchive() {
+        var query = archiveSearchQuery.trim().toLowerCase();
+        var list = filterByCategory(DV_BLOG_ARTICLES, archiveCategory);
+
+        if (query) {
+          list = list.filter(function (item) {
+            return (item.title || "").toLowerCase().indexOf(query) !== -1;
+          });
+        }
+
+        if (archiveSort === "az") {
+          list.sort(function (a, b) {
+            return (a.title || "").localeCompare(b.title || "");
+          });
+        } else if (archiveSort === "newest" || archiveSort === "oldest") {
+          list.sort(function (a, b) {
+            var ta = a.date ? Date.parse(a.date) : NaN;
+            var tb = b.date ? Date.parse(b.date) : NaN;
+            if (isNaN(ta) && isNaN(tb)) return 0;
+            if (isNaN(ta)) return 1;
+            if (isNaN(tb)) return -1;
+            return archiveSort === "newest" ? tb - ta : ta - tb;
+          });
+        }
+
+        return list;
+      }
+
+      function renderArchive() {
+        var grid = document.getElementById("dvArchiveGrid");
+        var emptyState = document.getElementById("dvArchiveEmptyState");
+        var statusEl = document.getElementById("dvArchiveStatusText");
+        var resetAllBtn = document.getElementById("dvArchiveResetAllBtn");
+        var clearBtn = document.getElementById("dvArchiveClearSearch");
+        var paginationEl = document.getElementById("dvArchivePagination");
+        if (!grid) return;
+
+        var items = getFilteredSortedArchive();
+        var total = items.length;
+        var totalPages = Math.max(1, Math.ceil(total / ARCHIVE_PER_PAGE));
+        if (archivePage > totalPages) archivePage = totalPages;
+        if (archivePage < 1) archivePage = 1;
+
+        var startIdx = (archivePage - 1) * ARCHIVE_PER_PAGE;
+        var pageItems = items.slice(startIdx, startIdx + ARCHIVE_PER_PAGE);
+
+        var hasActiveFilter = archiveSearchQuery.trim() !== "" || archiveCategory !== "All Articles" || archiveSort !== "default";
+        if (resetAllBtn) resetAllBtn.classList.toggle("hidden", !hasActiveFilter);
+        if (clearBtn) clearBtn.classList.toggle("hidden", archiveSearchQuery.trim() === "");
+
+        if (statusEl) {
+          if (total === 0) {
+            statusEl.textContent = "0 articles matched your current filters";
+          } else {
+            var fromNum = startIdx + 1;
+            var toNum = startIdx + pageItems.length;
+            statusEl.textContent = "Showing " + fromNum + "–" + toNum + " of " + total + " article" + (total === 1 ? "" : "s");
+          }
+        }
+
+        if (!pageItems.length) {
+          grid.innerHTML = "";
+          if (emptyState) emptyState.classList.remove("hidden");
+          if (paginationEl) paginationEl.innerHTML = "";
+          return;
+        }
+
+        if (emptyState) emptyState.classList.add("hidden");
+        grid.innerHTML = pageItems.map(function (article, idx) {
+          return buildArticleCardHtml(article, idx);
+        }).join("");
+        observeBlogReveals(grid);
+
+        if (paginationEl) {
+          function getCompactPageItems(current, totalCount) {
+            if (totalCount <= 5) {
+              var all = [];
+              for (var i = 1; i <= totalCount; i++) all.push(i);
+              return all;
+            }
+            if (current <= 2) return [1, 2, 3, "...", totalCount];
+            if (current === 3) return [1, 2, 3, 4, "...", totalCount];
+            if (current >= totalCount - 1) return [1, "...", totalCount - 2, totalCount - 1, totalCount];
+            if (current === totalCount - 2) return [1, "...", totalCount - 3, totalCount - 2, totalCount - 1, totalCount];
+            return [1, "...", current - 1, current, current + 1, "...", totalCount];
+          }
+
+          var navHtml = "";
+          navHtml +=
+            '<button type="button" data-dv-page="' + (archivePage - 1) + '" ' + (archivePage <= 1 ? "disabled" : "") +
+            ' class="dv-blog-page-btn rounded-full px-4 py-2 text-xs font-bold cursor-pointer">Previous</button>';
+
+          var pageItemsList = getCompactPageItems(archivePage, totalPages);
+          for (var idx = 0; idx < pageItemsList.length; idx++) {
+            var token = pageItemsList[idx];
+            if (token === "...") {
+              navHtml += '<span class="px-1.5 text-sm font-bold text-dv-muted select-none" aria-hidden="true">&hellip;</span>';
+            } else {
+              navHtml +=
+                '<button type="button" data-dv-page="' + token + '" aria-current="' + (token === archivePage ? "page" : "false") + '"' +
+                ' class="dv-blog-page-btn rounded-full w-9 h-9 text-xs font-extrabold cursor-pointer' + (token === archivePage ? " is-active" : "") + '">' +
+                token +
+                "</button>";
+            }
+          }
+
+          navHtml +=
+            '<button type="button" data-dv-page="' + (archivePage + 1) + '" ' + (archivePage >= totalPages ? "disabled" : "") +
+            ' class="dv-blog-page-btn rounded-full px-4 py-2 text-xs font-bold cursor-pointer">Next</button>';
+
+          paginationEl.innerHTML = navHtml;
+        }
+      }
+
+      (function bindArchiveEvents() {
+        var searchInput = document.getElementById("dvArchiveSearchInput");
+        var clearBtn = document.getElementById("dvArchiveClearSearch");
+        var catSelect = document.getElementById("dvArchiveCategorySelect");
+        var sortSelect = document.getElementById("dvArchiveSortSelect");
+        var resetAllBtn = document.getElementById("dvArchiveResetAllBtn");
+        var emptyResetBtn = document.getElementById("dvArchiveEmptyResetBtn");
+        var paginationEl = document.getElementById("dvArchivePagination");
+
+        function resetArchiveAll() {
+          archiveSearchQuery = "";
+          archiveCategory = "All Articles";
+          archiveSort = "default";
+          archivePage = 1;
+          if (searchInput) searchInput.value = "";
+          if (catSelect) catSelect.value = "All Articles";
+          if (sortSelect) sortSelect.value = "default";
+          renderArchive();
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            archiveSearchQuery = searchInput.value;
+            archivePage = 1;
+            renderArchive();
+          });
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            archiveSearchQuery = "";
+            archivePage = 1;
+            if (searchInput) {
+              searchInput.value = "";
+              searchInput.focus();
+            }
+            renderArchive();
+          });
+        }
+
+        if (catSelect) {
+          catSelect.addEventListener("change", function () {
+            archiveCategory = catSelect.value || "All Articles";
+            archivePage = 1;
+            renderArchive();
+          });
+        }
+
+        if (sortSelect) {
+          sortSelect.addEventListener("change", function () {
+            archiveSort = sortSelect.value || "default";
+            archivePage = 1;
+            renderArchive();
+          });
+        }
+
+        if (resetAllBtn) resetAllBtn.addEventListener("click", resetArchiveAll);
+        if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetArchiveAll);
+
+        if (paginationEl) {
+          paginationEl.addEventListener("click", function (event) {
+            var btn = event.target.closest("[data-dv-page]");
+            if (!btn || btn.disabled) return;
+            archivePage = parseInt(btn.getAttribute("data-dv-page"), 10) || 1;
+            renderArchive();
+          });
+        }
+      })();
+
+      /* ---------------------------------------------------------------------
+         12. SHARE ACTION & UNLINKED PLACEHOLDER GUARD
+         (When article.url is set, links navigate directly to that article page)
+         --------------------------------------------------------------------- */
+      (function initCardActions() {
+        document.addEventListener("click", function (event) {
+          var shareBtn = event.target.closest("[data-dv-share-id]");
+          if (shareBtn) {
+            event.preventDefault();
+            var shareId = shareBtn.getAttribute("data-dv-share-id");
+            var shareArticle = DV_BLOG_ARTICLES.find(function (a) { return a.id === shareId; });
+            var shareUrl = window.location.href.split("#")[0] + (shareArticle && shareArticle.url ? shareArticle.url : "#article-" + encodeURIComponent(shareId));
+            var shareTitle = shareArticle ? shareArticle.title : document.title;
+
+            function markCopied() {
+              shareBtn.classList.add("is-copied");
+              var lbl = shareBtn.querySelector(".dv-blog-share-label");
+              if (lbl) lbl.textContent = "Copied";
+              window.setTimeout(function () {
+                shareBtn.classList.remove("is-copied");
+                if (lbl) lbl.textContent = "Share";
+              }, 1600);
+            }
+
+            if (navigator.share) {
+              navigator.share({ title: shareTitle, url: shareUrl }).catch(function () { });
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(markCopied).catch(markCopied);
+            } else {
+              markCopied();
+            }
+            return;
+          }
+
+          var unlinkedTrigger = event.target.closest("[data-dv-article-id]");
+          if (unlinkedTrigger) {
+            event.preventDefault();
+          }
+        });
+      })();
+
+      /* ---------------------------------------------------------------------
+         13. SECTION 09: NEWSLETTER VALIDATION & ENDPOINT HOOK
+         --------------------------------------------------------------------- */
+      (function initNewsletter() {
+        var form = document.getElementById("dvBlogNewsletterForm");
+        var emailInput = document.getElementById("dvBlogNewsletterEmail");
+        var statusEl = document.getElementById("dvBlogNewsletterStatus");
+        var submitBtn = document.getElementById("dvBlogNewsletterBtn");
+        if (!form || !emailInput || !statusEl) return;
+
+        var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        emailInput.addEventListener("input", function () {
+          statusEl.textContent = "";
+          statusEl.className = "m-0 min-h-[1.25rem] text-xs font-semibold text-dv-aqua";
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var email = emailInput.value.trim();
+
+          if (!EMAIL_REGEX.test(email)) {
+            statusEl.textContent = "Please enter a valid email address.";
+            statusEl.className = "m-0 min-h-[1.25rem] text-xs font-semibold text-rose-300";
+            emailInput.focus();
+            return;
+          }
+
+          if (!NEWSLETTER_ENDPOINT) {
+            statusEl.textContent =
+              "Email validated, but subscription delivery is not connected yet. Set NEWSLETTER_ENDPOINT when ready.";
+            statusEl.className = "m-0 min-h-[1.25rem] text-xs font-semibold text-dv-aqua";
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          fetch(NEWSLETTER_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ email: email })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("Status " + res.status);
+              form.reset();
+              statusEl.textContent = "Thank you for subscribing to DigitalVerto Insights.";
+              statusEl.className = "m-0 min-h-[1.25rem] text-xs font-semibold text-dv-aqua";
+            })
+            .catch(function () {
+              statusEl.textContent = "Unable to complete subscription right now. Please try again later.";
+              statusEl.className = "m-0 min-h-[1.25rem] text-xs font-semibold text-rose-300";
+            })
+            .finally(function () {
+              if (submitBtn) submitBtn.disabled = false;
+            });
+        });
+      })();
+
+      /* ---------------------------------------------------------------------
+         13b. HD CURSOR SPOTLIGHT GLOW TRACKER ON ARTICLE & BENTO CARDS
+         --------------------------------------------------------------------- */
+      (function initCardGlowTracker() {
+        var canHover = !window.matchMedia || window.matchMedia("(hover: hover)").matches;
+        if (prefersReduced || !canHover) return;
+
+        var activeCard = null;
+        var lastX = 0;
+        var lastY = 0;
+        var rafId = 0;
+
+        function paintGlow() {
+          rafId = 0;
+          if (!activeCard) return;
+          var rect = activeCard.getBoundingClientRect();
+          activeCard.style.setProperty("--dv-mx", (lastX - rect.left).toFixed(1) + "px");
+          activeCard.style.setProperty("--dv-my", (lastY - rect.top).toFixed(1) + "px");
+        }
+
+        document.addEventListener("mousemove", function (event) {
+          var card = event.target.closest(".dv-blog-card, .dv-blog-bento-card");
+          if (!card) {
+            activeCard = null;
+            return;
+          }
+          activeCard = card;
+          lastX = event.clientX;
+          lastY = event.clientY;
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(paintGlow);
+          }
+        }, { passive: true });
+      })();
+
+      /* ---------------------------------------------------------------------
+         14. INITIAL RENDER
+         --------------------------------------------------------------------- */
+      var heroCountEl = document.getElementById("dvHeroArticleCount");
+      if (heroCountEl) heroCountEl.textContent = String(DV_BLOG_ARTICLES.length);
+
+      renderFeaturedArticle();
+      renderCategoryBar();
+      renderLatestArticles();
+      renderBentoGrid();
+      renderPopularArticles();
+      populateArchiveCategories();
+      renderArchive();
+    })();
+  </script>
+</body>
+
+</html>

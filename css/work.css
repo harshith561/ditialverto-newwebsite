@@ -369,7 +369,8 @@
 @media (min-width: 1024px) {
   .dv-work-hero-copy.is-revealed.is-scroll-ready,
   .dv-work-hero-collage.is-revealed.is-scroll-ready {
-    transition: transform 0.14s ease-out, opacity 0.35s ease;
+    transition: opacity 0.35s ease;
+    will-change: transform;
   }
 
   .dv-work-hero-copy.is-revealed {
@@ -413,7 +414,7 @@
 @media (min-width: 1024px) {
   .dv-work-exp-header {
     transform: translate3d(0, calc(var(--dv-exp-p, 0) * -14px), 0);
-    transition: transform 0.14s ease-out;
+    will-change: transform;
   }
 }
 

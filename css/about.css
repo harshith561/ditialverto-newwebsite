@@ -527,7 +527,7 @@
 
 .dv-about-parallax-layer {
   will-change: transform;
-  transition: transform 0.12s linear;
+  backface-visibility: hidden;
 }
 
 .dv-about-delay-1 {

@@ -685,7 +685,8 @@
 .dv-footer-legal-links {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
 
 .dv-footer-legal-link {
@@ -696,6 +697,7 @@
   transition: color 0.22s ease;
 }
 
+.dv-footer-legal-link.is-active,
 .dv-footer-legal-link:hover,
 .dv-footer-legal-link:focus-visible {
   color: var(--dv-aqua);

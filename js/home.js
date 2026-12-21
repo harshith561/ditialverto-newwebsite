@@ -166,11 +166,16 @@
 
   var observer = new IntersectionObserver(
     function (entries) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
       entries.forEach(function (entry) {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else if (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36) {
+          entry.target.classList.remove("is-visible");
+        }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -10px 0px" }
+    { threshold: 0.05 }
   );
 
   cards.forEach(function (card) {
@@ -239,17 +244,22 @@
     var isRunning = false;
     var observer = new IntersectionObserver(
       function (entries) {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 1;
         entries.forEach(function (entry) {
           if (entry.isIntersecting && !isRunning) {
             isRunning = true;
             run();
-          } else if (!entry.isIntersecting && isRunning) {
+          } else if (
+            !entry.isIntersecting &&
+            isRunning &&
+            (entry.boundingClientRect.top > vh + 24 || entry.boundingClientRect.bottom < -24)
+          ) {
             isRunning = false;
             reset();
           }
         });
       },
-      { threshold: 0, rootMargin: "-10% 0px -10% 0px" }
+      { threshold: 0.02 }
     );
 
     observer.observe(section);
@@ -276,11 +286,16 @@
 
   var observer = new IntersectionObserver(
     function (entries) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
       entries.forEach(function (entry) {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else if (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36) {
+          entry.target.classList.remove("is-visible");
+        }
       });
     },
-    { threshold: 0.06, rootMargin: "0px 0px -2% 0px" }
+    { threshold: 0.04 }
   );
 
   cards.forEach(function (card) { observer.observe(card); });
@@ -307,15 +322,16 @@
 
   var observer = new IntersectionObserver(
     function (entries) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible", "is-inview");
-        } else {
+        } else if (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36) {
           entry.target.classList.remove("is-visible", "is-inview");
         }
       });
     },
-    { threshold: 0.04, rootMargin: "0px 0px -2% 0px" }
+    { threshold: 0.04 }
   );
 
   targets.forEach(function (el) { observer.observe(el); });
@@ -746,34 +762,61 @@
     var motionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery && motionQuery.matches) return;
 
-    var ticking = false;
+    var states = [];
+    for (var i = 0; i < layers.length; i++) {
+      var el = layers[i];
+      var box = el.closest("section") || el.parentElement || el;
+      var strength = parseFloat(el.getAttribute("data-dv-parallax")) || 16;
+      states.push({ el: el, box: box, strength: strength, current: 0, target: 0 });
+    }
 
-    function update() {
-      ticking = false;
+    var rafId = 0;
+
+    function measure() {
       var vh = window.innerHeight || 900;
-
-      for (var i = 0; i < layers.length; i++) {
-        var el = layers[i];
-        var rect = el.getBoundingClientRect();
+      for (var i = 0; i < states.length; i++) {
+        var st = states[i];
+        var rect = st.box.getBoundingClientRect();
         if (rect.bottom < -vh * 0.4 || rect.top > vh * 1.4) continue;
-
-        var strength = parseFloat(el.getAttribute("data-dv-parallax")) || 16;
         var centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-        var shiftY = Math.max(Math.min(centerOffset * strength, strength), -strength);
-        el.style.transform = "translate3d(0, " + shiftY.toFixed(1) + "px, 0)";
+        st.target = Math.max(Math.min(centerOffset * st.strength, st.strength), -st.strength);
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      var moving = false;
+      for (var i = 0; i < states.length; i++) {
+        var st = states[i];
+        var diff = st.target - st.current;
+        if (Math.abs(diff) > 0.05) {
+          st.current += diff * 0.16;
+          moving = true;
+        } else {
+          st.current = st.target;
+        }
+        st.el.style.transform = "translate3d(0, " + st.current.toFixed(1) + "px, 0)";
+      }
+      if (moving) {
+        rafId = window.requestAnimationFrame(tick);
       }
     }
 
     function requestTick() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
+      measure();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
       }
+    }
+
+    measure();
+    for (var n = 0; n < states.length; n++) {
+      states[n].current = states[n].target;
+      states[n].el.style.transform = "translate3d(0, " + states[n].current.toFixed(1) + "px, 0)";
     }
 
     window.addEventListener("scroll", requestTick, { passive: true });
     window.addEventListener("resize", requestTick, { passive: true });
-    update();
   }
 
   initBackgroundParallax("[data-dv-parallax]");

@@ -78,44 +78,90 @@
 
   var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var parallaxLayers = document.querySelectorAll("[data-dv-parallax]");
-  var ticking = false;
+  var parallaxStates = [];
+  for (var p = 0; p < parallaxLayers.length; p++) {
+    var pEl = parallaxLayers[p];
+    parallaxStates.push({
+      el: pEl,
+      box: pEl.closest("section") || pEl.parentElement || pEl,
+      strength: parseFloat(pEl.getAttribute("data-dv-parallax")) || 14,
+      current: 0,
+      target: 0
+    });
+  }
 
-  function updateScrollEffects() {
-    ticking = false;
+  var targetProgress = 0;
+  var currentProgress = 0;
+  var rafId = 0;
+
+  function measureScrollEffects() {
     var vh = window.innerHeight || 1;
     var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
     var maxScroll = Math.max((document.documentElement.scrollHeight || 0) - vh, 1);
-    var progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+    targetProgress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
 
-    var transforms = [];
-    if (!prefersReduced && parallaxLayers.length) {
-      for (var i = 0; i < parallaxLayers.length; i++) {
-        var el = parallaxLayers[i];
-        var rect = el.getBoundingClientRect();
+    if (!prefersReduced && parallaxStates.length) {
+      for (var i = 0; i < parallaxStates.length; i++) {
+        var st = parallaxStates[i];
+        var rect = st.box.getBoundingClientRect();
         if (rect.bottom < -vh * 0.4 || rect.top > vh * 1.4) continue;
-        var strength = parseFloat(el.getAttribute("data-dv-parallax")) || 14;
         var centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-        var shiftY = Math.max(Math.min(centerOffset * strength, strength), -strength);
-        transforms.push([el, "translate3d(0, " + shiftY.toFixed(1) + "px, 0)"]);
+        st.target = Math.max(Math.min(centerOffset * st.strength, st.strength), -st.strength);
+      }
+    }
+  }
+
+  function tickScrollEffects() {
+    rafId = 0;
+    var moving = false;
+
+    var pDiff = targetProgress - currentProgress;
+    if (Math.abs(pDiff) > 0.0004) {
+      currentProgress += pDiff * 0.24;
+      moving = true;
+    } else {
+      currentProgress = targetProgress;
+    }
+    document.documentElement.style.setProperty("--dv-scroll-p", currentProgress.toFixed(4));
+
+    if (!prefersReduced && parallaxStates.length) {
+      for (var j = 0; j < parallaxStates.length; j++) {
+        var st = parallaxStates[j];
+        var diff = st.target - st.current;
+        if (Math.abs(diff) > 0.05) {
+          st.current += diff * 0.16;
+          moving = true;
+        } else {
+          st.current = st.target;
+        }
+        st.el.style.transform = "translate3d(0, " + st.current.toFixed(1) + "px, 0)";
       }
     }
 
-    document.documentElement.style.setProperty("--dv-scroll-p", progress.toFixed(4));
-    for (var j = 0; j < transforms.length; j++) {
-      transforms[j][0].style.transform = transforms[j][1];
+    if (moving) {
+      rafId = window.requestAnimationFrame(tickScrollEffects);
     }
   }
 
   function requestUpdate() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateScrollEffects);
+    measureScrollEffects();
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(tickScrollEffects);
+    }
+  }
+
+  measureScrollEffects();
+  currentProgress = targetProgress;
+  document.documentElement.style.setProperty("--dv-scroll-p", currentProgress.toFixed(4));
+  if (!prefersReduced) {
+    for (var k = 0; k < parallaxStates.length; k++) {
+      parallaxStates[k].current = parallaxStates[k].target;
+      parallaxStates[k].el.style.transform = "translate3d(0, " + parallaxStates[k].current.toFixed(1) + "px, 0)";
     }
   }
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate, { passive: true });
-  updateScrollEffects();
 })();
 
 /* =======================================================================
@@ -137,15 +183,16 @@
 
   var observer = new IntersectionObserver(
     function (entries) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-revealed");
-        } else {
+        } else if (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36) {
           entry.target.classList.remove("is-revealed");
         }
       });
     },
-    { threshold: 0.04, rootMargin: "0px 0px -8px 0px" }
+    { threshold: 0.04 }
   );
 
   targets.forEach(function (el) {
@@ -188,6 +235,18 @@
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyFilter(btn.getAttribute("data-service-filter") || "all");
+    });
+  });
+
+  // Route unbuilt service card placeholder links cleanly to the Connect CTA instead of broken # hashes
+  var connectSection = document.getElementById("services-connect");
+  document.querySelectorAll('a[href^="#service-"][href$="-placeholder"]').forEach(function (cardLink) {
+    cardLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (connectSection && typeof connectSection.scrollIntoView === "function") {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        connectSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      }
     });
   });
 })();
@@ -361,17 +420,22 @@ function dvLoadVideoSource(videoEl) {
   var isRunning = false;
   var observer = new IntersectionObserver(
     function (entries) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
       entries.forEach(function (entry) {
         if (entry.isIntersecting && !isRunning) {
           isRunning = true;
           runCounters();
-        } else if (!entry.isIntersecting && isRunning) {
+        } else if (
+          !entry.isIntersecting &&
+          isRunning &&
+          (entry.boundingClientRect.top > vh + 24 || entry.boundingClientRect.bottom < -24)
+        ) {
           isRunning = false;
           resetCounters();
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.04 }
   );
 
   observer.observe(section);

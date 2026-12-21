@@ -13,7 +13,17 @@ digitalverto-website/
 ├── about.html                  # About Us page
 ├── work.html                   # Work / Portfolio page
 ├── services.html               # Services page
+├── training.html               # Training & Academy page
 ├── contact.html                # Contact Us page
+├── privacy.html                # Privacy Policy page
+├── refund.html                 # Refund Policy page
+├── terms.html                  # Terms and Conditions page
+│
+├── blog/
+│   ├── index.html              # Blog & Insights page (73 articles, archive, bento)
+│   ├── css/
+│   │   └── style.css           # Blog custom styles, glowing hovers & animations
+│   └── images/                 # Blog cover & collage images
 │
 ├── partials/
 │   ├── header.html             # Master shared Navbar markup
@@ -28,7 +38,8 @@ digitalverto-website/
 │   ├── work.css                # Work page hero, project cards, filters & CTA styles
 │   ├── services.css            # Services page custom effects, zigzag gallery & count-ups
 │   ├── tailwind.css            # Pre-compiled Tailwind utility classes used by services.html
-│   └── contact.css             # Contact page hero video stage, card glow & form styles
+│   ├── contact.css             # Contact page hero video stage, card glow & form styles
+│   └── terms.css               # Shared legal layout, sticky TOC & clause cards (used by terms.html, privacy.html & refund.html)
 │
 ├── js/
 │   ├── navbar.js               # Menu drawer open/close, Services dropdown, focus trap & scroll hide/show
@@ -37,6 +48,7 @@ digitalverto-website/
 │   ├── about.js                # Hero canvas & video, 17-member team carousel, FAQ & parallax
 │   ├── work.js                 # Category filters, hero reel handling, count-ups & reveal animations
 │   ├── services.js             # Typewriter hero text, service filters, lazy video loading & stats
+│   ├── training.js             # Curriculum filter, pathway stepper, student reviews, modals & count-ups
 │   └── contact.js              # Hero video & spotlight, scroll reveals & contact form validation
 │
 ├── assets/
@@ -58,7 +70,12 @@ digitalverto-website/
 | `about.html` | Company story featuring the full-screen background video hero, CEO message (Prasad Naik), Why Choose Us pillars, Who We Are, 6-D Process, Mission & Vision, 2020–Present Journey timeline, 17-member Team carousel, FAQ, and Closing CTA. |
 | `work.html` | Portfolio showcase with hero creative reel video, agency experience metrics, interactive 6-category project filter (`Show All`, `Branding and design`, `Digital Marketing`, `Digital Marketing For Politicians`, `Event Marketing`, `Web design`), and Contact CTA. |
 | `services.html` | Services showcase with animated typewriter hero, filterable 11-service zigzag gallery (`#service-01` through `#service-11`), Integrated Marketing cards, What We Stand For methodology cards, Team Collaboration video & metrics, and Connect video CTA. |
+| `training.html` | Digital Marketing Course showcase in Vijayawada with 18-module curriculum filter, 5-stage Digital Growth Pathway stepper, student reviews carousel, and accessible brochure & pillar modals. |
+| `blog/index.html` | Editorial magazine & insights hub with Digital Verto hero, MUVERA featured article, 9-category filter, dark Bento showcase, curated popular list, searchable paginated archive (73 titles), and newsletter signup. |
 | `contact.html` | Contact page with background video hero, direct phone/email/WhatsApp/address details, Google Maps office embed, social media links, and interactive contact form with client-side validation. |
+| `privacy.html` | Privacy Policy page with sticky clause navigation, 8 numbered privacy clauses (data collection, usage, cookies, sharing, security, user rights), and DigitalVerto contact details. |
+| `refund.html` | Refund Policy page with sticky clause navigation and 5 numbered clauses covering service payments, eligibility, 10-working-day processing, and non-refundable services. |
+| `terms.html` | Legal Terms and Conditions page with sticky clause navigation, 8 numbered legal clauses, and Digital Verto Consulting Pvt Ltd contact details. |
 
 ---
 

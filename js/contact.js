@@ -164,23 +164,26 @@
 
     var revealObserver = new IntersectionObserver(
       function (entries) {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 1;
         for (var j = 0; j < entries.length; j++) {
           var entry = entries[j];
           if (
             entry.isIntersecting &&
-            (entry.intersectionRatio >= 0.08 ||
-              entry.boundingClientRect.height > window.innerHeight * 0.85)
+            (entry.intersectionRatio >= 0.04 ||
+              entry.boundingClientRect.height > vh * 0.85)
           ) {
             entry.target.classList.add("dv-contact-revealed");
-          } else if (!entry.isIntersecting) {
+          } else if (
+            !entry.isIntersecting &&
+            (entry.boundingClientRect.top > vh + 36 || entry.boundingClientRect.bottom < -36)
+          ) {
             entry.target.classList.remove("dv-contact-revealed");
           }
         }
       },
       {
         root: null,
-        rootMargin: "0px 0px -4% 0px",
-        threshold: [0, 0.08]
+        threshold: [0, 0.04]
       }
     );
 
